@@ -13893,7 +13893,7 @@ button[style*="background:transparent"]:hover,
     font-size: 37px !important;
   }
 
-  /* STRICT BLOG ARTICLE HEADINGS OVERRIDE (Desktop: strictly 27px for H2, 33px for H1, 23px for H3) */
+  /* STRICT BLOG ARTICLE HEADINGS OVERRIDE (Desktop: strictly 27px for H2, 33px for H1, 20px for H3) */
   div.winera-blog-3col-grid div.winera-blog-article-main-col h2,
   div.winera-blog-3col-grid div.winera-blog-article-main-col h2 *,
   div.winera-blog-article-main-col h2,
@@ -13927,7 +13927,7 @@ button[style*="background:transparent"]:hover,
   h3.winera-blog-heading-3 *,
   h3[id^="blog-heading-"],
   h3[id^="blog-heading-"] * {
-    font-size: 23px !important;
+    font-size: 20px !important;
     font-weight: 700 !important;
     line-height: 1.4 !important;
   }
@@ -20886,7 +20886,7 @@ div[role="button"][aria-label*="Toggle FAQ"]:active {
 
 /* ==========================================================================
    BLOG ARTICLE CONTENT TYPOGRAPHY PRESERVATION (PREVENTS GLOBAL OVERRIDES)
-   Strict Sizes: H1 = 33px, H2 = 27px, H3 = 23px, H4 = 20px
+   Strict Sizes: H1 = 33px, H2 = 27px, H3 = 20px, H4 = 20px
    ========================================================================== */
 div.winera-blog-3col-grid div.winera-blog-article-main-col h1,
 div.winera-blog-3col-grid div.winera-blog-article-main-col h1 *,
@@ -20936,13 +20936,18 @@ div.winera-blog-3col-grid div.winera-blog-article-main-col h3 *,
 div.winera-blog-article-main-col h3,
 div.winera-blog-article-main-col h3 *,
 article.winera-blog-article-main-col .winera-blog-article-content h3,
+article.winera-blog-article-main-col .winera-blog-article-content h3 *,
 .winera-blog-article-content h3,
+.winera-blog-article-content h3 *,
 .winera-blog-quill-container .ql-editor h3,
+.winera-blog-quill-container .ql-editor h3 *,
 h3.winera-blog-heading-3,
 h3.winera-blog-heading-3 *,
+h3.winera-blog-article-h3,
+h3.winera-blog-article-h3 *,
 h3[id^="blog-heading-"],
 h3[id^="blog-heading-"] * {
-  font-size: 23px !important;
+  font-size: 20px !important;
   font-weight: 700 !important;
   color: #0f172a !important;
   margin: 22px 0 10px !important;

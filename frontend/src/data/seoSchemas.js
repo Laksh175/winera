@@ -4001,7 +4001,7 @@ export const SEO_SCHEMAS = {
             "@type": "ListItem",
             "position": 18,
             "name": "How FEC Parks Are Redefining Family Entertainment in India",
-            "url": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india",
+            "url": "https://winera.in/blog/fec-parks-redefining-family-entertainment-in-india",
             "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353419/winera_uploads/blogs/blog-cover-18.jpg"
           },
           {
@@ -6738,13 +6738,13 @@ export const SEO_SCHEMAS = {
       }
     ]
   },
-  "/blog/how-fec-parks-are-redefining-family-entertainment-in-india": {
+  "/blog/fec-parks-redefining-family-entertainment-in-india": {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#webpage",
-        "url": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india",
+        "@id": "https://winera.in/blog/fec-parks-redefining-family-entertainment-in-india#webpage",
+        "url": "https://winera.in/blog/fec-parks-redefining-family-entertainment-in-india",
         "name": "FEC Parks in India: A New Era | Winera International",
         "description": "FEC parks are redefining family entertainment in India, bringing games, rides and play into one indoor space for all ages. See the trend.",
         "inLanguage": "en-IN",
@@ -6755,18 +6755,18 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#breadcrumb"
+          "@id": "https://winera.in/blog/fec-parks-redefining-family-entertainment-in-india#breadcrumb"
         },
         "mainEntity": {
-          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#article"
+          "@id": "https://winera.in/blog/fec-parks-redefining-family-entertainment-in-india#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#primaryimage"
+          "@id": "https://winera.in/blog/fec-parks-redefining-family-entertainment-in-india#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#primaryimage",
+        "@id": "https://winera.in/blog/fec-parks-redefining-family-entertainment-in-india#primaryimage",
         "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353419/winera_uploads/blogs/blog-cover-18.jpg",
         "width": 1400,
         "height": 733,
@@ -6774,11 +6774,11 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BlogPosting",
-        "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#article",
+        "@id": "https://winera.in/blog/fec-parks-redefining-family-entertainment-in-india#article",
         "headline": "How FEC Parks Are Redefining Family Entertainment in India",
         "description": "How FEC parks are changing family entertainment in India: why they are growing, what families love, from bowling and arcades to VR, and the developer's role.",
         "image": {
-          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#primaryimage"
+          "@id": "https://winera.in/blog/fec-parks-redefining-family-entertainment-in-india#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -6800,7 +6800,7 @@ export const SEO_SCHEMAS = {
           }
         },
         "mainEntityOfPage": {
-          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#webpage"
+          "@id": "https://winera.in/blog/fec-parks-redefining-family-entertainment-in-india#webpage"
         },
         "isPartOf": {
           "@type": "Blog",
@@ -6852,7 +6852,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#breadcrumb",
+        "@id": "https://winera.in/blog/fec-parks-redefining-family-entertainment-in-india#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -6870,7 +6870,7 @@ export const SEO_SCHEMAS = {
             "@type": "ListItem",
             "position": 3,
             "name": "How FEC Parks Are Redefining Family Entertainment in India",
-            "item": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india"
+            "item": "https://winera.in/blog/fec-parks-redefining-family-entertainment-in-india"
           }
         ]
       }

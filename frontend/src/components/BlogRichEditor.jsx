@@ -1329,7 +1329,6 @@ export default function BlogRichEditor({
           <GoogleDocsFontSizePicker
             quillRef={quillRef}
             savedRangeRef={savedRangeRef}
-            lastSelectedRangeRef={lastSelectedRangeRef}
           />,
           fontSizeMountNode
         )}
@@ -2086,8 +2085,9 @@ export default function BlogRichEditor({
           line-height: 1.35 !important;
           font-family: 'Open Sans', sans-serif !important;
         }
-        .winera-blog-quill-container .ql-editor h3 {
-          font-size: 23px !important;
+        .winera-blog-quill-container .ql-editor h3,
+        .winera-blog-quill-container .ql-editor h3 * {
+          font-size: 20px !important;
           font-weight: 700 !important;
           color: #0f172a;
           margin: 24px 0 10px !important;
@@ -2373,15 +2373,30 @@ export default function BlogRichEditor({
 /**
  * Google Docs Style Font Size Picker with editable input & dropdown
  */
-function GoogleDocsFontSizePicker({ quillRef, savedRangeRef, lastSelectedRangeRef }) {
+const parseCssSizeToPx = (raw) => {
+  if (!raw) return null;
+  const str = String(raw).trim().toLowerCase();
+  const match = str.match(/^([\d.]+)\s*(px|pt|rem|em)?$/);
+  if (!match) return null;
+  const num = parseFloat(match[1]);
+  if (!Number.isFinite(num) || num <= 0) return null;
+  const unit = match[2] || 'px';
+  if (unit === 'pt') return Math.round((num * 96) / 72);
+  if (unit === 'rem' || unit === 'em') return Math.round(num * 16);
+  return Math.round(num);
+};
+
+function GoogleDocsFontSizePicker({ quillRef, savedRangeRef }) {
   const [fontSize, setFontSize] = useState('16');
   const [inputValue, setInputValue] = useState('16');
   const [isOpen, setIsOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const containerRef = useRef(null);
   const inputRef = useRef(null);
+  const fontSizeRef = useRef('16');
+  const skipBlurApplyRef = useRef(false);
 
-  const FONT_SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 30, 36, 48, 60, 72, 96];
+  const FONT_SIZES = [8, 9, 10, 11, 12, 14, 16, 17, 18, 20, 24, 30, 36, 48, 60, 72, 96];
 
   useEffect(() => {
     const quill = quillRef.current;
@@ -2395,10 +2410,11 @@ function GoogleDocsFontSizePicker({ quillRef, savedRangeRef, lastSelectedRangeRe
 
         const formats = quill.getFormat(range);
         if (formats && formats.size) {
-          const rawNum = parseInt(String(formats.size).replace(/[^0-9]/g, ''), 10);
-          if (!isNaN(rawNum) && rawNum > 0) {
-            setFontSize(String(rawNum));
-            setInputValue(String(rawNum));
+          const parsedPx = parseCssSizeToPx(formats.size);
+          if (parsedPx && parsedPx > 0) {
+            fontSizeRef.current = String(parsedPx);
+            setFontSize(String(parsedPx));
+            setInputValue(String(parsedPx));
             return;
           }
         }
@@ -2409,8 +2425,9 @@ function GoogleDocsFontSizePicker({ quillRef, savedRangeRef, lastSelectedRangeRe
           const el = node.nodeType === 3 ? node.parentElement : node;
           if (el) {
             const comp = window.getComputedStyle(el).fontSize;
-            const rawNum = Math.round(parseFloat(comp));
-            if (!isNaN(rawNum) && rawNum > 0) {
+            const rawNum = parseCssSizeToPx(comp);
+            if (rawNum && rawNum > 0) {
+              fontSizeRef.current = String(rawNum);
               setFontSize(String(rawNum));
               setInputValue(String(rawNum));
               return;
@@ -2418,6 +2435,7 @@ function GoogleDocsFontSizePicker({ quillRef, savedRangeRef, lastSelectedRangeRe
           }
         }
 
+        fontSizeRef.current = '16';
         setFontSize('16');
         setInputValue('16');
       } catch (e) {}
@@ -2439,42 +2457,37 @@ function GoogleDocsFontSizePicker({ quillRef, savedRangeRef, lastSelectedRangeRe
       if (containerRef.current && !containerRef.current.contains(e.target)) {
         setIsOpen(false);
         setIsEditing(false);
-        setInputValue(fontSize);
+        setInputValue(fontSizeRef.current);
       }
     };
     document.addEventListener('mousedown', handleOutsideClick);
     return () => document.removeEventListener('mousedown', handleOutsideClick);
-  }, [fontSize]);
+  }, []);
 
-  const applySize = (val) => {
+  const applySize = (val, fromBlur = false) => {
     const quill = quillRef.current;
     if (!quill) return;
 
     const num = parseInt(String(val).replace(/[^0-9]/g, ''), 10);
     if (isNaN(num) || num <= 0 || num > 300) {
-      setInputValue(fontSize);
+      setInputValue(fontSizeRef.current);
       setIsOpen(false);
       setIsEditing(false);
       return;
     }
 
-    const pxVal = `${num}px`;
+    if (!fromBlur) {
+      skipBlurApplyRef.current = true;
+    }
 
-    let range = quill.getSelection();
-    if ((!range || range.length === 0) && savedRangeRef.current) {
-      range = savedRangeRef.current;
-    }
-    if ((!range || range.length === 0) && lastSelectedRangeRef.current) {
-      range = lastSelectedRangeRef.current;
-    }
+    const pxVal = `${num}px`;
+    const range = quill.getSelection() || savedRangeRef.current;
 
     if (range && range.length > 0) {
-      // Get the exact selected text to trim leading/trailing whitespace
       const selectedText = quill.getText(range.index, range.length);
       let startIndex = range.index;
       let targetLength = range.length;
 
-      // Strip leading whitespace from format range
       const leadMatch = selectedText.match(/^[\s\u00a0]+/);
       if (leadMatch) {
         const leadLen = leadMatch[0].length;
@@ -2482,7 +2495,6 @@ function GoogleDocsFontSizePicker({ quillRef, savedRangeRef, lastSelectedRangeRe
         targetLength -= leadLen;
       }
 
-      // Strip trailing whitespace from format range
       const remainingText = selectedText.substring(startIndex - range.index);
       const trailMatch = remainingText.match(/[\s\u00a0]+$/);
       if (trailMatch) {
@@ -2491,25 +2503,35 @@ function GoogleDocsFontSizePicker({ quillRef, savedRangeRef, lastSelectedRangeRe
 
       if (targetLength > 0) {
         quill.formatText(startIndex, targetLength, 'size', pxVal, 'user');
-        quill.setSelection(startIndex, targetLength);
+        const nextRange = { index: startIndex, length: targetLength };
+        savedRangeRef.current = nextRange;
+        quill.setSelection(startIndex, targetLength, 'silent');
       } else {
         quill.format('size', pxVal, 'user');
       }
     } else if (range) {
+      savedRangeRef.current = range;
+      quill.setSelection(range.index, range.length || 0, 'silent');
       quill.format('size', pxVal, 'user');
     } else {
       quill.format('size', pxVal, 'user');
     }
 
+    fontSizeRef.current = String(num);
     setFontSize(String(num));
     setInputValue(String(num));
     setIsOpen(false);
     setIsEditing(false);
-    quill.focus();
+    if (!fromBlur) {
+      quill.focus();
+      setTimeout(() => {
+        skipBlurApplyRef.current = false;
+      }, 0);
+    }
   };
 
   const handleStep = (delta) => {
-    const currentNum = parseInt(fontSize, 10) || 16;
+    const currentNum = parseInt(fontSizeRef.current, 10) || 16;
     const newNum = Math.max(6, Math.min(200, currentNum + delta));
     applySize(newNum);
   };
@@ -2584,6 +2606,7 @@ function GoogleDocsFontSizePicker({ quillRef, savedRangeRef, lastSelectedRangeRe
           title="Font size (Click to type or select from dropdown)"
           aria-label="Font size"
           onFocus={(e) => {
+            skipBlurApplyRef.current = false;
             setIsEditing(true);
             setIsOpen(true);
             e.target.select();
@@ -2594,18 +2617,29 @@ function GoogleDocsFontSizePicker({ quillRef, savedRangeRef, lastSelectedRangeRe
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
               e.preventDefault();
-              applySize(inputValue);
+              applySize(e.currentTarget.value);
               inputRef.current?.blur();
             } else if (e.key === 'Escape') {
+              skipBlurApplyRef.current = true;
               setIsOpen(false);
               setIsEditing(false);
-              setInputValue(fontSize);
+              setInputValue(fontSizeRef.current);
               quillRef.current?.focus();
+              setTimeout(() => {
+                skipBlurApplyRef.current = false;
+              }, 0);
             }
           }}
-          onBlur={() => {
+          onBlur={(e) => {
             setIsEditing(false);
-            applySize(inputValue);
+            if (skipBlurApplyRef.current) {
+              skipBlurApplyRef.current = false;
+              return;
+            }
+            const nextVal = e.currentTarget.value;
+            if (nextVal !== fontSizeRef.current) {
+              applySize(nextVal, true);
+            }
           }}
           style={{
             width: '28px',
@@ -2750,17 +2784,23 @@ function GoogleDocsFontSizePicker({ quillRef, savedRangeRef, lastSelectedRangeRe
               e.preventDefault();
               const quill = quillRef.current;
               if (quill) {
-                let range = quill.getSelection() || savedRangeRef.current || lastSelectedRangeRef.current;
+                skipBlurApplyRef.current = true;
+                const range = quill.getSelection() || savedRangeRef.current;
                 if (range && range.length > 0) {
                   quill.formatText(range.index, range.length, 'size', false, 'user');
-                  quill.setSelection(range);
+                  quill.setSelection(range.index, range.length, 'silent');
                 } else {
                   quill.format('size', false, 'user');
                 }
+                fontSizeRef.current = '16';
                 setFontSize('16');
                 setInputValue('16');
                 setIsOpen(false);
+                setIsEditing(false);
                 quill.focus();
+                setTimeout(() => {
+                  skipBlurApplyRef.current = false;
+                }, 0);
               }
             }}
             style={{

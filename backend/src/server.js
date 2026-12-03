@@ -177,9 +177,12 @@ app.get([
 // Legacy & Alternate Blog URLs 301 Permanent Redirect Map (Resolves GSC Duplicates)
 const BLOG_SLUG_REDIRECTS = {
   'bowling-alley-setup-cost-in-india-price-per-lane-roi': 'bowling-alley-setup-cost-in-india-price-per-lane',
-  'how-to-start-a-game-zone-in-surat-complete-guide-for-business-owners': 'how-to-start-a-game-zone-in-surat',
+  'how-to-start-a-game-zone-in-surat-complete-guide-for-business-owners': 'start-a-game-zone-in-surat',
+  'how-to-start-a-game-zone-in-surat': 'start-a-game-zone-in-surat',
   'how-much-does-an-indoor-playground-cost-in-india-a-2026-guide-for-investors': 'indoor-playground-cost-in-india-a-guide-for-investors',
-  'choosing-a-game-zone-developer-in-india-10-point-checklist': 'how-to-choose-game-zone-developer-india',
+  'choosing-a-game-zone-developer-in-india-10-point-checklist': 'choose-game-zone-developer-india',
+  'how-to-choose-game-zone-developer-india': 'choose-game-zone-developer-india',
+  'how-fec-parks-are-redefining-family-entertainment-in-india': 'fec-parks-redefining-family-entertainment-in-india',
   'soft-play-vs-trampoline-park': 'indoor-soft-play-vs-trampoline-park',
   'what-can-indoor-playground-equipment-do-for-our-kids': 'indoor-playground-equipment-benefits-for-kids',
   'why-turnkey-manufacturing-solutions-are-best-for-new-amusement-businesses': 'turnkey-amusement-park-solutions',
@@ -195,10 +198,13 @@ const BLOG_SLUG_REDIRECTS = {
 
 app.get('/blog/:slug', (req, res, next) => {
   const rawSlug = (req.params.slug || '').toLowerCase().trim();
+  const queryString = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
   if (BLOG_SLUG_REDIRECTS[rawSlug]) {
     const target = BLOG_SLUG_REDIRECTS[rawSlug];
-    const queryString = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
     return res.redirect(301, `/blog/${target}${queryString}`);
+  }
+  if ((req.path.length > 1 && req.path.endsWith('/')) || req.params.slug !== rawSlug) {
+    return res.redirect(301, `/blog/${rawSlug}${queryString}`);
   }
   next();
 });

@@ -1347,7 +1347,7 @@ export default function BlogDetail({ siteData }) {
           display: block !important;
         }
 
-        /* Headings H1 to H6 on Blog Page (Strict requested sizes: H1: 33px, H2: 27px, H3: 23px) */
+        /* Headings H1 to H6 on Blog Page (Strict requested sizes: H1: 33px, H2: 27px, H3: 20px) */
         div.winera-blog-3col-grid div.winera-blog-article-main-col h1,
         div.winera-blog-article-main-col h1,
         div.winera-blog-article-content h1,
@@ -1400,13 +1400,18 @@ export default function BlogDetail({ siteData }) {
         div.winera-blog-article-content h3,
         div.winera-blog-article-content h3 *,
         .winera-blog-article-main-col h3,
+        .winera-blog-article-main-col h3 *,
         .winera-blog-article-content h3,
+        .winera-blog-article-content h3 *,
         .winera-blog-main-article-section h3,
+        .winera-blog-main-article-section h3 *,
         h3.winera-blog-heading-3,
         h3.winera-blog-heading-3 *,
+        h3.winera-blog-article-h3,
+        h3.winera-blog-article-h3 *,
         h3[id^="blog-heading-"],
         h3[id^="blog-heading-"] * {
-          font-size: 23px !important;
+          font-size: 20px !important;
           font-weight: 700 !important;
           color: #0f172a !important;
           margin: 24px 0 10px !important;
