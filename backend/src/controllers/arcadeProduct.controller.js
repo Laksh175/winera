@@ -159,25 +159,41 @@ export const getArcadeProductBySlug = async (req, res) => {
     const escapedSlug = cleanSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const escapedName = cleanName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-    // 1. Try finding in ArcadeProduct
-    let product = await ArcadeProduct.findOne({
-      $or: [
-        { slug: cleanSlug },
-        { slug: { $regex: new RegExp(`^${escapedSlug}$`, 'i') } },
-        { name: { $regex: new RegExp(`^${escapedName}$`, 'i') } },
-        { title: { $regex: new RegExp(`^${escapedName}$`, 'i') } }
-      ]
-    });
+    const findDocByExactSlugFirst = async (Model) => {
+      let doc = await Model.findOne({ slug: cleanSlug });
+      if (!doc) {
+        doc = await Model.findOne({ slug: { $regex: new RegExp(`^${escapedSlug}$`, 'i') } });
+      }
+      if (!doc) {
+        doc = await Model.findOne({
+          $or: [
+            { name: { $regex: new RegExp(`^${escapedName}$`, 'i') } },
+            { title: { $regex: new RegExp(`^${escapedName}$`, 'i') } }
+          ]
+        });
+      }
+      return doc;
+    };
+
+    const findCmsCardByExactSlugFirst = (cards) => {
+      if (!Array.isArray(cards)) return null;
+      const lowerSlug = cleanSlug.toLowerCase();
+      const lowerName = cleanName.toLowerCase();
+      return (
+        cards.find(c => c && (c.slug || '').toLowerCase().trim() === lowerSlug) ||
+        cards.find(c => c && (
+          (c.name && c.name.toLowerCase().trim() === lowerName) ||
+          (c.title && c.title.toLowerCase().trim() === lowerName)
+        )) ||
+        null
+      );
+    };
+
+    // 1. Try finding in ArcadeProduct (exact slug always takes precedence over name)
+    let product = await findDocByExactSlugFirst(ArcadeProduct);
 
     // 2. Also check VrGame collection (VR games have high-res 4-image galleries)
-    const vrProduct = await VrGame.findOne({
-      $or: [
-        { slug: cleanSlug },
-        { slug: { $regex: new RegExp(`^${escapedSlug}$`, 'i') } },
-        { name: { $regex: new RegExp(`^${escapedName}$`, 'i') } },
-        { title: { $regex: new RegExp(`^${escapedName}$`, 'i') } }
-      ]
-    });
+    const vrProduct = await findDocByExactSlugFirst(VrGame);
 
     if (vrProduct) {
       if (!product) {
@@ -193,27 +209,14 @@ export const getArcadeProductBySlug = async (req, res) => {
       }
     }
 
-    // 3. Check CMS vrCategories & arcadeCategories for overrides
+    // 3. Check CMS vrCategories & arcadeCategories for overrides (exact slug first)
     const [vrContent, arcadeContent] = await Promise.all([
       Content.findOne({ sectionKey: 'vrCategories' }),
       Content.findOne({ sectionKey: 'arcadeCategories' })
     ]);
 
-    const vrCmsCard = (Array.isArray(vrContent?.data?.cards) ? vrContent.data.cards : []).find(c =>
-      c && (
-        c.slug === cleanSlug ||
-        (c.name && c.name.toLowerCase().trim() === cleanName.toLowerCase()) ||
-        (c.title && c.title.toLowerCase().trim() === cleanName.toLowerCase())
-      )
-    );
-
-    const arcadeCmsCard = (Array.isArray(arcadeContent?.data?.cards) ? arcadeContent.data.cards : []).find(c =>
-      c && (
-        c.slug === cleanSlug ||
-        (c.name && c.name.toLowerCase().trim() === cleanName.toLowerCase()) ||
-        (c.title && c.title.toLowerCase().trim() === cleanName.toLowerCase())
-      )
-    );
+    const vrCmsCard = findCmsCardByExactSlugFirst(vrContent?.data?.cards);
+    const arcadeCmsCard = findCmsCardByExactSlugFirst(arcadeContent?.data?.cards);
 
     const currentObj = product ? (product.toObject ? product.toObject() : product) : {};
     const cmsCard = vrCmsCard || arcadeCmsCard;

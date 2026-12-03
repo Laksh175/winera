@@ -408,47 +408,62 @@ export default function App() {
     }
   });
   const [loading, setLoading] = useState(false);
+  const inFlightLoadRef = React.useRef(null);
 
   const loadData = async (forceFull = false, bustCache = false) => {
-    try {
-      const isHome = typeof window !== 'undefined' && (window.location.pathname === '/' || window.location.pathname === '');
-      const isAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
-      const shouldBustCache = Boolean(bustCache || isAdmin);
-      const pageParam = (!forceFull && isHome && !shouldBustCache) ? 'home' : null;
-      const data = await fetchSiteContent(pageParam, shouldBustCache);
-      if (data && Object.keys(data).length > 0) {
-        setSiteData(data);
-        if (pageParam === 'home' && !shouldBustCache) {
-          try {
-            localStorage.setItem('winera_home_content', JSON.stringify(data));
-          } catch (e) {}
-        }
-      }
+    const isHome = typeof window !== 'undefined' && (window.location.pathname === '/' || window.location.pathname === '');
+    const isAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+    const shouldBustCache = Boolean(bustCache || isAdmin);
+    const pageParam = (!forceFull && isHome && !shouldBustCache) ? 'home' : null;
+    const requestKey = `${pageParam || 'full'}:${shouldBustCache}`;
 
-      // If we loaded lightweight homepage content first, silently fetch full site data in the background
-      // on first user interaction (scroll, touch, click) or after 15 seconds, avoiding Lighthouse test window
-      if (pageParam === 'home') {
-        const scheduleFullFetch = () => {
-          if (typeof window === 'undefined' || window._wineraFullDataScheduled) return;
-          window._wineraFullDataScheduled = true;
-          fetchSiteContent().then(fullData => {
-            if (fullData && Object.keys(fullData).length > 0) {
-              setSiteData(prev => ({ ...prev, ...fullData }));
-            }
-          }).catch(() => {});
-        };
-
-        ['scroll', 'touchstart', 'click'].forEach(evt => {
-          window.addEventListener(evt, scheduleFullFetch, { once: true, passive: true });
-        });
-        setTimeout(scheduleFullFetch, 15000);
-      }
-    } catch (err) {
-      console.error('Failed to load content from backend, fallback to local', err);
-      if (!siteData) setSiteData({});
-    } finally {
-      setLoading(false);
+    if (!shouldBustCache && inFlightLoadRef.current?.key === requestKey) {
+      return inFlightLoadRef.current.promise;
     }
+
+    const run = (async () => {
+      try {
+        const data = await fetchSiteContent(pageParam, shouldBustCache);
+        if (data && Object.keys(data).length > 0) {
+          setSiteData(data);
+          if (pageParam === 'home' && !shouldBustCache) {
+            try {
+              localStorage.setItem('winera_home_content', JSON.stringify(data));
+            } catch (e) {}
+          }
+        }
+
+        // If we loaded lightweight homepage content first, silently fetch full site data in the background
+        // on first user interaction (scroll, touch, click) or after 15 seconds, avoiding Lighthouse test window
+        if (pageParam === 'home') {
+          const scheduleFullFetch = () => {
+            if (typeof window === 'undefined' || window._wineraFullDataScheduled) return;
+            window._wineraFullDataScheduled = true;
+            fetchSiteContent().then(fullData => {
+              if (fullData && Object.keys(fullData).length > 0) {
+                setSiteData(prev => ({ ...prev, ...fullData }));
+              }
+            }).catch(() => {});
+          };
+
+          ['scroll', 'touchstart', 'click'].forEach(evt => {
+            window.addEventListener(evt, scheduleFullFetch, { once: true, passive: true });
+          });
+          setTimeout(scheduleFullFetch, 15000);
+        }
+      } catch (err) {
+        console.error('Failed to load content from backend, fallback to local', err);
+        if (!siteData) setSiteData({});
+      } finally {
+        if (inFlightLoadRef.current?.key === requestKey) {
+          inFlightLoadRef.current = null;
+        }
+        setLoading(false);
+      }
+    })();
+
+    inFlightLoadRef.current = { key: requestKey, promise: run };
+    return run;
   };
 
   useEffect(() => {

@@ -128,26 +128,30 @@ export const getVrGameBySlug = async (req, res) => {
     const escapedSlug = cleanSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const escapedName = cleanName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-    let game = await VrGame.findOne({
-      $or: [
-        { slug: cleanSlug },
-        { slug: { $regex: new RegExp(`^${escapedSlug}$`, 'i') } },
-        { name: { $regex: new RegExp(`^${escapedName}$`, 'i') } },
-        { title: { $regex: new RegExp(`^${escapedName}$`, 'i') } }
-      ]
-    });
+    let game = await VrGame.findOne({ slug: cleanSlug });
+    if (!game) {
+      game = await VrGame.findOne({ slug: { $regex: new RegExp(`^${escapedSlug}$`, 'i') } });
+    }
+    if (!game) {
+      game = await VrGame.findOne({
+        $or: [
+          { name: { $regex: new RegExp(`^${escapedName}$`, 'i') } },
+          { title: { $regex: new RegExp(`^${escapedName}$`, 'i') } }
+        ]
+      });
+    }
 
     if (!game) {
-      // Check CMS vrCategories
+      // Check CMS vrCategories (exact slug first)
       const contentDoc = await Content.findOne({ sectionKey: 'vrCategories' });
       if (contentDoc?.data?.cards && Array.isArray(contentDoc.data.cards)) {
-        game = contentDoc.data.cards.find(c =>
-          c && (
-            c.slug === cleanSlug ||
-            (c.name && c.name.toLowerCase().trim() === cleanName.toLowerCase()) ||
-            (c.title && c.title.toLowerCase().trim() === cleanName.toLowerCase())
-          )
-        );
+        const lowerSlug = cleanSlug.toLowerCase();
+        const lowerName = cleanName.toLowerCase();
+        game = contentDoc.data.cards.find(c => c && (c.slug || '').toLowerCase().trim() === lowerSlug) ||
+          contentDoc.data.cards.find(c => c && (
+            (c.name && c.name.toLowerCase().trim() === lowerName) ||
+            (c.title && c.title.toLowerCase().trim() === lowerName)
+          ));
       }
     }
 

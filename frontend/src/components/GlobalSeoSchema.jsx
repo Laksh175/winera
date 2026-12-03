@@ -29,7 +29,7 @@ export default function GlobalSeoSchema() {
         scriptTag.type = 'application/ld+json';
         document.head.appendChild(scriptTag);
       }
-      scriptTag.textContent = JSON.stringify(schemaData);
+      scriptTag.textContent = JSON.stringify(schemaData, null, 2);
     } else if (scriptTag && normalizedPath.startsWith('/admin')) {
       // Only clean up on admin dashboard routes so dynamic product/blog schemas remain intact
       scriptTag.remove();

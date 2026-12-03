@@ -752,7 +752,7 @@ export default function BlogDetail({ siteData }) {
     ? (foundInList ? { ...foundInList, ...apiBlog, author: apiBlog.author || foundInList.author } : apiBlog)
     : (navPost && (String(navPost.id) === String(id) || String(navPost.slug) === String(id)))
       ? navPost
-      : (foundInList || blogPosts[0] || {});
+      : (foundInList || (!id ? blogPosts[0] : null) || {});
   const postImg = getValidImageUrl(post?.image || post?.imageUrl || post?.imgUrl, blogCardImg);
 
   // Recent/Related posts: Pick the NEXT 3 consecutive blogs after current blog
@@ -826,7 +826,7 @@ export default function BlogDetail({ siteData }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     // Canonical SEO URL Redirect: If accessed via numeric ID (e.g. /blog/2), seamlessly replace URL with SEO-friendly slug
-    if (post?.slug && String(id) !== String(post.slug)) {
+    if (/^\d+$/.test(String(id || '')) && post?.slug && String(id) !== String(post.slug)) {
       navigate(`/blog/${post.slug}`, { replace: true });
     }
   }, [id, post, navigate]);

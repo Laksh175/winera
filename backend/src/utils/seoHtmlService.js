@@ -9,6 +9,7 @@ import Project from '../models/Project.js';
 import Content from '../models/Content.js';
 import { SEO_SCHEMAS } from '../data/seoSchemas.js';
 import { defaultSiteData } from '../controllers/content.controller.js';
+import { resolveProductRating } from './productRating.js';
 
 // Clean markdown (*bold*) and HTML tags (<br/>) from headings
 function cleanHeading(raw) {
@@ -23,6 +24,11 @@ function cleanHeading(raw) {
 // In-memory cache for CMS sections (TTL: 10 seconds for real-time admin sync)
 let cmsCache = new Map();
 let lastCmsFetch = 0;
+
+export function clearSeoCmsCache() {
+  cmsCache.clear();
+  lastCmsFetch = 0;
+}
 
 export async function getCmsSection(sectionKey) {
   const now = Date.now();
@@ -537,13 +543,25 @@ export async function getProductSeoData(slug) {
     };
   }
 
-  // Individual Product lookup
+  // Individual Product lookup (ArcadeProduct, VrGame, and CMS overrides)
   let product = null;
   if (mongoose.connection && mongoose.connection.readyState === 1) {
     try {
       product = await ArcadeProduct.findOne({ slug: normalizedSlug }).maxTimeMS(2000).lean();
       if (!product) {
         product = await VrGame.findOne({ slug: normalizedSlug }).maxTimeMS(2000).lean();
+      }
+      const [arcadeCms, vrCms] = await Promise.all([
+        Content.findOne({ sectionKey: 'arcadeCategories' }).maxTimeMS(2000).lean(),
+        Content.findOne({ sectionKey: 'vrCategories' }).maxTimeMS(2000).lean()
+      ]);
+      const cmsPool = [
+        ...(Array.isArray(arcadeCms?.data?.cards) ? arcadeCms.data.cards : []),
+        ...(Array.isArray(vrCms?.data?.cards) ? vrCms.data.cards : [])
+      ];
+      const cmsOverride = cmsPool.find(c => c && (c.slug || '').toLowerCase().trim() === normalizedSlug);
+      if (cmsOverride) {
+        product = product ? { ...product, ...cmsOverride } : cmsOverride;
       }
     } catch (e) {
       console.warn('[SeoHtml] Product query warning:', e.message);
@@ -553,6 +571,7 @@ export async function getProductSeoData(slug) {
   if (!product) {
     const readable = normalizedSlug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
     const canonicalUrl = `${BASE_URL}/product/${normalizedSlug}`;
+    const { ratingValue, reviewCount } = resolveProductRating(normalizedSlug);
     const fallbackSchema = SEO_SCHEMAS[`/product/${normalizedSlug}`] || {
       '@context': 'https://schema.org',
       '@type': 'Product',
@@ -565,8 +584,8 @@ export async function getProductSeoData(slug) {
       },
       'aggregateRating': {
         '@type': 'AggregateRating',
-        'ratingValue': '4.9',
-        'reviewCount': '38',
+        'ratingValue': ratingValue,
+        'reviewCount': reviewCount,
         'bestRating': '5',
         'worstRating': '1'
       }
@@ -575,6 +594,7 @@ export async function getProductSeoData(slug) {
     const fallbackBodyHtml = `
       <main style="max-width:1200px;margin:0 auto;padding:24px;">
         <h1>${escapeAttr(readable)}</h1>
+        <p><strong>Customer Rating:</strong> ${escapeAttr(ratingValue)} / 5 (${escapeAttr(reviewCount)} Verified Client Reviews)</p>
         <p>Commercial game zone equipment: ${escapeAttr(readable)}. Turnkey manufacturing, setup, and supply across 50+ cities in India by Winera International.</p>
         <p><a href="/product/arcade-games">&larr; Back to all products</a></p>
       </main>
@@ -611,6 +631,11 @@ export async function getProductSeoData(slug) {
 
   const canonicalUrl = `${BASE_URL}/product/${product.slug || normalizedSlug}`;
   const productH1 = (product.name || product.title || 'Game Zone Equipment').trim();
+  const { ratingValue, reviewCount } = resolveProductRating(
+    product.slug || normalizedSlug,
+    product.ratingValue ?? product.rating,
+    product.reviewCount
+  );
 
   const schema = {
     '@context': 'https://schema.org',
@@ -624,8 +649,8 @@ export async function getProductSeoData(slug) {
     },
     'aggregateRating': {
       '@type': 'AggregateRating',
-      'ratingValue': '4.9',
-      'reviewCount': '38',
+      'ratingValue': ratingValue,
+      'reviewCount': reviewCount,
       'bestRating': '5',
       'worstRating': '1'
     }
@@ -634,6 +659,7 @@ export async function getProductSeoData(slug) {
   const bodyHtml = `
     <article style="max-width:1200px;margin:0 auto;padding:24px;">
       <h1>${escapeAttr(productH1)}</h1>
+      <p><strong>Customer Rating:</strong> ${escapeAttr(ratingValue)} / 5 (${escapeAttr(reviewCount)} Verified Client Reviews)</p>
       <p><strong>Category:</strong> ${escapeAttr(product.category || 'Commercial Arcade & VR Equipment')}</p>
       <p>${escapeAttr(desc)}</p>
       ${image ? `<img src="${escapeAttr(image)}" alt="${escapeAttr(productH1)}" style="max-width:100%;height:auto;" />` : ''}

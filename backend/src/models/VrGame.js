@@ -38,7 +38,9 @@ const vrGameSchema = new mongoose.Schema({
   feature4Title: { type: String, default: 'Reliable Pan-India Service' },
   feature4Desc: { type: String, default: 'Our own team installs and supports every project across 50+ cities on time, every time.' },
   metaTitle: { type: String, default: '' },
-  metaDescription: { type: String, default: '' }
+  metaDescription: { type: String, default: '' },
+  ratingValue: { type: Number, min: 1, max: 5, default: null },
+  reviewCount: { type: Number, min: 1, default: null }
 }, { timestamps: true });
 
 const VrGame = mongoose.model('VrGame', vrGameSchema);

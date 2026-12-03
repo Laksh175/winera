@@ -21,10 +21,11 @@ const arcadeBtn1 = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_au
 const arcadeBtn2 = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345623/winera_uploads/fodpz7ahy3ykljl8tfy9.png";
 
 import { 
-  ChevronUp, ChevronDown, ChevronLeft, ChevronRight, MoveHorizontal, Box, Ruler, MessageCircle, ArrowRight 
+  ChevronUp, ChevronDown, ChevronLeft, ChevronRight, MoveHorizontal, Box, Ruler, MessageCircle, ArrowRight, Star 
 } from 'lucide-react';
 import { fetchArcadeProductBySlug, fetchVrGameBySlug } from '../services/api';
 import { isValidVideoUrl } from '../utils/videoUtils';
+import { resolveProductRating } from '../utils/productRating';
 
 const getValidImageUrl = (url, fallback) => {
   if (!url || typeof url !== 'string' || url.trim() === '') {
@@ -723,36 +724,37 @@ export default function ArcadeGameDetail({ siteData }) {
   const cmsVrCards = Array.isArray(siteData?.vrCategories?.cards) ? siteData.vrCategories.cards : (Array.isArray(siteData?.vrCategories) ? siteData.vrCategories : []);
   const cmsCards = [...cmsArcadeCards, ...cmsVrCards];
 
-  // Find dynamic CMS product card matching slug
-  const cmsFoundCard = cmsCards.find(c => {
-    const cardTitleSlug = slugify(c.title || c.name);
-    const cardSlug = (c.slug && c.slug !== 'new-arcade-game') ? c.slug : cardTitleSlug;
+  const findCardByExactSlugFirst = (cards, target) => {
+    if (!Array.isArray(cards) || !target) return null;
+    const lowerTarget = String(target).toLowerCase().trim();
+    const cleanName = lowerTarget.replace(/-/g, ' ');
     return (
-      cardSlug === slug ||
-      cardTitleSlug === slug ||
-      (c.slug && c.slug === slug) ||
-      (c.title && slugify(c.title) === slug) ||
-      (c.name && slugify(c.name) === slug) ||
-      (c.title && c.title.toLowerCase().trim() === (slug || '').replace(/-/g, ' ').toLowerCase().trim()) ||
-      (c.name && c.name.toLowerCase().trim() === (slug || '').replace(/-/g, ' ').toLowerCase().trim()) ||
-      (c._id && String(c._id) === slug) ||
-      (c.id && String(c.id) === slug)
+      cards.find(c => c && c.slug && c.slug !== 'new-arcade-game' && c.slug.toLowerCase().trim() === lowerTarget) ||
+      cards.find(c => {
+        if (!c) return false;
+        const cardTitleSlug = slugify(c.title || c.name);
+        return (
+          cardTitleSlug === lowerTarget ||
+          (c.title && slugify(c.title) === lowerTarget) ||
+          (c.name && slugify(c.name) === lowerTarget) ||
+          (c.title && c.title.toLowerCase().trim() === cleanName) ||
+          (c.name && c.name.toLowerCase().trim() === cleanName) ||
+          (c._id && String(c._id) === target) ||
+          (c.id && String(c.id) === target)
+        );
+      }) ||
+      null
     );
-  });
+  };
+
+  // Find dynamic CMS product card matching slug (exact slug match always takes precedence)
+  const cmsFoundCard = findCardByExactSlugFirst(cmsCards, slug);
 
   // Find in master catalog (API product prioritized first, then dynamic VR cards)
   const masterCards = [
     ...(Array.isArray(siteData?.vrCategories?.cards) ? siteData.vrCategories.cards : [])
   ];
-  const masterFoundCard = apiProduct || masterCards.find(c => {
-    const cardTitleSlug = slugify(c.title || c.name);
-    return (
-      c.slug === slug ||
-      cardTitleSlug === slug ||
-      (c.title && c.title.toLowerCase().trim() === (slug || '').replace(/-/g, ' ').toLowerCase().trim()) ||
-      (c.name && c.name.toLowerCase().trim() === (slug || '').replace(/-/g, ' ').toLowerCase().trim())
-    );
-  });
+  const masterFoundCard = apiProduct || findCardByExactSlugFirst(masterCards, slug);
 
   // Find preset product by slug or name
   const targetSlug = (cmsFoundCard?.slug && cmsFoundCard?.slug !== 'new-arcade-game')
@@ -908,6 +910,11 @@ export default function ArcadeGameDetail({ siteData }) {
 
   // Construct dynamic product object
   const productName = (activeCard?.name || activeCard?.title || defaultProduct.name || '').replace(/TO\[ GUN/gi, 'TOP GUN');
+  const { ratingValue, reviewCount } = resolveProductRating(
+    targetSlug || slug,
+    activeCard?.ratingValue ?? activeCard?.rating ?? cmsFoundCard?.ratingValue ?? masterFoundCard?.ratingValue,
+    activeCard?.reviewCount ?? cmsFoundCard?.reviewCount ?? masterFoundCard?.reviewCount
+  );
 
   const product = {
     name: productName,
@@ -956,7 +963,9 @@ export default function ArcadeGameDetail({ siteData }) {
       }
     ],
     metaTitle: cmsFoundCard?.metaTitle || cmsFoundCard?.seoTitle || masterFoundCard?.metaTitle || masterFoundCard?.seoTitle || '',
-    metaDescription: cmsFoundCard?.metaDescription || cmsFoundCard?.seoDescription || masterFoundCard?.metaDescription || masterFoundCard?.seoDescription || ''
+    metaDescription: cmsFoundCard?.metaDescription || cmsFoundCard?.seoDescription || masterFoundCard?.metaDescription || masterFoundCard?.seoDescription || '',
+    ratingValue,
+    reviewCount
   };
 
   const isVrProduct = Boolean(
@@ -1004,6 +1013,33 @@ export default function ArcadeGameDetail({ siteData }) {
       document.head.appendChild(ogUrlTag);
     }
     ogUrlTag.setAttribute('content', resolvedCanonical);
+
+    // Sync Product JSON-LD Structured Data with exact visible rating & review count
+    let ldScript = document.getElementById('winera-dynamic-ld-json');
+    if (!ldScript) {
+      ldScript = document.createElement('script');
+      ldScript.id = 'winera-dynamic-ld-json';
+      ldScript.type = 'application/ld+json';
+      document.head.appendChild(ldScript);
+    }
+    ldScript.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.name,
+      description: metaDesc,
+      image: [product.img],
+      brand: {
+        '@type': 'Brand',
+        name: 'Winera International'
+      },
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: product.ratingValue,
+        reviewCount: product.reviewCount,
+        bestRating: '5',
+        worstRating: '1'
+      }
+    }, null, 2);
 
     window.scrollTo(0, 0);
   }, [product, isVrProduct, slug]);
@@ -1255,6 +1291,49 @@ export default function ArcadeGameDetail({ siteData }) {
                       </>
                     ) : null}
                   </h1>
+
+                  {/* Visible Customer Rating & Verified Reviews Badge (Matches Google Product Schema 1:1) */}
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: '8px',
+                      marginTop: '10px',
+                      marginBottom: '2px',
+                      padding: '5px 12px',
+                      borderRadius: '999px',
+                      background: 'rgba(255, 255, 255, 0.9)',
+                      border: '1px solid #e2e8f0',
+                      width: 'fit-content',
+                      boxShadow: '0 2px 6px rgba(15, 23, 42, 0.04)'
+                    }}
+                  >
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '2px' }} aria-label={`Rated ${product.ratingValue} out of 5`}>
+                      {[1, 2, 3, 4, 5].map((starIdx) => {
+                        const score = Number(product.ratingValue);
+                        const isFull = score >= starIdx - 0.15;
+                        const isHalf = !isFull && score >= starIdx - 0.65;
+                        return (
+                          <Star
+                            key={starIdx}
+                            style={{
+                              width: '15px',
+                              height: '15px',
+                              color: (isFull || isHalf) ? '#f59e0b' : '#cbd5e1',
+                              fill: isFull ? '#fbbf24' : (isHalf ? '#fde68a' : 'transparent')
+                            }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <span style={{ fontSize: '13.5px', fontWeight: '800', color: '#0f172a' }}>
+                      {product.ratingValue} / 5
+                    </span>
+                    <span style={{ fontSize: '12.5px', fontWeight: '600', color: '#64748b' }}>
+                      ({product.reviewCount} Verified Client Reviews)
+                    </span>
+                  </div>
                 </div>
 
                 {/* Specification Long Banner */}

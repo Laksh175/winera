@@ -3883,196 +3883,196 @@ export const SEO_SCHEMAS = {
             "position": 1,
             "name": "Soft Play vs Trampoline Park: Which Is Better for Your Space?",
             "url": "https://winera.in/blog/indoor-soft-play-vs-trampoline-park",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53400/winera_uploads/blogs/blog-cover-1.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353400/winera_uploads/blogs/blog-cover-1.jpg"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "What Can Indoor Playground Equipment Do for Our Kids?",
             "url": "https://winera.in/blog/indoor-playground-equipment-benefits-for-kids",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53401/winera_uploads/blogs/blog-cover-2.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353401/winera_uploads/blogs/blog-cover-2.jpg"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Trampoline Park vs Soft Play Area: Which is Best for Small Spaces?",
             "url": "https://winera.in/blog/trampoline-park-vs-soft-play-area",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53402/winera_uploads/blogs/blog-cover-3.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353402/winera_uploads/blogs/blog-cover-3.jpg"
           },
           {
             "@type": "ListItem",
             "position": 4,
             "name": "Why Turnkey Manufacturing Solutions Are Best for New Amusement Businesses",
             "url": "https://winera.in/blog/turnkey-amusement-park-solutions",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53403/winera_uploads/blogs/blog-cover-4.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353403/winera_uploads/blogs/blog-cover-4.jpg"
           },
           {
             "@type": "ListItem",
             "position": 5,
             "name": "The History and Some Fun Facts About Bumper Cars",
             "url": "https://winera.in/blog/history-facts-about-bumper-cars",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53404/winera_uploads/blogs/blog-cover-5.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353404/winera_uploads/blogs/blog-cover-5.jpg"
           },
           {
             "@type": "ListItem",
             "position": 6,
             "name": "Soft Play Areas for Different Age Groups: Tailoring Designs for Toddlers to Tweens",
             "url": "https://winera.in/blog/soft-play-areas-for-different-ages",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53405/winera_uploads/blogs/blog-cover-6.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353405/winera_uploads/blogs/blog-cover-6.jpg"
           },
           {
             "@type": "ListItem",
             "position": 7,
             "name": "Find The Best Custom Themed Soft Play Equipment Manufacturer",
             "url": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53406/winera_uploads/blogs/blog-cover-7.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353406/winera_uploads/blogs/blog-cover-7.jpg"
           },
           {
             "@type": "ListItem",
             "position": 8,
             "name": "How to Set Up a Profitable VR Gaming Zone with the Latest Machines",
             "url": "https://winera.in/blog/set-up-profitable-vr-gaming-zone",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53407/winera_uploads/blogs/blog-cover-8.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353407/winera_uploads/blogs/blog-cover-8.jpg"
           },
           {
             "@type": "ListItem",
             "position": 9,
             "name": "How to Start an Arcade Game Business: A Step-by-Step Guide",
             "url": "https://winera.in/blog/arcade-game-business-startup-guide",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53408/winera_uploads/blogs/blog-cover-9.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353408/winera_uploads/blogs/blog-cover-9.jpg"
           },
           {
             "@type": "ListItem",
             "position": 10,
             "name": "Why Bumper Cars are a Profitable Attraction for FECs and Amusement Parks",
             "url": "https://winera.in/blog/why-bumper-cars-profitable-attraction",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53408/winera_uploads/blogs/blog-cover-10.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353408/winera_uploads/blogs/blog-cover-10.jpg"
           },
           {
             "@type": "ListItem",
             "position": 11,
             "name": "5 Key Features of a VR Gaming Machine Manufacturer",
             "url": "https://winera.in/blog/features-of-vr-gaming-machine-manufacturer",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53410/winera_uploads/blogs/blog-cover-11.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353410/winera_uploads/blogs/blog-cover-11.jpg"
           },
           {
             "@type": "ListItem",
             "position": 12,
             "name": "Top 5 Trends in Amusement Park Design Every Manufacturer Should Know",
             "url": "https://winera.in/blog/top-trends-in-amusement-park-design",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53411/winera_uploads/blogs/blog-cover-12.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353411/winera_uploads/blogs/blog-cover-12.jpg"
           },
           {
             "@type": "ListItem",
             "position": 13,
             "name": "Bowling Equipment Maintenance Checklist Keep Your Bowling Gear in Top Condition",
             "url": "https://winera.in/blog/bowling-equipment-maintenance-checklist",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53412/winera_uploads/blogs/blog-cover-13.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353412/winera_uploads/blogs/blog-cover-13.jpg"
           },
           {
             "@type": "ListItem",
             "position": 14,
             "name": "Top Trends in Amusement Park Ride Manufacturing",
             "url": "https://winera.in/blog/trends-in-amusement-park-ride",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53412/winera_uploads/blogs/blog-cover-14.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353412/winera_uploads/blogs/blog-cover-14.jpg"
           },
           {
             "@type": "ListItem",
             "position": 15,
             "name": "How to Choose the Right Trampoline Park Manufacturer?",
             "url": "https://winera.in/blog/how-choose-trampoline-park-manufacturer",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53415/winera_uploads/blogs/blog-cover-15.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353415/winera_uploads/blogs/blog-cover-15.jpg"
           },
           {
             "@type": "ListItem",
             "position": 16,
             "name": "How to Choose Amusement Equipment Manufacturer",
             "url": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53417/winera_uploads/blogs/blog-cover-16.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353417/winera_uploads/blogs/blog-cover-16.jpg"
           },
           {
             "@type": "ListItem",
             "position": 17,
             "name": "Why Game Zones Are the Future of Family Entertainment",
             "url": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53418/winera_uploads/blogs/blog-cover-17.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353418/winera_uploads/blogs/blog-cover-17.jpg"
           },
           {
             "@type": "ListItem",
             "position": 18,
             "name": "How FEC Parks Are Redefining Family Entertainment in India",
             "url": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53419/winera_uploads/blogs/blog-cover-18.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353419/winera_uploads/blogs/blog-cover-18.jpg"
           },
           {
             "@type": "ListItem",
             "position": 19,
             "name": "Why Bowling Alleys Are Must-Have for Every Modern Game Zone",
-            "url": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game -zone",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53420/winera_uploads/blogs/blog-cover-19.jpg"
+            "url": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game-zone",
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353420/winera_uploads/blogs/blog-cover-19.jpg"
           },
           {
             "@type": "ListItem",
             "position": 20,
             "name": "Indoor Play Equipment: Essential Picks for a Fun Home Environment",
-            "url": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-envi ronment",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53421/winera_uploads/blogs/blog-cover-20.jpg"
+            "url": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-environment",
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353421/winera_uploads/blogs/blog-cover-20.jpg"
           },
           {
             "@type": "ListItem",
             "position": 21,
             "name": "How to Choose the Right Indoor Amusement Games for Your Space",
             "url": "https://winera.in/blog/how-to-choose-the-right-indoor-amusement-games-for-your-space",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53422/winera_uploads/blogs/blog-cover-21.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353422/winera_uploads/blogs/blog-cover-21.jpg"
           },
           {
             "@type": "ListItem",
             "position": 22,
             "name": "Top Trends in Trampoline Park Design and Development for 2025",
             "url": "https://winera.in/blog/top-trends-in-trampoline-park-design-and-development-for-2025",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53423/winera_uploads/blogs/blog-cover-22.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353423/winera_uploads/blogs/blog-cover-22.jpg"
           },
           {
             "@type": "ListItem",
             "position": 23,
             "name": "Arcade Setups for Malls: What You Need to Know",
             "url": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53424/winera_uploads/blogs/blog-cover-23.jpg"
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353424/winera_uploads/blogs/blog-cover-23.jpg"
           },
           {
             "@type": "ListItem",
             "position": 24,
             "name": "Why Trampoline Parks Are a Growing Business Opportunity in India",
-            "url": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-i n-india",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53425/winera_uploads/blogs/blog-cover-24.jpg"
+            "url": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-in-india",
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353425/winera_uploads/blogs/blog-cover-24.jpg"
           },
           {
             "@type": "ListItem",
             "position": 25,
             "name": "Best Arcade Games for Indian Indoor Parks: What's Trending in 2025",
-            "url": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending -in-2025",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53427/winera_uploads/blogs/blog-cover-25.jpg"
+            "url": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending-in-2025",
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353427/winera_uploads/blogs/blog-cover-25.jpg"
           },
           {
             "@type": "ListItem",
             "position": 26,
             "name": "The Evolution of Arcade Games: A Deep Look Into Gaming History",
-            "url": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53428/winera_uploads/blogs/blog-cover-26.jpg"
+            "url": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history",
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353428/winera_uploads/blogs/blog-cover-26.jpg"
           },
           {
             "@type": "ListItem",
             "position": 27,
             "name": "How Winera Helps You Set Up a Profitable Indoor Amusement Park in India",
-            "url": "https://winera.in/blog/how-winera-helps-you-set-up-a-profitable-indoor-amuseme nt-park-in-india",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53429/winera_uploads/blogs/blog-cover-27.jpg"
+            "url": "https://winera.in/blog/how-winera-helps-you-set-up-a-profitable-indoor-amusement-park-in-india",
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353429/winera_uploads/blogs/blog-cover-27.jpg"
           },
           {
             "@type": "ListItem",
             "position": 28,
             "name": "How to Open a Play Arena for Kids? Indoor Play Area for Kids",
-            "url": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kid s",
-            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v17913 53430/winera_uploads/blogs/blog-cover-28.jpg"
+            "url": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kids",
+            "image": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_600/v1791353430/winera_uploads/blogs/blog-cover-28.jpg"
           }
         ]
       },
@@ -4714,7 +4714,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/indoor-soft-play-vs-trampoline-park#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353400/winera_uploads/blogs/blog-cover-1.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353400/winera_uploads/blogs/blog-cover-1.jpg",
         "width": 1400,
         "height": 793,
         "caption": "Soft Play vs Trampoline Park: Which Is Better for Your Space?"
@@ -4826,19 +4826,19 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/indoor-playground-equipment-benefits-for-kids#breadcrum b"
+          "@id": "https://winera.in/blog/indoor-playground-equipment-benefits-for-kids#breadcrumb"
         },
         "mainEntity": {
           "@id": "https://winera.in/blog/indoor-playground-equipment-benefits-for-kids#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/indoor-playground-equipment-benefits-for-kids#primaryima ge"
+          "@id": "https://winera.in/blog/indoor-playground-equipment-benefits-for-kids#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/indoor-playground-equipment-benefits-for-kids#primaryima ge",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353401/winera_uploads/blogs/blog-cover-2.jpg",
+        "@id": "https://winera.in/blog/indoor-playground-equipment-benefits-for-kids#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353401/winera_uploads/blogs/blog-cover-2.jpg",
         "width": 1400,
         "height": 733,
         "caption": "What Can Indoor Playground Equipment Do for Our Kids?"
@@ -4849,7 +4849,7 @@ export const SEO_SCHEMAS = {
         "headline": "What Can Indoor Playground Equipment Do for Our Kids?",
         "description": "How indoor playground equipment helps kids grow: physical development, cognitive and emotional growth, social skills and safe play in well-planned play areas.",
         "image": {
-          "@id": "https://winera.in/blog/indoor-playground-equipment-benefits-for-kids#primaryima ge"
+          "@id": "https://winera.in/blog/indoor-playground-equipment-benefits-for-kids#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -4905,7 +4905,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/indoor-playground-equipment-benefits-for-kids#breadcrum b",
+        "@id": "https://winera.in/blog/indoor-playground-equipment-benefits-for-kids#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -4958,7 +4958,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/trampoline-park-vs-soft-play-area#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353402/winera_uploads/blogs/blog-cover-3.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353402/winera_uploads/blogs/blog-cover-3.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Trampoline Park vs Soft Play Area: Which is Best for Small Spaces?"
@@ -5086,7 +5086,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/turnkey-amusement-park-solutions#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353403/winera_uploads/blogs/blog-cover-4.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353403/winera_uploads/blogs/blog-cover-4.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Why Turnkey Manufacturing Solutions Are Best for New Amusement Businesses"
@@ -5205,7 +5205,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/history-facts-about-bumper-cars#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353404/winera_uploads/blogs/blog-cover-5.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353404/winera_uploads/blogs/blog-cover-5.jpg",
         "width": 1400,
         "height": 733,
         "caption": "The History and Some Fun Facts About Bumper Cars"
@@ -5325,7 +5325,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/soft-play-areas-for-different-ages#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353405/winera_uploads/blogs/blog-cover-6.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353405/winera_uploads/blogs/blog-cover-6.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Soft Play Areas for Different Age Groups: Tailoring Designs for Toddlers to Tweens"
@@ -5420,7 +5420,7 @@ export const SEO_SCHEMAS = {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#webpa ge",
+        "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#webpage",
         "url": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer",
         "name": "Custom Soft Play Manufacturer | Winera International",
         "description": "Custom themed soft play equipment lets you match your play area to any brand or story. Winera International designs and manufactures it in India.",
@@ -5432,19 +5432,19 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#breadcr umb"
+          "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#breadcrumb"
         },
         "mainEntity": {
           "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#primary image"
+          "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#primary image",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353406/winera_uploads/blogs/blog-cover-7.jpg",
+        "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353406/winera_uploads/blogs/blog-cover-7.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Find The Best Custom Themed Soft Play Equipment Manufacturer"
@@ -5455,7 +5455,7 @@ export const SEO_SCHEMAS = {
         "headline": "Find The Best Custom Themed Soft Play Equipment Manufacturer",
         "description": "Choosing a custom themed soft play manufacturer? Look for theme customisation, safety standards, durability, innovation and complete installation support.",
         "image": {
-          "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#primary image"
+          "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -5477,7 +5477,7 @@ export const SEO_SCHEMAS = {
           }
         },
         "mainEntityOfPage": {
-          "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#webpa ge"
+          "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#webpage"
         },
         "isPartOf": {
           "@type": "Blog",
@@ -5510,7 +5510,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#breadcr umb",
+        "@id": "https://winera.in/blog/custom-themed-soft-play-equipment-manufacturer#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -5563,7 +5563,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/set-up-profitable-vr-gaming-zone#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353407/winera_uploads/blogs/blog-cover-8.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353407/winera_uploads/blogs/blog-cover-8.jpg",
         "width": 1400,
         "height": 733,
         "caption": "How to Set Up a Profitable VR Gaming Zone with the Latest Machines"
@@ -5683,7 +5683,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/arcade-game-business-startup-guide#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353408/winera_uploads/blogs/blog-cover-9.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353408/winera_uploads/blogs/blog-cover-9.jpg",
         "width": 1400,
         "height": 733,
         "caption": "How to Start an Arcade Game Business: A Step-by-Step Guide"
@@ -5802,7 +5802,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/why-bumper-cars-profitable-attraction#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353408/winera_uploads/blogs/blog-cover-10.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353408/winera_uploads/blogs/blog-cover-10.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Why Bumper Cars are a Profitable Attraction for FECs and Amusement Parks"
@@ -5915,13 +5915,13 @@ export const SEO_SCHEMAS = {
           "@id": "https://winera.in/blog/features-of-vr-gaming-machine-manufacturer#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/features-of-vr-gaming-machine-manufacturer#primaryimag e"
+          "@id": "https://winera.in/blog/features-of-vr-gaming-machine-manufacturer#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/features-of-vr-gaming-machine-manufacturer#primaryimag e",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353410/winera_uploads/blogs/blog-cover-11.jpg",
+        "@id": "https://winera.in/blog/features-of-vr-gaming-machine-manufacturer#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353410/winera_uploads/blogs/blog-cover-11.jpg",
         "width": 1400,
         "height": 733,
         "caption": "5 Key Features of a VR Gaming Machine Manufacturer"
@@ -5932,7 +5932,7 @@ export const SEO_SCHEMAS = {
         "headline": "5 Key Features of a VR Gaming Machine Manufacturer",
         "description": "5 features to look for in a VR gaming machine manufacturer: advanced technology, customisation, durability and safety, training and support, and great content.",
         "image": {
-          "@id": "https://winera.in/blog/features-of-vr-gaming-machine-manufacturer#primaryimag e"
+          "@id": "https://winera.in/blog/features-of-vr-gaming-machine-manufacturer#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -6041,7 +6041,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/top-trends-in-amusement-park-design#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353411/winera_uploads/blogs/blog-cover-12.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353411/winera_uploads/blogs/blog-cover-12.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Top 5 Trends in Amusement Park Design Every Manufacturer Should Know"
@@ -6160,7 +6160,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/bowling-equipment-maintenance-checklist#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353412/winera_uploads/blogs/blog-cover-13.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353412/winera_uploads/blogs/blog-cover-13.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Bowling Equipment Maintenance Checklist Keep Your Bowling Gear in Top Condition"
@@ -6279,7 +6279,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/trends-in-amusement-park-ride#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353412/winera_uploads/blogs/blog-cover-14.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353412/winera_uploads/blogs/blog-cover-14.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Top Trends in Amusement Park Ride Manufacturing"
@@ -6399,7 +6399,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/how-choose-trampoline-park-manufacturer#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353415/winera_uploads/blogs/blog-cover-15.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353415/winera_uploads/blogs/blog-cover-15.jpg",
         "width": 1400,
         "height": 733,
         "caption": "How to Choose the Right Trampoline Park Manufacturer?"
@@ -6494,7 +6494,7 @@ export const SEO_SCHEMAS = {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#webpa ge",
+        "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#webpage",
         "url": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer",
         "name": "Amusement Equipment Buying Guide | Winera International",
         "description": "Choosing an amusement equipment manufacturer? Check experience, quality, safety certification and support to find the right partner. Read the full guide.",
@@ -6506,19 +6506,19 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#breadcr umb"
+          "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#breadcrumb"
         },
         "mainEntity": {
           "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#primary image"
+          "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#primary image",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353417/winera_uploads/blogs/blog-cover-16.jpg",
+        "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353417/winera_uploads/blogs/blog-cover-16.jpg",
         "width": 1400,
         "height": 733,
         "caption": "How to Choose Amusement Equipment Manufacturer"
@@ -6529,7 +6529,7 @@ export const SEO_SCHEMAS = {
         "headline": "How to Choose Amusement Equipment Manufacturer",
         "description": "How to choose an amusement equipment manufacturer: check safety, experience, customisation, after-sales support, value, local compliance and past projects.",
         "image": {
-          "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#primary image"
+          "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -6551,7 +6551,7 @@ export const SEO_SCHEMAS = {
           }
         },
         "mainEntityOfPage": {
-          "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#webpa ge"
+          "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#webpage"
         },
         "isPartOf": {
           "@type": "Blog",
@@ -6589,7 +6589,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#breadcr umb",
+        "@id": "https://winera.in/blog/how-choose-amusement-equipment-manufacturer#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -6618,7 +6618,7 @@ export const SEO_SCHEMAS = {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#w ebpage",
+        "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#webpage",
         "url": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment",
         "name": "Game Zones Are the Future of Fun | Winera International",
         "description": "Game zones are shaping the future of family entertainment, drawing all ages with interactive, all-weather fun. See why they're a smart investment.",
@@ -6630,30 +6630,30 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#br eadcrumb"
+          "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#breadcrumb"
         },
         "mainEntity": {
-          "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#ar ticle"
+          "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#pr imaryimage"
+          "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#pr imaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353418/winera_uploads/blogs/blog-cover-17.jpg",
+        "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353418/winera_uploads/blogs/blog-cover-17.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Why Game Zones Are the Future of Family Entertainment"
       },
       {
         "@type": "BlogPosting",
-        "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#ar ticle",
+        "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#article",
         "headline": "Why Game Zones Are the Future of Family Entertainment",
         "description": "Why game zones are the future of family entertainment: fun, socialising and relaxation in one place, with fresh equipment and safe, inclusive play for all ages.",
         "image": {
-          "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#pr imaryimage"
+          "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -6676,7 +6676,7 @@ export const SEO_SCHEMAS = {
           }
         },
         "mainEntityOfPage": {
-          "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#w ebpage"
+          "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#webpage"
         },
         "isPartOf": {
           "@type": "Blog",
@@ -6714,7 +6714,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#br eadcrumb",
+        "@id": "https://winera.in/blog/why-game-zones-are-the-future-of-family-entertainment#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -6743,7 +6743,7 @@ export const SEO_SCHEMAS = {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india #webpage",
+        "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#webpage",
         "url": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india",
         "name": "FEC Parks in India: A New Era | Winera International",
         "description": "FEC parks are redefining family entertainment in India, bringing games, rides and play into one indoor space for all ages. See the trend.",
@@ -6755,30 +6755,30 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india #breadcrumb"
+          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#breadcrumb"
         },
         "mainEntity": {
-          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india #article"
+          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india #primaryimage"
+          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india #primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353419/winera_uploads/blogs/blog-cover-18.jpg",
+        "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353419/winera_uploads/blogs/blog-cover-18.jpg",
         "width": 1400,
         "height": 733,
         "caption": "How FEC Parks Are Redefining Family Entertainment in India"
       },
       {
         "@type": "BlogPosting",
-        "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india #article",
+        "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#article",
         "headline": "How FEC Parks Are Redefining Family Entertainment in India",
         "description": "How FEC parks are changing family entertainment in India: why they are growing, what families love, from bowling and arcades to VR, and the developer's role.",
         "image": {
-          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india #primaryimage"
+          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -6800,7 +6800,7 @@ export const SEO_SCHEMAS = {
           }
         },
         "mainEntityOfPage": {
-          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india #webpage"
+          "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#webpage"
         },
         "isPartOf": {
           "@type": "Blog",
@@ -6852,7 +6852,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india #breadcrumb",
+        "@id": "https://winera.in/blog/how-fec-parks-are-redefining-family-entertainment-in-india#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -6881,8 +6881,8 @@ export const SEO_SCHEMAS = {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game -zone#webpage",
-        "url": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game -zone",
+        "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game-zone#webpage",
+        "url": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game-zone",
         "name": "Bowling Alleys for Modern Game Zones | Winera International",
         "description": "A bowling alley adds broad appeal, longer visits and repeat footfall to any game zone. See why it's a smart addition for venue owners in India.",
         "inLanguage": "en-IN",
@@ -6893,30 +6893,30 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game -zone#breadcrumb"
+          "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game-zone#breadcrumb"
         },
         "mainEntity": {
-          "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game -zone#article"
+          "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game-zone#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game -zone#primaryimage"
+          "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game-zone#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game -zone#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353420/winera_uploads/blogs/blog-cover-19.jpg",
+        "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game-zone#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353420/winera_uploads/blogs/blog-cover-19.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Why Bowling Alleys Are Must-Have for Every Modern Game Zone"
       },
       {
         "@type": "BlogPosting",
-        "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game -zone#article",
+        "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game-zone#article",
         "headline": "Why Bowling Alleys Are Must-Have for Every Modern Game Zone",
         "description": "Why every modern game zone needs a bowling alley: it boosts revenue, brings all ages together, impresses with modern features and is built to last for years.",
         "image": {
-          "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game -zone#primaryimage"
+          "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game-zone#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -6938,7 +6938,7 @@ export const SEO_SCHEMAS = {
           }
         },
         "mainEntityOfPage": {
-          "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game -zone#webpage"
+          "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game-zone#webpage"
         },
         "isPartOf": {
           "@type": "Blog",
@@ -6971,7 +6971,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game -zone#breadcrumb",
+        "@id": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game-zone#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -6989,7 +6989,7 @@ export const SEO_SCHEMAS = {
             "@type": "ListItem",
             "position": 3,
             "name": "Why Bowling Alleys Are Must-Have for Every Modern Game Zone",
-            "item": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game -zone"
+            "item": "https://winera.in/blog/why-bowling-alleys-are-must-have-for-every-modern-game-zone"
           }
         ]
       }
@@ -7000,8 +7000,8 @@ export const SEO_SCHEMAS = {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-envi ronment#webpage",
-        "url": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-envi ronment",
+        "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-environment#webpage",
+        "url": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-environment",
         "name": "Best Indoor Play Equipment for Kids | Winera International",
         "description": "Which indoor play equipment is worth it for a home? Explore essential, safe picks that keep kids active and entertained indoors. See the full list.",
         "inLanguage": "en-IN",
@@ -7012,30 +7012,30 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-envi ronment#breadcrumb"
+          "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-environment#breadcrumb"
         },
         "mainEntity": {
-          "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-envi ronment#article"
+          "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-environment#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-envi ronment#primaryimage"
+          "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-environment#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-envi ronment#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353421/winera_uploads/blogs/blog-cover-20.jpg",
+        "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-environment#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353421/winera_uploads/blogs/blog-cover-20.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Indoor Play Equipment: Essential Picks for a Fun Home Environment"
       },
       {
         "@type": "BlogPosting",
-        "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-envi ronment#article",
+        "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-environment#article",
         "headline": "Indoor Play Equipment: Essential Picks for a Fun Home Environment",
         "description": "Essential indoor play equipment for home: slides, ball pits, climbing walls, play tents, activity cubes and trampolines, plus tips to set up a safe play area.",
         "image": {
-          "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-envi ronment#primaryimage"
+          "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-environment#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -7058,7 +7058,7 @@ export const SEO_SCHEMAS = {
           }
         },
         "mainEntityOfPage": {
-          "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-envi ronment#webpage"
+          "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-environment#webpage"
         },
         "isPartOf": {
           "@type": "Blog",
@@ -7091,7 +7091,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-envi ronment#breadcrumb",
+        "@id": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-environment#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -7109,7 +7109,7 @@ export const SEO_SCHEMAS = {
             "@type": "ListItem",
             "position": 3,
             "name": "Indoor Play Equipment: Essential Picks for a Fun Home Environment",
-            "item": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-envi ronment"
+            "item": "https://winera.in/blog/indoor-play-equipment-essential-picks-for-a-fun-home-environment"
           }
         ]
       }
@@ -7144,7 +7144,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/how-to-choose-the-right-indoor-amusement-games-for-your-space#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353422/winera_uploads/blogs/blog-cover-21.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353422/winera_uploads/blogs/blog-cover-21.jpg",
         "width": 1400,
         "height": 733,
         "caption": "How to Choose the Right Indoor Amusement Games for Your Space"
@@ -7278,7 +7278,7 @@ export const SEO_SCHEMAS = {
       {
         "@type": "ImageObject",
         "@id": "https://winera.in/blog/top-trends-in-trampoline-park-design-and-development-for-2025#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353423/winera_uploads/blogs/blog-cover-22.jpg",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353423/winera_uploads/blogs/blog-cover-22.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Top Trends in Trampoline Park Design and Development for 2025"
@@ -7373,7 +7373,7 @@ export const SEO_SCHEMAS = {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#webpage ",
+        "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#webpage",
         "url": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know",
         "name": "Mall Arcade Setup Guide | Winera International",
         "description": "Planning an arcade Setups in a mall? Learn what you need to know about games, space, footfall and setup to open a profitable spot. A guide for owners.",
@@ -7385,19 +7385,19 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#breadcru mb"
+          "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#breadcrumb"
         },
         "mainEntity": {
           "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#primaryi mage"
+          "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#primaryi mage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353424/winera_uploads/blogs/blog-cover-23.jpg",
+        "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353424/winera_uploads/blogs/blog-cover-23.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Arcade Setups for Malls: What You Need to Know"
@@ -7408,7 +7408,7 @@ export const SEO_SCHEMAS = {
         "headline": "Arcade Setups for Malls: What You Need to Know",
         "description": "Planning a mall arcade? See how to pick the right game mix, layout and atmosphere, why location near food courts matters, and what setup companies provide.",
         "image": {
-          "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#primaryi mage"
+          "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -7431,7 +7431,7 @@ export const SEO_SCHEMAS = {
           }
         },
         "mainEntityOfPage": {
-          "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#webpage "
+          "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#webpage"
         },
         "isPartOf": {
           "@type": "Blog",
@@ -7469,7 +7469,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#breadcru mb",
+        "@id": "https://winera.in/blog/arcade-setups-for-malls-what-you-need-to-know#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -7498,8 +7498,8 @@ export const SEO_SCHEMAS = {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-i n-india#webpage",
-        "url": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-i n-india",
+        "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-in-india#webpage",
+        "url": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-in-india",
         "name": "Trampoline Park Business in India | Winera International",
         "description": "Why are trampoline parks a growing business in India? Strong footfall and all-ages appeal are fuelling demand. See the opportunity for owners. Read the guide.",
         "inLanguage": "en-IN",
@@ -7510,30 +7510,30 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-i n-india#breadcrumb"
+          "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-in-india#breadcrumb"
         },
         "mainEntity": {
-          "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-i n-india#article"
+          "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-in-india#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-i n-india#primaryimage"
+          "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-in-india#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-i n-india#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353425/winera_uploads/blogs/blog-cover-24.jpg",
+        "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-in-india#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353425/winera_uploads/blogs/blog-cover-24.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Why Trampoline Parks Are a Growing Business Opportunity in India"
       },
       {
         "@type": "BlogPosting",
-        "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-i n-india#article",
+        "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-in-india#article",
         "headline": "Why Trampoline Parks Are a Growing Business Opportunity in India",
         "description": "Why trampoline parks are a growing business in India: demand in metro and tier-2 cities, activities for all ages, lean staffing and multiple revenue streams.",
         "image": {
-          "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-i n-india#primaryimage"
+          "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-in-india#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -7555,7 +7555,7 @@ export const SEO_SCHEMAS = {
           }
         },
         "mainEntityOfPage": {
-          "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-i n-india#webpage"
+          "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-in-india#webpage"
         },
         "isPartOf": {
           "@type": "Blog",
@@ -7592,7 +7592,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-i n-india#breadcrumb",
+        "@id": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-in-india#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -7610,7 +7610,7 @@ export const SEO_SCHEMAS = {
             "@type": "ListItem",
             "position": 3,
             "name": "Why Trampoline Parks Are a Growing Business Opportunity in India",
-            "item": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-i n-india"
+            "item": "https://winera.in/blog/why-trampoline-parks-are-a-growing-business-opportunity-in-india"
           }
         ]
       }
@@ -7621,8 +7621,8 @@ export const SEO_SCHEMAS = {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending -in-2025#webpage",
-        "url": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending -in-2025",
+        "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending-in-2025#webpage",
+        "url": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending-in-2025",
         "name": "Trending Arcade Games in India | Winera International",
         "description": "Which arcade games are trending for Indian indoor parks? Explore the popular picks drawing crowds and keeping players coming back. A guide for owners.",
         "inLanguage": "en-IN",
@@ -7633,30 +7633,30 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending -in-2025#breadcrumb"
+          "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending-in-2025#breadcrumb"
         },
         "mainEntity": {
-          "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending -in-2025#article"
+          "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending-in-2025#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending -in-2025#primaryimage"
+          "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending-in-2025#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending -in-2025#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353427/winera_uploads/blogs/blog-cover-25.jpg",
+        "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending-in-2025#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353427/winera_uploads/blogs/blog-cover-25.jpg",
         "width": 1400,
         "height": 733,
         "caption": "Best Arcade Games for Indian Indoor Parks: What's Trending in 2025"
       },
       {
         "@type": "BlogPosting",
-        "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending -in-2025#article",
+        "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending-in-2025#article",
         "headline": "Best Arcade Games for Indian Indoor Parks: What's Trending in 2025",
         "description": "Top arcade games for Indian indoor parks: immersive VR racing and shooters, interactive AR games for kids, and ticket redemption games that bring players back.",
         "image": {
-          "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending -in-2025#primaryimage"
+          "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending-in-2025#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -7678,7 +7678,7 @@ export const SEO_SCHEMAS = {
           }
         },
         "mainEntityOfPage": {
-          "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending -in-2025#webpage"
+          "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending-in-2025#webpage"
         },
         "isPartOf": {
           "@type": "Blog",
@@ -7725,7 +7725,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending -in-2025#breadcrumb",
+        "@id": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending-in-2025#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -7743,7 +7743,7 @@ export const SEO_SCHEMAS = {
             "@type": "ListItem",
             "position": 3,
             "name": "Best Arcade Games for Indian Indoor Parks: What's Trending in 2025",
-            "item": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending -in-2025"
+            "item": "https://winera.in/blog/best-arcade-games-for-indian-indoor-parks-whats-trending-in-2025"
           }
         ]
       }
@@ -7754,8 +7754,8 @@ export const SEO_SCHEMAS = {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#webpage",
-        "url": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story",
+        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#webpage",
+        "url": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history",
         "name": "The Evolution of Arcade Games | Winera International",
         "description": "The history of arcade games is a journey from early coin-operated classics to today's immersive machines. Explore how arcade gaming evolved.",
         "inLanguage": "en-IN",
@@ -7766,30 +7766,30 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#breadcrumb"
+          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#breadcrumb"
         },
         "mainEntity": {
-          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#article"
+          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#primaryimage"
+          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353428/winera_uploads/blogs/blog-cover-26.jpg",
+        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353428/winera_uploads/blogs/blog-cover-26.jpg",
         "width": 1400,
         "height": 733,
         "caption": "The Evolution of Arcade Games: A Deep Look Into Gaming History"
       },
       {
         "@type": "BlogPosting",
-        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#article",
+        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#article",
         "headline": "The Evolution of Arcade Games: A Deep Look Into Gaming History",
         "description": "From Atari's Pong and the golden age of Pac-Man and Space Invaders to today's modern machines, see how arcade games have evolved and where they stand now.",
         "image": {
-          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#primaryimage"
+          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -7812,7 +7812,7 @@ export const SEO_SCHEMAS = {
           }
         },
         "mainEntityOfPage": {
-          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#webpage"
+          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#webpage"
         },
         "isPartOf": {
           "@type": "Blog",
@@ -7865,7 +7865,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#breadcrumb",
+        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -7883,7 +7883,7 @@ export const SEO_SCHEMAS = {
             "@type": "ListItem",
             "position": 3,
             "name": "The Evolution of Arcade Games: A Deep Look Into Gaming History",
-            "item": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story"
+            "item": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history"
           }
         ]
       }
@@ -7894,8 +7894,8 @@ export const SEO_SCHEMAS = {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#webpage",
-        "url": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story",
+        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#webpage",
+        "url": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history",
         "name": "Indoor Amusement Park Setup | Winera International",
         "description": "Planning an indoor amusement park in India? Winera International handles design, equipment and turnkey setup to get your venue profitable.",
         "inLanguage": "en-IN",
@@ -7906,30 +7906,30 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#breadcrumb"
+          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#breadcrumb"
         },
         "mainEntity": {
-          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#article"
+          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#primaryimage"
+          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353428/winera_uploads/blogs/blog-cover-26.jpg",
+        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353428/winera_uploads/blogs/blog-cover-26.jpg",
         "width": 1400,
         "height": 733,
         "caption": "The Evolution of Arcade Games: A Deep Look Into Gaming History"
       },
       {
         "@type": "BlogPosting",
-        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#article",
+        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#article",
         "headline": "The Evolution of Arcade Games: A Deep Look Into Gaming History",
         "description": "From Atari's Pong and the golden age of Pac-Man and Space Invaders to today's modern machines, see how arcade games have evolved and where they stand now.",
         "image": {
-          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#primaryimage"
+          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -7952,7 +7952,7 @@ export const SEO_SCHEMAS = {
           }
         },
         "mainEntityOfPage": {
-          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#webpage"
+          "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#webpage"
         },
         "isPartOf": {
           "@type": "Blog",
@@ -8005,7 +8005,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story#breadcrumb",
+        "@id": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -8023,7 +8023,7 @@ export const SEO_SCHEMAS = {
             "@type": "ListItem",
             "position": 3,
             "name": "The Evolution of Arcade Games: A Deep Look Into Gaming History",
-            "item": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-hi story"
+            "item": "https://winera.in/blog/the-evolution-of-arcade-games-a-deep-look-into-gaming-history"
           }
         ]
       }
@@ -8034,8 +8034,8 @@ export const SEO_SCHEMAS = {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kid s#webpage",
-        "url": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kid s",
+        "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kids#webpage",
+        "url": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kids",
         "name": "How to Open a Play Arena for Kids | Winera International",
         "description": "Planning a kids indoor play area? Learn the key steps space, soft play equipment, safety and budget to open a profitable venue in India.",
         "inLanguage": "en-IN",
@@ -8046,30 +8046,30 @@ export const SEO_SCHEMAS = {
           "url": "https://winera.in/"
         },
         "breadcrumb": {
-          "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kid s#breadcrumb"
+          "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kids#breadcrumb"
         },
         "mainEntity": {
-          "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kid s#article"
+          "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kids#article"
         },
         "primaryImageOfPage": {
-          "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kid s#primaryimage"
+          "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kids#primaryimage"
         }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kid s#primaryimage",
-        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791 353430/winera_uploads/blogs/blog-cover-28.jpg",
+        "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kids#primaryimage",
+        "url": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto,w_1400/v1791353430/winera_uploads/blogs/blog-cover-28.jpg",
         "width": 1400,
         "height": 733,
         "caption": "How to Open a Play Arena for Kids? Indoor Play Area for Kids"
       },
       {
         "@type": "BlogPosting",
-        "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kid s#article",
+        "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kids#article",
         "headline": "How to Open a Play Arena for Kids? Indoor Play Area for Kids",
         "description": "How to open a kids play arena: research the market and location, write a business plan, get fire, health and trade licences, and design a safe, zoned space.",
         "image": {
-          "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kid s#primaryimage"
+          "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kids#primaryimage"
         },
         "datePublished": "2026-09-12",
         "dateModified": "2026-09-12",
@@ -8091,7 +8091,7 @@ export const SEO_SCHEMAS = {
           }
         },
         "mainEntityOfPage": {
-          "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kid s#webpage"
+          "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kids#webpage"
         },
         "isPartOf": {
           "@type": "Blog",
@@ -8124,7 +8124,7 @@ export const SEO_SCHEMAS = {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kid s#breadcrumb",
+        "@id": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kids#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -8142,7 +8142,7 @@ export const SEO_SCHEMAS = {
             "@type": "ListItem",
             "position": 3,
             "name": "How to Open a Play Arena for Kids? Indoor Play Area for Kids",
-            "item": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kid s"
+            "item": "https://winera.in/blog/how-to-open-a-play-arena-for-kids-indoor-play-area-for-kids"
           }
         ]
       }

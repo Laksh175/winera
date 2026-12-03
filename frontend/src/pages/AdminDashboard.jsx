@@ -30,6 +30,8 @@ import HeaderDashboard from '../admin/HeaderDashboard';
 import FooterDashboard from '../admin/FooterDashboard';
 import PrivacyPolicyDashboard from '../admin/PrivacyPolicyDashboard';
 import TermsConditionsDashboard from '../admin/TermsConditionsDashboard';
+import AdminProductRatingFields from '../components/AdminProductRatingFields';
+import { resolveProductRating, sanitizeRatingFields } from '../utils/productRating';
 
 const DEFAULT_ARCADE_CATEGORIES = [
   "Arcade Games", "Claw Machine", "Redemption Game", "Kiddy Ride",
@@ -2758,6 +2760,12 @@ export default function AdminDashboard({ siteData, refreshContent }) {
         richestGallery = [item.img || item.imageUrl || masterMatch?.img || masterMatch?.imageUrl].filter(Boolean);
       }
 
+      const resolvedArcadeRating = resolveProductRating(
+        cardSlug,
+        item.ratingValue ?? item.rating ?? masterMatch?.ratingValue ?? masterMatch?.rating,
+        item.reviewCount ?? masterMatch?.reviewCount
+      );
+
       setModalItemData({
         ...defaultArcadeItem,
         ...(masterMatch || {}),
@@ -2766,6 +2774,8 @@ export default function AdminDashboard({ siteData, refreshContent }) {
         originalId: item._id || item.id || masterMatch?._id || masterMatch?.id || '',
         metaTitle: item.metaTitle || item.seoTitle || masterMatch?.metaTitle || masterMatch?.seoTitle || defaultArcadeItem.metaTitle || '',
         metaDescription: item.metaDescription || item.seoDescription || masterMatch?.metaDescription || masterMatch?.seoDescription || defaultArcadeItem.metaDescription || '',
+        ratingValue: resolvedArcadeRating.ratingValue,
+        reviewCount: resolvedArcadeRating.reviewCount,
         gallery: richestGallery
       });
       setIsModalOpen(true);
@@ -2845,6 +2855,12 @@ export default function AdminDashboard({ siteData, refreshContent }) {
         seoDescription: item.seoDescription || item.metaDescription || ''
       };
 
+      const resolvedVrRating = resolveProductRating(
+        cardSlug,
+        item.ratingValue ?? item.rating ?? vrMatch?.ratingValue ?? vrMatch?.rating,
+        item.reviewCount ?? vrMatch?.reviewCount
+      );
+
       setModalItemData({
         ...defaultVrItem,
         ...(vrMatch || {}),
@@ -2853,6 +2869,8 @@ export default function AdminDashboard({ siteData, refreshContent }) {
         originalId: item._id || item.id || vrMatch?._id || vrMatch?.id || '',
         metaTitle: item.metaTitle || item.seoTitle || vrMatch?.metaTitle || vrMatch?.seoTitle || defaultVrItem.metaTitle || '',
         metaDescription: item.metaDescription || item.seoDescription || vrMatch?.metaDescription || vrMatch?.seoDescription || defaultVrItem.metaDescription || '',
+        ratingValue: resolvedVrRating.ratingValue,
+        reviewCount: resolvedVrRating.reviewCount,
         gallery: richestVrGallery
       });
       setIsModalOpen(true);
@@ -3304,7 +3322,8 @@ export default function AdminDashboard({ siteData, refreshContent }) {
         metaTitle: modalItemData.metaTitle || modalItemData.seoTitle || '',
         metaDescription: modalItemData.metaDescription || modalItemData.seoDescription || '',
         seoTitle: modalItemData.metaTitle || modalItemData.seoTitle || '',
-        seoDescription: modalItemData.metaDescription || modalItemData.seoDescription || ''
+        seoDescription: modalItemData.metaDescription || modalItemData.seoDescription || '',
+        ...sanitizeRatingFields(cleanSlug, modalItemData.ratingValue, modalItemData.reviewCount)
       };
 
       if (modalMode === 'add') {
@@ -3444,7 +3463,8 @@ export default function AdminDashboard({ siteData, refreshContent }) {
         metaTitle: modalItemData.metaTitle || modalItemData.seoTitle || '',
         metaDescription: modalItemData.metaDescription || modalItemData.seoDescription || '',
         seoTitle: modalItemData.metaTitle || modalItemData.seoTitle || '',
-        seoDescription: modalItemData.metaDescription || modalItemData.seoDescription || ''
+        seoDescription: modalItemData.metaDescription || modalItemData.seoDescription || '',
+        ...sanitizeRatingFields(cleanSlug, modalItemData.ratingValue, modalItemData.reviewCount)
       };
 
       if (modalMode === 'add') {
@@ -6301,6 +6321,7 @@ export default function AdminDashboard({ siteData, refreshContent }) {
                         style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', fontSize: '12.5px' }}
                       />
                     </div>
+                    <AdminProductRatingFields modalItemData={modalItemData} setModalItemData={setModalItemData} />
                   </div>
                 </>
               )}
@@ -6743,6 +6764,7 @@ export default function AdminDashboard({ siteData, refreshContent }) {
                         style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', fontSize: '12.5px' }}
                       />
                     </div>
+                    <AdminProductRatingFields modalItemData={modalItemData} setModalItemData={setModalItemData} />
                   </div>
                 </>
               )}

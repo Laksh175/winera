@@ -3209,6 +3209,18 @@ export const mutateContentItem = async (req, res) => {
             cleanSet.slug = itemSlug;
             cleanSet.name = item.name || item.title;
             cleanSet.title = item.title || item.name;
+            if (item.ratingValue !== undefined && item.ratingValue !== null && item.ratingValue !== '') {
+              const rNum = Number(item.ratingValue);
+              if (Number.isFinite(rNum) && rNum >= 1 && rNum <= 5) {
+                cleanSet.ratingValue = Number(rNum.toFixed(1));
+              }
+            }
+            if (item.reviewCount !== undefined && item.reviewCount !== null && item.reviewCount !== '') {
+              const cNum = Math.floor(Number(item.reviewCount));
+              if (Number.isFinite(cNum) && cNum >= 1) {
+                cleanSet.reviewCount = cNum;
+              }
+            }
 
             const queryOr = [];
             const docId = _id || (id && mongoose.Types.ObjectId.isValid(id) ? id : null);
@@ -3244,6 +3256,7 @@ export const mutateContentItem = async (req, res) => {
         } catch (sErr) { }
       }
 
+      clearContentCache();
       return res.json({
         success: true,
         message: `${sectionKey} item ${action}ed successfully`,

@@ -13,6 +13,7 @@ import WineraImage from '../components/WineraImage';
 import ArcadeSwipeCardDeck from '../components/ArcadeSwipeCardDeck';
 import { fetchVrGames } from '../services/api';
 import { sanitizeAndFormatHtml } from './BlogDetail';
+import { useUrlPageParam } from '../utils/useUrlPageParam';
 
 const DEFAULT_VR_CATEGORIES = [
   "All VR Games",
@@ -115,7 +116,7 @@ export default function VrGames({ siteData }) {
   const [expandedCat, setExpandedCat] = useState("All VR Games");
   const [isCatDropdownOpen, setIsCatDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useUrlPageParam();
   const [selectedSpecsProduct, setSelectedSpecsProduct] = useState(null);
   const [selectedModalImageIdx, setSelectedModalImageIdx] = useState(0);
   const [openReliabilityIndex, setOpenReliabilityIndex] = useState(-1);

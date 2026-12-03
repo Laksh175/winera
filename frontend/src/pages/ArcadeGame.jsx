@@ -47,6 +47,7 @@ import ArcadeSwipeCardDeck from '../components/ArcadeSwipeCardDeck';
 import { fetchArcadeProducts } from '../services/api';
 import { sanitizeAndFormatHtml } from './BlogDetail';
 import { isValidVideoUrl } from '../utils/videoUtils';
+import { useUrlPageParam } from '../utils/useUrlPageParam';
 
 const DEFAULT_ARCADE_CATEGORIES = [
   "Arcade Games", "Claw Machine", "Redemption Game", "Kiddy Ride",
@@ -130,7 +131,7 @@ export default function ArcadeGame({ siteData }) {
   const [isCatDropdownOpen, setIsCatDropdownOpen] = useState(false);
   const [relatedIndex, setRelatedIndex] = useState(0);
   const [mobileProdIndex, setMobileProdIndex] = useState(0);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useUrlPageParam();
   const [searchQuery, setSearchQuery] = useState('');
   const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth <= 768 : false);
   const [dynamicArcadeCards, setDynamicArcadeCards] = useState([]);
