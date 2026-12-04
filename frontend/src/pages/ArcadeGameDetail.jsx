@@ -26,6 +26,7 @@ import {
 import { fetchArcadeProductBySlug, fetchVrGameBySlug } from '../services/api';
 import { isValidVideoUrl } from '../utils/videoUtils';
 import { resolveProductRating } from '../utils/productRating';
+import NotFoundPage from './NotFoundPage';
 
 const getValidImageUrl = (url, fallback) => {
   if (!url || typeof url !== 'string' || url.trim() === '') {
@@ -624,6 +625,7 @@ export default function ArcadeGameDetail({ siteData }) {
   // Selected image index for gallery thumbnails
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [apiProduct, setApiProduct] = useState(null);
+  const [apiFetchDone, setApiFetchDone] = useState(false);
 
   useEffect(() => {
     setSelectedImageIndex(0);
@@ -631,6 +633,8 @@ export default function ArcadeGameDetail({ siteData }) {
 
   useEffect(() => {
     let isMounted = true;
+    setApiProduct(null);
+    setApiFetchDone(false);
     if (slug) {
       const isVrSlug = slug.toLowerCase().startsWith('vr-') || slug.toLowerCase().includes('vr');
       const primaryFetch = isVrSlug ? fetchVrGameBySlug(slug) : fetchArcadeProductBySlug(slug);
@@ -640,6 +644,7 @@ export default function ArcadeGameDetail({ siteData }) {
         const prod = res?.product || res?.game;
         if (isMounted && prod) {
           setApiProduct(prod);
+          setApiFetchDone(true);
           const gal = dedupeImageUrls(Array.isArray(prod.gallery) ? prod.gallery.filter(Boolean) : [], prod.img || prod.imageUrl);
           if (gal.length <= 1) {
             secondaryFetch.then(secRes => {
@@ -662,7 +667,9 @@ export default function ArcadeGameDetail({ siteData }) {
             if (isMounted && secProd) {
               setApiProduct(secProd);
             }
-          }).catch(() => {});
+          }).catch(() => {}).finally(() => {
+            if (isMounted) setApiFetchDone(true);
+          });
         }
       }).catch(() => {
         secondaryFetch.then(secRes => {
@@ -670,8 +677,12 @@ export default function ArcadeGameDetail({ siteData }) {
           if (isMounted && secProd) {
             setApiProduct(secProd);
           }
-        }).catch(() => {});
+        }).catch(() => {}).finally(() => {
+          if (isMounted) setApiFetchDone(true);
+        });
       });
+    } else {
+      setApiFetchDone(true);
     }
     return () => { isMounted = false; };
   }, [slug]);
@@ -977,10 +988,39 @@ export default function ArcadeGameDetail({ siteData }) {
     )
   );
 
+  const isMissingProduct = Boolean(
+    apiFetchDone &&
+    !apiProduct &&
+    !cmsFoundCard &&
+    !presetKey &&
+    !arcadeProductsData[slug]
+  );
+  const hasResolvedProduct = Boolean(apiProduct || cmsFoundCard || presetKey || arcadeProductsData[slug]);
+
   const thumbRefs = useRef([]);
   const thumbContainerRef = useRef(null);
 
   useEffect(() => {
+    if (isMissingProduct) {
+      let robotsTag = document.querySelector('meta[name="robots"]');
+      if (!robotsTag) {
+        robotsTag = document.createElement('meta');
+        robotsTag.setAttribute('name', 'robots');
+        document.head.appendChild(robotsTag);
+      }
+      robotsTag.setAttribute('content', 'noindex, nofollow');
+      const oldSchema = document.getElementById('winera-dynamic-ld-json');
+      if (oldSchema) oldSchema.remove();
+      return;
+    }
+
+    const robotsTag = document.querySelector('meta[name="robots"]');
+    if (robotsTag && /noindex/i.test(robotsTag.getAttribute('content') || '')) {
+      robotsTag.remove();
+    }
+
+    if (!hasResolvedProduct) return;
+
     const pageTitle = product.metaTitle || `${product.name} | ${isVrProduct ? 'VR Game Machine' : 'Arcade Game Machine'} | Winera International`;
     const metaDesc = product.metaDescription || (product.desc ? product.desc.replace(/<[^>]*>/g, '').slice(0, 160) : `Commercial-grade ${product.name} ${isVrProduct ? 'VR simulator' : 'arcade machine'} for game zones, malls, and entertainment centers across India by Winera International.`);
     document.title = pageTitle;
@@ -1042,7 +1082,7 @@ export default function ArcadeGameDetail({ siteData }) {
     }, null, 2);
 
     window.scrollTo(0, 0);
-  }, [product, isVrProduct, slug]);
+  }, [product, isVrProduct, slug, isMissingProduct, hasResolvedProduct]);
 
   useEffect(() => {
     if (thumbRefs.current[selectedImageIndex]) {
@@ -1053,6 +1093,10 @@ export default function ArcadeGameDetail({ siteData }) {
       });
     }
   }, [selectedImageIndex]);
+
+  if (isMissingProduct) {
+    return <NotFoundPage />;
+  }
 
   return (
     <div style={{ backgroundColor: '#F5F5F9', color: '#0f172a', minHeight: '100vh', overflowX: 'hidden' }}>

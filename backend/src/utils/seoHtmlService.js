@@ -543,14 +543,51 @@ export async function getProductSeoData(slug) {
     };
   }
 
+const PRESET_PRODUCT_SLUGS = new Set([
+  'parkour-motor-2-dx',
+  'manx-tt-32',
+  'super-air-hockey',
+  'puck-carnival-air-hockey',
+  'dazzling-air-hockey-multi-puck',
+  'aurora-air-hockey',
+  'ocha-air-hockey',
+  'aero-x-air-hockey',
+  'astrology-cointopia',
+  'astrology-capsule-version',
+  'basketball-star',
+  'pinball-storm',
+  'larva-kids-ride',
+  'toy-story-plush-claw-machine',
+  'lucky-catcher-crane-machine',
+  'happy-carousel-kiddy-ride',
+  'super-speed-mini-racer',
+  'speed-driver-5-twin-motion',
+  'outrun-2-supercar-simulator',
+  'scarlet-dawn-dual-gun-shooter',
+  'jurassic-motion-arcade-shooter',
+  'dragon-boxer-punching-machine',
+  'ultimate-hammer-king-pro'
+]);
+
   // Individual Product lookup (ArcadeProduct, VrGame, and CMS overrides)
   let product = null;
-  if (mongoose.connection && mongoose.connection.readyState === 1) {
+  const dbConnected = Boolean(mongoose.connection && mongoose.connection.readyState === 1);
+  if (dbConnected) {
     try {
+      const escapedSlug = normalizedSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const exactSlugRegex = new RegExp(`^${escapedSlug}$`, 'i');
+
       product = await ArcadeProduct.findOne({ slug: normalizedSlug }).maxTimeMS(2000).lean();
+      if (!product) {
+        product = await ArcadeProduct.findOne({ slug: { $regex: exactSlugRegex } }).maxTimeMS(2000).lean();
+      }
       if (!product) {
         product = await VrGame.findOne({ slug: normalizedSlug }).maxTimeMS(2000).lean();
       }
+      if (!product) {
+        product = await VrGame.findOne({ slug: { $regex: exactSlugRegex } }).maxTimeMS(2000).lean();
+      }
+
       const [arcadeCms, vrCms] = await Promise.all([
         Content.findOne({ sectionKey: 'arcadeCategories' }).maxTimeMS(2000).lean(),
         Content.findOne({ sectionKey: 'vrCategories' }).maxTimeMS(2000).lean()
@@ -563,12 +600,47 @@ export async function getProductSeoData(slug) {
       if (cmsOverride) {
         product = product ? { ...product, ...cmsOverride } : cmsOverride;
       }
+
+      // If not found by active slug, check if the product was renamed (originalSlug)
+      if (!product) {
+        const renamed =
+          await ArcadeProduct.collection.findOne({ originalSlug: { $regex: exactSlugRegex } }) ||
+          await VrGame.collection.findOne({ originalSlug: { $regex: exactSlugRegex } });
+        if (renamed && renamed.slug && renamed.slug.toLowerCase().trim() !== normalizedSlug) {
+          return { redirectTo: `/product/${renamed.slug}` };
+        }
+      }
     } catch (e) {
       console.warn('[SeoHtml] Product query warning:', e.message);
     }
   }
 
   if (!product) {
+    const isPresetOrOffline =
+      !dbConnected ||
+      PRESET_PRODUCT_SLUGS.has(normalizedSlug) ||
+      Boolean(SEO_SCHEMAS[`/product/${normalizedSlug}`]);
+
+    if (!isPresetOrOffline) {
+      return {
+        statusCode: 404,
+        noindex: true,
+        title: 'Product Not Found | Winera International',
+        description: 'The requested product is no longer available on Winera International.',
+        image: DEFAULT_IMAGE,
+        canonicalUrl: `${BASE_URL}/product/${normalizedSlug}`,
+        ogType: 'website',
+        schema: null,
+        bodyHtml: `
+          <main style="max-width:1200px;margin:0 auto;padding:24px;">
+            <h1>Product Not Found</h1>
+            <p>This product is no longer available.</p>
+            <p><a href="/product/arcade-games">&larr; Browse all products</a></p>
+          </main>
+        `
+      };
+    }
+
     const readable = normalizedSlug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
     const canonicalUrl = `${BASE_URL}/product/${normalizedSlug}`;
     const { ratingValue, reviewCount } = resolveProductRating(normalizedSlug);
@@ -898,7 +970,8 @@ export function injectSeoTags(baseHtml, meta) {
     image = DEFAULT_IMAGE,
     canonicalUrl = BASE_URL,
     ogType = 'website',
-    schema = null
+    schema = null,
+    noindex = false
   } = meta;
 
   const safeTitle = escapeAttr(title);
@@ -907,6 +980,17 @@ export function injectSeoTags(baseHtml, meta) {
   const safeCanonical = escapeAttr(canonicalUrl);
 
   let html = baseHtml;
+
+  // 0. Robots meta tag for 404 / non-indexed pages
+  const robotsRegex = /<meta\s+name=["']robots["'][^>]*\/?>/i;
+  if (noindex) {
+    const robotsTag = `<meta name="robots" content="noindex, nofollow" />`;
+    if (robotsRegex.test(html)) {
+      html = html.replace(robotsRegex, robotsTag);
+    } else {
+      html = html.replace(/<\/head>/i, `  ${robotsTag}\n</head>`);
+    }
+  }
 
   // 1. Replace Title
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`);

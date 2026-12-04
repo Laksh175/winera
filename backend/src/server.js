@@ -256,9 +256,17 @@ app.get('*', async (req, res, next) => {
       seoData = await getStaticPageSeoData(rawPath);
     }
 
+    if (seoData?.redirectTo) {
+      const queryString = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+      return res.redirect(301, `${seoData.redirectTo}${queryString}`);
+    }
+
     const injectedHtml = injectSeoTags(baseHtml, seoData);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    if (seoData?.statusCode) {
+      res.status(seoData.statusCode);
+    }
     return res.send(injectedHtml);
   } catch (err) {
     console.error('[DynamicHTML] Error injecting SEO tags:', err);
