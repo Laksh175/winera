@@ -3,6 +3,7 @@ import { Upload, Plus, Trash2 } from 'lucide-react';
 import RichTextareaWithEditor from '../components/RichTextareaWithEditor';
 import AdminAltInput from '../components/AdminAltInput';
 import { uploadImageFile } from '../services/api';
+import { getAdminValidImageUrl, getAdminImageInputValue } from '../utils/adminImageUrl';
 
 const defaultGameZoneMobileBanner = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345484/winera_uploads/cjhcvoxksmptc84yslh2.png";
 const safetyBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345683/winera_uploads/getce7p5gid4wrppgnic.png";
@@ -12,24 +13,6 @@ const safetyStandard2 = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto
 const safetyStandardImg3 = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345683/winera_uploads/qbaxirh5jtpuy4ix90ae.png";
 const hypergridWineraLastblock = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345667/winera_uploads/enkcvfcpvzrd9rosyjno.jpg";
 const ctaMainBanner = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345648/winera_uploads/ei16uczeuelaabtue4bs.jpg";
-
-const getAdminValidImageUrl = (url, fallback) => {
-  if (!url) return fallback;
-  if (typeof url === 'object' && url.default) return url.default;
-  if (typeof url !== 'string' || url.trim() === '') return fallback;
-  if (url.includes('mobile') || url.includes('Mobile')) return defaultGameZoneMobileBanner;
-  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:') || url.startsWith('blob:')) {
-    return url;
-  }
-  if (url.startsWith('/uploads')) {
-    const hostname = typeof window !== 'undefined' && window.location.hostname ? window.location.hostname : 'localhost';
-    return `http://${hostname}:5001${url}`;
-  }
-  if (url.startsWith('/') || url.startsWith('./')) {
-    return url;
-  }
-  return fallback;
-};
 
 const defaultSafetyHero = {
   bgUrl: safetyBg,
@@ -218,9 +201,9 @@ export default function SafetyDashboard({
                       <img src={getAdminValidImageUrl(currentSec.bgUrl, safetyBg)} alt="Hero Bg" style={{ width: '100px', height: '60px', objectFit: 'cover', borderRadius: '10px', border: '1px solid #cbd5e1' }} />
                       <input
                         type="text"
-                        value={currentSec.bgUrl || ''}
+                        value={getAdminImageInputValue(currentSec.bgUrl, safetyBg)}
                         onChange={(e) => setFormData(prev => ({ ...prev, safetyHero: { ...(prev.safetyHero || defaultSafetyHero), bgUrl: e.target.value } }))}
-                        placeholder="Background Image URL"
+                        placeholder={safetyBg}
                         style={{ flex: 1, padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}
                       />
                       <label style={{ padding: '12px 20px', background: '#38bdf8', color: '#ffffff', borderRadius: '12px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -261,9 +244,9 @@ export default function SafetyDashboard({
                       />
                       <input
                         type="text"
-                        value={currentSec.mobileBgUrl || ''}
+                        value={getAdminImageInputValue(currentSec.mobileBgUrl, defaultGameZoneMobileBanner)}
                         onChange={(e) => setFormData(prev => ({ ...prev, safetyHero: { ...(prev.safetyHero || defaultSafetyHero), mobileBgUrl: e.target.value } }))}
-                        placeholder="Mobile Background Image URL"
+                        placeholder={defaultGameZoneMobileBanner}
                         style={{ flex: 1, padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px', background: '#F5F5F9' }}
                       />
                       <label style={{ padding: '12px 20px', background: '#38bdf8', color: '#ffffff', borderRadius: '12px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -281,10 +264,10 @@ export default function SafetyDashboard({
                           }}
                         />
                       </label>
-                      {currentSec.mobileBgUrl && (
+                      {currentSec.mobileBgUrl && currentSec.mobileBgUrl !== defaultGameZoneMobileBanner && (
                         <button
                           type="button"
-                          onClick={() => setFormData(prev => ({ ...prev, safetyHero: { ...(prev.safetyHero || defaultSafetyHero), mobileBgUrl: '' } }))}
+                          onClick={() => setFormData(prev => ({ ...prev, safetyHero: { ...(prev.safetyHero || defaultSafetyHero), mobileBgUrl: defaultGameZoneMobileBanner } }))}
                           style={{ background: '#fef2f2', color: '#dc2626', border: 'none', padding: '12px 18px', borderRadius: '12px', fontWeight: '700', fontSize: '13px', cursor: 'pointer' }}
                         >
                           Reset Image
@@ -301,7 +284,11 @@ export default function SafetyDashboard({
                   </div>
                   <div style={{ textAlign: 'right', marginTop: '10px' }}>
                     <button
-                      onClick={() => persistSectionToDatabase('safetyHero', formData.safetyHero || defaultSafetyHero)}
+                      onClick={() => persistSectionToDatabase('safetyHero', {
+                        ...(formData.safetyHero || defaultSafetyHero),
+                        bgUrl: getAdminImageInputValue(currentSec.bgUrl, safetyBg),
+                        mobileBgUrl: getAdminImageInputValue(currentSec.mobileBgUrl, defaultGameZoneMobileBanner)
+                      })}
                       style={{ background: '#38bdf8', color: '#ffffff', border: 'none', padding: '12px 28px', borderRadius: '12px', fontWeight: '900', fontSize: '14px', cursor: 'pointer' }}
                     >
                       Save Safety Hero Banner
@@ -361,9 +348,9 @@ export default function SafetyDashboard({
                       <img src={getAdminValidImageUrl(currentSec.mainImgUrl, safetyStandardImg1)} alt="Intro Img" style={{ width: '100px', height: '60px', objectFit: 'cover', borderRadius: '10px', border: '1px solid #cbd5e1' }} />
                       <input
                         type="text"
-                        value={currentSec.mainImgUrl || ''}
+                        value={getAdminImageInputValue(currentSec.mainImgUrl, safetyStandardImg1)}
                         onChange={(e) => setFormData(prev => ({ ...prev, safetyIntro: { ...(prev.safetyIntro || defaultSafetyIntro), mainImgUrl: e.target.value } }))}
-                        placeholder="Main Image URL"
+                        placeholder={safetyStandardImg1}
                         style={{ flex: 1, padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}
                       />
                       <label style={{ padding: '12px 20px', background: '#38bdf8', color: '#ffffff', borderRadius: '12px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -571,9 +558,9 @@ export default function SafetyDashboard({
                       <img src={getAdminValidImageUrl(currentSec.imgUrl, safetyStandard2)} alt="Materials Img" style={{ width: '100px', height: '60px', objectFit: 'contain', borderRadius: '10px', border: '1px solid #cbd5e1' }} />
                       <input
                         type="text"
-                        value={currentSec.imgUrl || ''}
+                        value={getAdminImageInputValue(currentSec.imgUrl, safetyStandard2)}
                         onChange={(e) => setFormData(prev => ({ ...prev, safetyMaterials: { ...(prev.safetyMaterials || defaultSafetyMaterials), imgUrl: e.target.value } }))}
-                        placeholder="Image URL"
+                        placeholder={safetyStandard2}
                         style={{ flex: 1, padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}
                       />
                       <label style={{ padding: '12px 20px', background: '#38bdf8', color: '#ffffff', borderRadius: '12px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -715,9 +702,9 @@ export default function SafetyDashboard({
                       <img src={getAdminValidImageUrl(currentSec.imgUrl, safetyStandardImg3)} alt="Electrical Img" style={{ width: '100px', height: '60px', objectFit: 'cover', borderRadius: '10px', border: '1px solid #cbd5e1' }} />
                       <input
                         type="text"
-                        value={currentSec.imgUrl || ''}
+                        value={getAdminImageInputValue(currentSec.imgUrl, safetyStandardImg3)}
                         onChange={(e) => setFormData(prev => ({ ...prev, safetyElectrical: { ...(prev.safetyElectrical || defaultSafetyElectrical), imgUrl: e.target.value } }))}
-                        placeholder="Image URL"
+                        placeholder={safetyStandardImg3}
                         style={{ flex: 1, padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}
                       />
                       <label style={{ padding: '12px 20px', background: '#38bdf8', color: '#ffffff', borderRadius: '12px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -997,9 +984,9 @@ export default function SafetyDashboard({
                       />
                       <input
                         type="text"
-                        value={currentSec.bgUrl !== undefined ? currentSec.bgUrl : (currentSec.bg !== undefined ? currentSec.bg : hypergridWineraLastblock)}
+                        value={getAdminImageInputValue(currentSec.bgUrl || currentSec.bg, ctaMainBanner)}
                         onChange={(e) => setFormData(prev => ({ ...prev, safetyWhyMatters: { ...(prev.safetyWhyMatters || defaultSafetyWhyMatters), bgUrl: e.target.value, bg: e.target.value } }))}
-                        placeholder="Background Image URL"
+                        placeholder={ctaMainBanner}
                         style={{ flex: 1, padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px', background: '#ffffff' }}
                       />
                       <label style={{ padding: '12px 20px', background: '#38bdf8', color: '#ffffff', borderRadius: '12px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>

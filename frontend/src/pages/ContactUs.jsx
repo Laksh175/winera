@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -167,8 +168,8 @@ export default function ContactUs({ siteData }) {
           loading="lazy"
           decoding="async"
         />
-        <div style={{ maxWidth: '850px', margin: '0 auto', padding: 0, zIndex: 2 }}>
-          <h1 className="winera-contact-hero-h1" style={{
+        <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
+          <span className="winera-contact-hero-h1" style={{
             fontSize: isPhone ? '1.15rem' : '21px',
             fontWeight: '800',
             color: '#ffffff',
@@ -182,10 +183,10 @@ export default function ContactUs({ siteData }) {
             textAlign: 'center',
             textShadow: '0 2px 8px rgba(0, 0, 0, 0.6)'
           }}>
-            <a href="/" style={{ color: '#ffffff', textDecoration: 'none' }}>{breadcrumbHome}</a>
+            <Link to="/" style={{ color: '#ffffff', textDecoration: 'none' }}>{breadcrumbHome}</Link>
             <span style={{ color: '#ffffff', fontWeight: '400' }}>&rsaquo;</span>
             <span style={{ color: '#ffcd00', fontWeight: '900' }}>{breadcrumbText}</span>
-          </h1>
+          </span>
         </div>
       </section>
 

@@ -3,6 +3,7 @@ import { Upload, Plus, Trash2 } from 'lucide-react';
 import RichTextareaWithEditor from '../components/RichTextareaWithEditor';
 import AdminAltInput from '../components/AdminAltInput';
 import { uploadImageFile } from '../services/api';
+import { getAdminValidImageUrl, getAdminImageInputValue } from '../utils/adminImageUrl';
 
 const defaultGameZoneMobileBanner = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345484/winera_uploads/cjhcvoxksmptc84yslh2.png";
 const aboutusCtaBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345524/winera_uploads/xk0ihsjpsavmxrrt07di.png";
@@ -10,23 +11,7 @@ const aboutHeroBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_a
 const welcomeWineraImg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345693/winera_uploads/lqcqhjziwp6sl1zbinep.png";
 const founderUnnit = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345649/winera_uploads/cjhrbui8tkykaxa9tztp.png";
 
-const getAdminValidImageUrl = (url, fallback) => {
-  if (!url) return fallback;
-  if (typeof url === 'object' && url.default) return url.default;
-  if (typeof url !== 'string' || url.trim() === '') return fallback;
-  if (url.includes('mobile') || url.includes('Mobile')) return defaultGameZoneMobileBanner;
-  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:') || url.startsWith('blob:')) {
-    return url;
-  }
-  if (url.startsWith('/uploads')) {
-    const hostname = typeof window !== 'undefined' && window.location.hostname ? window.location.hostname : 'localhost';
-    return `http://${hostname}:5001${url}`;
-  }
-  if (url.startsWith('/') || url.startsWith('./')) {
-    return url;
-  }
-  return fallback;
-};
+const defaultBio = "";
 
 export default function AboutDashboard({
   activeSection,
@@ -140,16 +125,16 @@ export default function AboutDashboard({
                   </label>
                   <input
                     type="text"
-                    value={formData.aboutCta?.bgUrl || ''}
+                    value={getAdminImageInputValue(formData.aboutCta?.bgUrl, aboutusCtaBg)}
                     onChange={(e) => handleFieldChange('aboutCta', 'bgUrl', e.target.value)}
-                    placeholder="Image URL or upload banner with button"
+                    placeholder={aboutusCtaBg}
                     style={{ flex: 1, minWidth: '220px', padding: '10px 14px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '13px' }}
                   />
-                  {formData.aboutCta?.bgUrl && (
+                  {formData.aboutCta?.bgUrl && formData.aboutCta?.bgUrl !== aboutusCtaBg && (
                     <button
                       type="button"
                       onClick={async () => {
-                        const updated = { ...(formData.aboutCta || {}), bgUrl: '' };
+                        const updated = { ...(formData.aboutCta || {}), bgUrl: aboutusCtaBg };
                         setFormData(prev => ({ ...prev, aboutCta: updated }));
                         await persistSectionToDatabase('aboutCta', updated);
                       }}
@@ -222,9 +207,9 @@ export default function AboutDashboard({
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
                   <input
                     type="text"
-                    value={formData.aboutHero?.bgUrl || ''}
+                    value={getAdminImageInputValue(formData.aboutHero?.bgUrl, aboutHeroBg)}
                     onChange={(e) => handleFieldChange('aboutHero', 'bgUrl', e.target.value)}
-                    placeholder="Image URL or Asset Path (e.g. /src/assets/about-us-banner.webp)"
+                    placeholder={aboutHeroBg}
                     style={{ flex: 1, padding: '12px 16px', borderRadius: '14px', border: '1.5px solid #e2e8f0', background: '#F5F5F9', fontSize: '14px' }}
                   />
                   <label style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: '#38bdf8', color: '#ffffff', padding: '10px 20px', borderRadius: '12px', fontWeight: 'bold', cursor: 'pointer', fontSize: '13px', boxShadow: '0 4px 14px rgba(56, 189, 248, 0.35)' }}>
@@ -265,9 +250,9 @@ export default function AboutDashboard({
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
                   <input
                     type="text"
-                    value={formData.aboutHero?.mobileBgUrl || ''}
+                    value={getAdminImageInputValue(formData.aboutHero?.mobileBgUrl, defaultGameZoneMobileBanner)}
                     onChange={(e) => handleFieldChange('aboutHero', 'mobileBgUrl', e.target.value)}
-                    placeholder="Mobile Background Image URL"
+                    placeholder={defaultGameZoneMobileBanner}
                     style={{ flex: 1, padding: '12px 16px', borderRadius: '14px', border: '1.5px solid #e2e8f0', background: '#F5F5F9', fontSize: '14px' }}
                   />
                   <label style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: '#38bdf8', color: '#ffffff', padding: '10px 20px', borderRadius: '12px', fontWeight: 'bold', cursor: 'pointer', fontSize: '13px', boxShadow: '0 4px 14px rgba(56, 189, 248, 0.35)' }}>
@@ -290,10 +275,10 @@ export default function AboutDashboard({
                     alt="About Mobile Hero Preview"
                     style={{ width: '100px', height: '70px', borderRadius: '10px', objectFit: 'cover', background: '#f8fafc', border: '1.5px solid #38bdf8', padding: '2px' }}
                   />
-                  {formData.aboutHero?.mobileBgUrl && (
+                  {formData.aboutHero?.mobileBgUrl && formData.aboutHero?.mobileBgUrl !== defaultGameZoneMobileBanner && (
                     <button
                       type="button"
-                      onClick={() => handleFieldChange('aboutHero', 'mobileBgUrl', '')}
+                      onClick={() => handleFieldChange('aboutHero', 'mobileBgUrl', defaultGameZoneMobileBanner)}
                       style={{ background: '#fef2f2', color: '#dc2626', border: 'none', padding: '10px 16px', borderRadius: '12px', fontWeight: '700', fontSize: '13px', cursor: 'pointer' }}
                     >
                       Reset Image
@@ -310,7 +295,11 @@ export default function AboutDashboard({
               </div>
               <div style={{ textAlign: 'right', marginTop: '10px' }}>
                 <button
-                  onClick={() => persistSectionToDatabase('aboutHero', formData.aboutHero || {})}
+                  onClick={() => persistSectionToDatabase('aboutHero', {
+                    ...(formData.aboutHero || {}),
+                    bgUrl: getAdminImageInputValue(formData.aboutHero?.bgUrl, aboutHeroBg),
+                    mobileBgUrl: getAdminImageInputValue(formData.aboutHero?.mobileBgUrl, defaultGameZoneMobileBanner)
+                  })}
                   style={{ background: '#38bdf8', color: '#ffffff', border: 'none', padding: '12px 28px', borderRadius: '12px', fontWeight: '900', fontSize: '14px', cursor: 'pointer', boxShadow: '0 4px 14px rgba(56, 189, 248, 0.35)' }}
                 >
                   Save About Hero Banner
@@ -350,12 +339,12 @@ export default function AboutDashboard({
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
                   <input
                     type="text"
-                    value={formData.aboutWelcome?.mainImgUrl || formData.aboutWelcome?.img || ''}
+                    value={getAdminImageInputValue(formData.aboutWelcome?.mainImgUrl || formData.aboutWelcome?.img, welcomeWineraImg)}
                     onChange={(e) => {
                       const updated = { ...(formData.aboutWelcome || {}), mainImgUrl: e.target.value, img: e.target.value };
                       setFormData(prev => ({ ...prev, aboutWelcome: updated }));
                     }}
-                    placeholder="Image URL or Asset Path (e.g. /src/assets/welcome-to-winera.webp)"
+                    placeholder={welcomeWineraImg}
                     style={{ flex: 1, padding: '12px 16px', borderRadius: '14px', border: '1.5px solid #e2e8f0', background: '#F5F5F9', fontSize: '14px' }}
                   />
                   <label style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: '#0f172a', color: '#ffffff', padding: '10px 20px', borderRadius: '12px', fontWeight: 'bold', cursor: 'pointer', fontSize: '13px' }}>
@@ -1097,7 +1086,7 @@ export default function AboutDashboard({
                             style={{ display: 'none' }}
                           />
                         </label>
-                        <img src={item.image || founderUnnit} alt="Preview" style={{ width: '50px', height: '50px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #38bdf8' }} />
+                        <img src={getAdminValidImageUrl(item.image, founderUnnit)} alt="Preview" style={{ width: '50px', height: '50px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #38bdf8' }} />
                       </div>
                       <AdminAltInput
                         compact

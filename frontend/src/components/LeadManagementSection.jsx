@@ -307,8 +307,8 @@ export default function LeadManagementSection({ siteData, onUpdateSiteData, auth
       <div style={{ background: '#ffffff', borderRadius: '20px', padding: '20px 24px', marginBottom: '24px', border: '1.5px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
         
         {/* Search & Filter */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', flex: 1 }}>
-          <div style={{ position: 'relative', width: '280px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', flex: 1, minWidth: 0 }}>
+          <div style={{ position: 'relative', flex: '1 1 220px', minWidth: '200px', maxWidth: '300px' }}>
             <Search style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', width: '17px', height: '17px', color: '#94a3b8' }} />
             <input
               type="text"
@@ -329,10 +329,11 @@ export default function LeadManagementSection({ siteData, onUpdateSiteData, auth
           </div>
 
           {/* Filter Page Source */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Filter style={{ width: '16px', height: '16px', color: '#64748b' }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, maxWidth: '100%' }}>
+            <Filter style={{ width: '16px', height: '16px', color: '#64748b', flexShrink: 0 }} />
             <select
               value={selectedPage}
+              title={selectedPage === 'All' ? `All Source Pages (${leads.length})` : selectedPage}
               onChange={(e) => setSelectedPage(e.target.value)}
               style={{
                 padding: '10px 14px',
@@ -343,12 +344,20 @@ export default function LeadManagementSection({ siteData, onUpdateSiteData, auth
                 fontWeight: '700',
                 color: '#0f172a',
                 outline: 'none',
-                cursor: 'pointer'
+                cursor: 'pointer',
+                width: '100%',
+                maxWidth: '260px',
+                minWidth: 0,
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap'
               }}
             >
               <option value="All">All Source Pages ({leads.length})</option>
               {distinctPages.map((page, idx) => (
-                <option key={idx} value={page}>{page}</option>
+                <option key={idx} value={page} title={page}>
+                  {page.length > 48 ? `${page.slice(0, 45).trim()}...` : page}
+                </option>
               ))}
             </select>
           </div>

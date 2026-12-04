@@ -1762,18 +1762,18 @@ export const defaultSiteData = {
     buttonLink: "https://wa.me/919157873576"
   },
   safetyHero: {
-    bgUrl: "/src/assets/safety-bg.png",
+    bgUrl: "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345683/winera_uploads/getce7p5gid4wrppgnic.png",
     breadcrumbText: "Safety Standards",
     bgAlt: "Safety Standards & Quality Certification - Winera",
-    mobileBgUrl: "/src/assets/project-page-mobile-banner.png",
+    mobileBgUrl: "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345484/winera_uploads/cjhcvoxksmptc84yslh2.png",
     mobileBgAlt: "Safety Standards & Quality Certification Mobile Banner - Winera"
   },
   aboutHero: {
     title: "*About* Us",
     breadcrumbText: "About Us",
-    bgUrl: "/src/assets/about-us-banner.webp",
+    bgUrl: "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345517/winera_uploads/wa3oylkwg39op9yozk90.png",
     bgAlt: "About Winera International - Commercial Entertainment Solutions",
-    mobileBgUrl: "/src/assets/project-page-mobile-banner.png",
+    mobileBgUrl: "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345484/winera_uploads/cjhcvoxksmptc84yslh2.png",
     mobileBgAlt: "About Winera International Mobile Banner - Commercial Entertainment Solutions"
   },
   safetyIntro: {
@@ -1781,7 +1781,7 @@ export const defaultSiteData = {
     titleLine2: "Equipment Safety Standards",
     p1: "When you invest in a game zone or family entertainment center, the safety of your equipment protects your visitors, your reputation, and your investment. At Winera International, product safety and quality is our highest priority. Every product we supply — from arcade games to trampoline parks and climbing walls is certified to international safety standards for commercial, high-footfall use, and every venue is installed by our own trained team and inspected on-site before handover.",
     p2: "As a complete game zone developer, our safety commitment covers four areas: the attractions themselves, the materials they're made of, the electrical systems that power them, and the structure and operation of the finished venue.",
-    mainImgUrl: "/src/assets/safety-standard-img1.png"
+    mainImgUrl: "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345683/winera_uploads/z3eceycrpfb2wkxweq2g.png"
   },
   safetyCertifications: {
     title1: "Play & Attraction",
@@ -1822,7 +1822,7 @@ export const defaultSiteData = {
     title1: "Material &",
     title2: "Fire Safety",
     subtitle: "These standards make sure everything is made from safe materials that don't catch fire easily and are not harmful to touch which is also a legal rule for game zones in India.",
-    imgUrl: "/src/assets/safety-standard-2.png",
+    imgUrl: "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345680/winera_uploads/eawljpqyxow6oyrtd63i.png",
     cards: [
       {
         title: "Fire-Safe Materials (India)",
@@ -1846,7 +1846,7 @@ export const defaultSiteData = {
     title1: "Electrical &",
     title2: "Machine Safety",
     subtitle: "These rules make sure all machines that run on electricity are safe to use — like arcade games, VR, laser tag, bumper cars, hypergrid, bowling, and rides.",
-    imgUrl: "/src/assets/safety-standard-img3.png",
+    imgUrl: "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345683/winera_uploads/qbaxirh5jtpuy4ix90ae.png",
     items: [
       {
         num: "1",
