@@ -3042,7 +3042,7 @@ export default function AdminDashboard({ siteData, refreshContent }) {
         galleryImage5: (currentItem.galleryImages && currentItem.galleryImages[4]) || currentItem.galleryImage5 || projectBlock2,
         galleryImage6: (currentItem.galleryImages && currentItem.galleryImages[5]) || currentItem.galleryImage6 || projectBlock3,
         videoImg: currentItem.videoImg || currentItem.videoCoverUrl || projectSectionVideo,
-        videoUrl: currentItem.videoUrl || currentItem.videoLink || 'https://wa.me/919157873576',
+        videoUrl: currentItem.videoUrl || currentItem.videoLink || '',
         buttonText: currentItem.buttonText || knownProj.buttonText || 'Get A Quote',
         buttonLink: currentItem.buttonLink || knownProj.buttonLink || 'https://wa.me/919157873576',
         waMessage: currentItem.waMessage || knownProj.waMessage || `Hello Winera International! I want to get a project quote for ${currentItem.name || projTitle || 'this project'}. Please share details. [Ref: Project Detail Page]`
@@ -3127,7 +3127,7 @@ export default function AdminDashboard({ siteData, refreshContent }) {
         galleryImage5: projectBlock2,
         galleryImage6: projectBlock3,
         videoImg: projectSectionVideo,
-        videoUrl: 'https://wa.me/919157873576',
+        videoUrl: '',
         buttonText: 'Get A Quote',
         buttonLink: 'https://wa.me/919157873576',
         waMessage: 'Hello Winera International! I want to get a project quote. Please share details. [Ref: Project Detail Page]'

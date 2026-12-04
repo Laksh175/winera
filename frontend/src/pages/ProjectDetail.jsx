@@ -534,7 +534,7 @@ export default function ProjectDetail({ siteData }) {
           resolvedItem.galleryImage6
         ].filter(Boolean),
     videoImg: resolvedItem.videoImg || resolvedItem.videoCoverUrl || defaultProject.videoImg,
-    videoUrl: resolvedItem.videoUrl || resolvedItem.videoLink || defaultProject.videoUrl,
+    videoUrl: resolvedItem.videoUrl || resolvedItem.videoLink || '',
     basicInfoBg: getValidImageUrl(resolvedItem.basicInfoBg || resolvedItem.basicBg, defaultProject.basicInfoBg || ''),
     buttonText: resolvedItem.buttonText,
     buttonLink: resolvedItem.buttonLink,
@@ -756,7 +756,7 @@ export default function ProjectDetail({ siteData }) {
   });
 
   const videoImg = getValidImageUrl(currentProject.videoImg || videoData.image, projectSectionVideo);
-  const videoLink = currentProject.videoUrl || videoData.videoUrl || '';
+  const videoLink = currentProject.videoUrl || '';
 
   // Set page title, meta description, canonical, and dynamic JSON-LD for SEO
   const isMissingProject = Boolean(slug && projectLookupDone && !resolvedItem && !SEO_SCHEMAS[`/project/${targetSlug}`]);
