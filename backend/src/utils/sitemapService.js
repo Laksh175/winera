@@ -5,6 +5,7 @@ import Project from '../models/Project.js';
 import ArcadeProduct from '../models/ArcadeProduct.js';
 import VrGame from '../models/VrGame.js';
 import Content from '../models/Content.js';
+import { clearSeoCmsCache } from './seoCache.js';
 
 const BASE_URL = process.env.SITE_URL || 'https://winera.in';
 
@@ -261,7 +262,10 @@ export const generateProductSitemapXml = async () => {
 
   // Arcade Products
   try {
-    const arcadeProds = await ArcadeProduct.find({}).select('slug name title updatedAt');
+    const arcadeProds = await ArcadeProduct.find({
+      isActive: { $ne: false },
+      status: { $ne: 'inactive' }
+    }).select('slug name title updatedAt');
     for (const prod of arcadeProds) {
       const slug = (prod.slug || prod.title || prod.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       if (slug && !seenSlugs.has(slug) && !isJunkProductSlug(slug)) {
@@ -281,7 +285,10 @@ export const generateProductSitemapXml = async () => {
 
   // VR Games
   try {
-    const vrGames = await VrGame.find({}).select('slug name title updatedAt');
+    const vrGames = await VrGame.find({
+      isActive: { $ne: false },
+      status: { $ne: 'inactive' }
+    }).select('slug name title updatedAt');
     for (const vr of vrGames) {
       const slug = (vr.slug || vr.title || vr.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       if (slug && !seenSlugs.has(slug) && !isJunkProductSlug(slug)) {
@@ -309,6 +316,7 @@ export const generateProductSitemapXml = async () => {
       if (!data) continue;
       const cards = data.cards && Array.isArray(data.cards) ? data.cards : (Array.isArray(data) ? data : []);
       for (const card of cards) {
+        if (!card || card.isActive === false || card.status === 'inactive') continue;
         const slug = (card.slug || card.title || card.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
         if (slug && !seenSlugs.has(slug) && !isJunkProductSlug(slug)) {
           seenSlugs.add(slug);
@@ -337,11 +345,24 @@ export const generateProjectSitemapXml = async () => {
   const seenSlugs = new Set();
   const items = [];
 
+  const now = new Date();
+  const isItemVisible = (item, requirePublished = false) => {
+    if (!item || item.isActive === false || item.status === 'inactive') return false;
+    if (requirePublished && item.isPublished === false) return false;
+    if (item.status === 'scheduled') {
+      return Boolean(item.scheduledAt && new Date(item.scheduledAt) <= now);
+    }
+    return true;
+  };
+
   // Project Collection
   try {
-    const projects = await Project.find({ isActive: { $ne: false }, status: { $ne: 'inactive' } }).select('slug name updatedAt createdAt isActive status');
+    const projects = await Project.find({
+      isActive: { $ne: false },
+      status: { $ne: 'inactive' }
+    }).select('slug name updatedAt createdAt isActive status scheduledAt');
     for (const proj of projects) {
-      if (proj.isActive === false || proj.status === 'inactive') continue;
+      if (!isItemVisible(proj)) continue;
       const slug = (proj.slug || proj.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       if (slug && !seenSlugs.has(slug)) {
         seenSlugs.add(slug);
@@ -363,7 +384,7 @@ export const generateProjectSitemapXml = async () => {
     const contentDoc = await Content.findOne({ sectionKey: 'projectItems' });
     if (contentDoc && Array.isArray(contentDoc.data)) {
       for (const p of contentDoc.data) {
-        if (p.isActive === false || p.status === 'inactive') continue;
+        if (!isItemVisible(p)) continue;
         const slug = (p.slug || p.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
         if (slug && !seenSlugs.has(slug)) {
           seenSlugs.add(slug);
@@ -391,11 +412,24 @@ export const generateBlogSitemapXml = async () => {
   const today = getTodayDateString();
   const seenSlugs = new Set();
   const items = [];
+  const now = new Date();
+  const isBlogVisible = (b) => {
+    if (!b || b.isPublished === false || b.isActive === false || b.status === 'inactive') return false;
+    if (b.status === 'scheduled') {
+      return Boolean(b.scheduledAt && new Date(b.scheduledAt) <= now);
+    }
+    return true;
+  };
 
   // Blog Collection
   try {
-    const blogs = await Blog.find({ isPublished: { $ne: false }, isActive: { $ne: false }, status: { $ne: 'inactive' } }).select('slug title updatedAt createdAt isActive status isPublished');
+    const blogs = await Blog.find({
+      isPublished: { $ne: false },
+      isActive: { $ne: false },
+      status: { $ne: 'inactive' }
+    }).select('slug title updatedAt createdAt isActive status isPublished scheduledAt');
     for (const b of blogs) {
+      if (!isBlogVisible(b)) continue;
       const slug = (b.slug || b.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       if (slug && !seenSlugs.has(slug)) {
         seenSlugs.add(slug);
@@ -420,6 +454,7 @@ export const generateBlogSitemapXml = async () => {
         ? contentDoc.data
         : (contentDoc.data.posts && Array.isArray(contentDoc.data.posts) ? contentDoc.data.posts : []);
       for (const b of posts) {
+        if (!isBlogVisible(b)) continue;
         const slug = (b.slug || b.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
         if (slug && !seenSlugs.has(slug)) {
           seenSlugs.add(slug);
@@ -444,70 +479,97 @@ export const generateBlogSitemapXml = async () => {
  * Master Sync: Generates all 4 sub-sitemaps and the master sitemap.xml index.
  * Saves them as physical XML files in frontend/public and frontend/dist.
  */
-export const syncAllDatabaseToSitemap = async () => {
-  try {
-    const today = getTodayDateString();
+let activeSyncPromise = null;
+let syncPendingAgain = false;
 
-    // 1. Generate Page Sitemap
-    const pageXml = generatePageSitemapXml();
-    writeXmlFile('page-sitemap.xml', pageXml);
+async function performSitemapSync() {
+  const today = getTodayDateString();
 
-    // 2. Generate Product Sitemap
-    const productXml = await generateProductSitemapXml();
-    writeXmlFile('product-sitemap.xml', productXml);
+  // 1. Generate Page Sitemap
+  const pageXml = generatePageSitemapXml();
+  writeXmlFile('page-sitemap.xml', pageXml);
 
-    // 3. Generate Project Sitemap
-    const projectXml = await generateProjectSitemapXml();
-    writeXmlFile('project-sitemap.xml', projectXml);
+  // 2. Generate Product Sitemap
+  const productXml = await generateProductSitemapXml();
+  writeXmlFile('product-sitemap.xml', productXml);
 
-    // 4. Generate Blog Sitemap
-    const blogXml = await generateBlogSitemapXml();
-    writeXmlFile('blog-sitemap.xml', blogXml);
+  // 3. Generate Project Sitemap
+  const projectXml = await generateProjectSitemapXml();
+  writeXmlFile('project-sitemap.xml', projectXml);
 
-    // 5. Generate Master sitemap.xml as Sitemap Index (Official Google & Client PDF standard)
-    const indexXml = buildSitemapIndexXml({
-      page: today,
-      product: today,
-      project: today,
-      blog: today
-    });
-    writeXmlFile('sitemap.xml', indexXml);
+  // 4. Generate Blog Sitemap
+  const blogXml = await generateBlogSitemapXml();
+  writeXmlFile('blog-sitemap.xml', blogXml);
 
-    // Update in-memory real-time cache
-    sitemapMemoryCache.set('page', pageXml);
-    sitemapMemoryCache.set('product', productXml);
-    sitemapMemoryCache.set('project', projectXml);
-    sitemapMemoryCache.set('blog', blogXml);
-    sitemapMemoryCache.set('index', indexXml);
+  // 5. Generate Master sitemap.xml as Sitemap Index (Official Google & Client PDF standard)
+  const indexXml = buildSitemapIndexXml({
+    page: today,
+    product: today,
+    project: today,
+    blog: today
+  });
+  writeXmlFile('sitemap.xml', indexXml);
 
-    const pageCount = (pageXml.match(/<loc>/g) || []).length;
-    const productCount = (productXml.match(/<loc>/g) || []).length;
-    const projectCount = (projectXml.match(/<loc>/g) || []).length;
-    const blogCount = (blogXml.match(/<loc>/g) || []).length;
-    const totalCount = pageCount + productCount + projectCount + blogCount;
+  // Update in-memory real-time cache and invalidate SSR CMS cache
+  sitemapMemoryCache.set('page', pageXml);
+  sitemapMemoryCache.set('product', productXml);
+  sitemapMemoryCache.set('project', projectXml);
+  sitemapMemoryCache.set('blog', blogXml);
+  sitemapMemoryCache.set('index', indexXml);
+  clearSeoCmsCache();
 
-    console.log(`✅ [Sitemap Sync] Generated 100% Google SEO Compliant Sitemaps:
+  const pageCount = (pageXml.match(/<loc>/g) || []).length;
+  const productCount = (productXml.match(/<loc>/g) || []).length;
+  const projectCount = (projectXml.match(/<loc>/g) || []).length;
+  const blogCount = (blogXml.match(/<loc>/g) || []).length;
+
+  console.log(`✅ [Sitemap Sync] Generated 100% Google SEO Compliant Sitemaps:
       • sitemap.xml (Master Sitemap Index)
       • page-sitemap.xml (${pageCount} pages)
       • product-sitemap.xml (${productCount} products)
       • project-sitemap.xml (${projectCount} projects)
       • blog-sitemap.xml (${blogCount} blogs)`);
 
-    return {
-      success: true,
-      message: `Sitemap synchronized successfully! Indexed ${pageCount} pages, ${productCount} products, ${projectCount} projects, and ${blogCount} blogs across 4 dedicated category sitemaps.`,
-      counts: {
-        pages: pageCount,
-        products: productCount,
-        projects: projectCount,
-        blogs: blogCount,
-        total: pageCount + productCount + projectCount + blogCount
-      }
-    };
-  } catch (error) {
-    console.error('Error during syncAllDatabaseToSitemap:', error);
-    return { success: false, message: error.message };
+  return {
+    success: true,
+    message: `Sitemap synchronized successfully! Indexed ${pageCount} pages, ${productCount} products, ${projectCount} projects, and ${blogCount} blogs across 4 dedicated category sitemaps.`,
+    counts: {
+      pages: pageCount,
+      products: productCount,
+      projects: projectCount,
+      blogs: blogCount,
+      total: pageCount + productCount + projectCount + blogCount
+    }
+  };
+}
+
+/**
+ * Master Sync: Generates all 4 sub-sitemaps and the master sitemap.xml index.
+ * Coalesces concurrent admin mutations so the latest DB state always wins.
+ */
+export const syncAllDatabaseToSitemap = async () => {
+  if (activeSyncPromise) {
+    syncPendingAgain = true;
+    return activeSyncPromise;
   }
+
+  activeSyncPromise = (async () => {
+    try {
+      let result = await performSitemapSync();
+      while (syncPendingAgain) {
+        syncPendingAgain = false;
+        result = await performSitemapSync();
+      }
+      return result;
+    } catch (error) {
+      console.error('Error during syncAllDatabaseToSitemap:', error);
+      return { success: false, message: error.message };
+    } finally {
+      activeSyncPromise = null;
+    }
+  })();
+
+  return activeSyncPromise;
 };
 
 /**

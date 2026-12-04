@@ -10,6 +10,9 @@ import Content from '../models/Content.js';
 import { SEO_SCHEMAS } from '../data/seoSchemas.js';
 import { defaultSiteData } from '../controllers/content.controller.js';
 import { resolveProductRating } from './productRating.js';
+import { getCmsCacheEntry, setCmsCacheEntry, clearSeoCmsCache } from './seoCache.js';
+
+export { clearSeoCmsCache };
 
 // Clean markdown (*bold*) and HTML tags (<br/>) from headings
 function cleanHeading(raw) {
@@ -21,19 +24,10 @@ function cleanHeading(raw) {
     .trim();
 }
 
-// In-memory cache for CMS sections (TTL: 10 seconds for real-time admin sync)
-let cmsCache = new Map();
-let lastCmsFetch = 0;
-
-export function clearSeoCmsCache() {
-  cmsCache.clear();
-  lastCmsFetch = 0;
-}
-
 export async function getCmsSection(sectionKey) {
-  const now = Date.now();
-  if (cmsCache.has(sectionKey) && (now - lastCmsFetch < 10000)) {
-    return cmsCache.get(sectionKey);
+  const cached = getCmsCacheEntry(sectionKey, 10000);
+  if (cached !== undefined) {
+    return cached;
   }
 
   let data = null;
@@ -53,7 +47,7 @@ export async function getCmsSection(sectionKey) {
   }
 
   if (data) {
-    cmsCache.set(sectionKey, data);
+    setCmsCacheEntry(sectionKey, data);
   }
   return data;
 }
@@ -323,6 +317,361 @@ function getProjectsFromJson() {
   return [];
 }
 
+function isLiveVisibleItem(item, requirePublished = false) {
+  if (!item || item.isActive === false || item.status === 'inactive') return false;
+  if (requirePublished && item.isPublished === false) return false;
+  if (item.status === 'scheduled') {
+    return Boolean(item.scheduledAt && new Date(item.scheduledAt) <= new Date());
+  }
+  return true;
+}
+
+function normalizeSlugText(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+function isJunkSlug(slug) {
+  if (!slug || slug.length < 2) return true;
+  if (/^to(-\d+)?$/i.test(slug)) return true;
+  if (/^invoice/i.test(slug) || slug.includes('invoice-wi')) return true;
+  if (/^(example|test)(-\d+)?$/i.test(slug)) return true;
+  return false;
+}
+
+function toAbsoluteUrl(rawUrl, fallback = DEFAULT_IMAGE) {
+  let out = rawUrl || fallback;
+  if (out && !out.startsWith('http://') && !out.startsWith('https://')) {
+    out = `${BASE_URL}${out.startsWith('/') ? '' : '/'}${out}`;
+  }
+  return out;
+}
+
+async function getMergedPublishedBlogs() {
+  const bySlug = new Map();
+  const dbConnected = Boolean(mongoose.connection && mongoose.connection.readyState === 1);
+
+  if (dbConnected) {
+    try {
+      const [dbBlogs, contentDoc] = await Promise.all([
+        Blog.find({ isPublished: { $ne: false }, isActive: { $ne: false }, status: { $ne: 'inactive' } })
+          .sort({ createdAt: -1, id: 1 })
+          .maxTimeMS(2000)
+          .lean(),
+        Content.findOne({ sectionKey: 'blogPosts' }).maxTimeMS(2000).lean()
+      ]);
+
+      for (const b of dbBlogs || []) {
+        if (!isLiveVisibleItem(b, true)) continue;
+        const s = (b.slug || normalizeSlugText(b.title)).toLowerCase().trim();
+        if (s && !bySlug.has(s)) bySlug.set(s, { ...b, slug: s });
+      }
+
+      const contentPosts = Array.isArray(contentDoc?.data)
+        ? contentDoc.data
+        : (Array.isArray(contentDoc?.data?.posts) ? contentDoc.data.posts : []);
+      for (const b of contentPosts) {
+        if (!isLiveVisibleItem(b, true)) continue;
+        const s = (b.slug || normalizeSlugText(b.title)).toLowerCase().trim();
+        if (s && !bySlug.has(s)) bySlug.set(s, { ...b, slug: s });
+      }
+    } catch (e) {
+      console.warn('[SeoHtml] Merged blogs query warning:', e.message);
+    }
+  }
+
+  if (bySlug.size === 0) {
+    for (const b of getBlogsFromJson()) {
+      if (!isLiveVisibleItem(b, true)) continue;
+      const s = (b.slug || normalizeSlugText(b.title)).toLowerCase().trim();
+      if (s && !bySlug.has(s)) bySlug.set(s, { ...b, slug: s });
+    }
+  }
+
+  return Array.from(bySlug.values());
+}
+
+async function getMergedActiveProjects() {
+  const bySlug = new Map();
+  const dbConnected = Boolean(mongoose.connection && mongoose.connection.readyState === 1);
+
+  const isLegacyDummy = (p) => {
+    const s = (p?.slug || '').toLowerCase();
+    const n = (p?.name || '').toLowerCase();
+    return s === 'funfair' || n === 'funfair' || s === 'skidz-play-spaces' || n === 'skidz play spaces';
+  };
+
+  if (dbConnected) {
+    try {
+      const [dbProjects, contentDoc] = await Promise.all([
+        Project.find({ isActive: { $ne: false }, status: { $ne: 'inactive' } })
+          .sort({ createdAt: -1 })
+          .maxTimeMS(2000)
+          .lean(),
+        Content.findOne({ sectionKey: 'projectItems' }).maxTimeMS(2000).lean()
+      ]);
+
+      for (const p of dbProjects || []) {
+        if (!isLiveVisibleItem(p) || isLegacyDummy(p)) continue;
+        const s = (p.slug || normalizeSlugText(p.name)).toLowerCase().trim();
+        if (s && !bySlug.has(s)) bySlug.set(s, { ...p, slug: s });
+      }
+
+      if (Array.isArray(contentDoc?.data)) {
+        for (const p of contentDoc.data) {
+          if (!isLiveVisibleItem(p) || isLegacyDummy(p)) continue;
+          const s = (p.slug || normalizeSlugText(p.name)).toLowerCase().trim();
+          if (s && !bySlug.has(s)) bySlug.set(s, { ...p, slug: s });
+        }
+      }
+    } catch (e) {
+      console.warn('[SeoHtml] Merged projects query warning:', e.message);
+    }
+  }
+
+  if (bySlug.size === 0) {
+    for (const p of getProjectsFromJson()) {
+      if (!isLiveVisibleItem(p) || isLegacyDummy(p)) continue;
+      const s = (p.slug || normalizeSlugText(p.name)).toLowerCase().trim();
+      if (s && !bySlug.has(s)) bySlug.set(s, { ...p, slug: s });
+    }
+  }
+
+  return Array.from(bySlug.values());
+}
+
+async function getMergedCategoryProducts(type) {
+  const bySlug = new Map();
+  const dbConnected = Boolean(mongoose.connection && mongoose.connection.readyState === 1);
+  const Model = type === 'vr' ? VrGame : ArcadeProduct;
+  const contentKeys = type === 'vr' ? ['vrCategories', 'vrRange'] : ['arcadeCategories'];
+
+  if (dbConnected) {
+    try {
+      const [dbItems, contentDocs] = await Promise.all([
+        Model.find({ isActive: { $ne: false }, status: { $ne: 'inactive' } })
+          .select('slug name title isActive status')
+          .maxTimeMS(2000)
+          .lean(),
+        Content.find({ sectionKey: { $in: contentKeys } }).maxTimeMS(2000).lean()
+      ]);
+
+      for (const item of dbItems || []) {
+        if (!isLiveVisibleItem(item)) continue;
+        const s = (item.slug || normalizeSlugText(item.title || item.name)).toLowerCase().trim();
+        if (s && !isJunkSlug(s) && !bySlug.has(s)) bySlug.set(s, { ...item, slug: s });
+      }
+
+      for (const doc of contentDocs || []) {
+        const cards = Array.isArray(doc?.data?.cards) ? doc.data.cards : (Array.isArray(doc?.data) ? doc.data : []);
+        for (const card of cards) {
+          if (!isLiveVisibleItem(card)) continue;
+          const s = (card.slug || normalizeSlugText(card.title || card.name)).toLowerCase().trim();
+          if (s && !isJunkSlug(s) && !bySlug.has(s)) bySlug.set(s, { ...card, slug: s });
+        }
+      }
+    } catch (e) {
+      console.warn(`[SeoHtml] Merged ${type} products query warning:`, e.message);
+    }
+  }
+
+  if (bySlug.size === 0) {
+    try {
+      const fallbackFile = type === 'vr' ? '../data/allVrGames.json' : '../data/allArcadeProducts.json';
+      const raw = JSON.parse(fs.readFileSync(new URL(fallbackFile, import.meta.url), 'utf-8'));
+      for (const c of (raw?.cards || [])) {
+        const s = (c.slug || normalizeSlugText(c.title || c.name)).toLowerCase().trim();
+        if (s && !isJunkSlug(s) && !bySlug.has(s)) bySlug.set(s, { ...c, slug: s });
+      }
+    } catch (e) {
+      console.warn(`[SeoHtml] Fallback ${type} JSON warning:`, e.message);
+    }
+  }
+
+  return Array.from(bySlug.values());
+}
+
+function buildNotFoundResponse(canonicalUrl, heading, message, backHref, backLabel) {
+  return {
+    statusCode: 404,
+    noindex: true,
+    title: `${heading} | Winera International`,
+    description: message,
+    image: DEFAULT_IMAGE,
+    canonicalUrl,
+    ogType: 'website',
+    schema: null,
+    bodyHtml: `
+      <main style="max-width:1200px;margin:0 auto;padding:24px;">
+        <h1>${escapeAttr(heading)}</h1>
+        <p>${escapeAttr(message)}</p>
+        <p><a href="${escapeAttr(backHref)}">&larr; ${escapeAttr(backLabel)}</a></p>
+      </main>
+    `
+  };
+}
+
+function withDynamicItemList(baseSchema, itemListIdSuffix, items, mapper) {
+  if (!baseSchema || !Array.isArray(baseSchema['@graph']) || !Array.isArray(items) || items.length === 0) {
+    return baseSchema;
+  }
+  const cloned = JSON.parse(JSON.stringify(baseSchema));
+  const listNode = cloned['@graph'].find(node =>
+    node && node['@type'] === 'ItemList' && (!itemListIdSuffix || String(node['@id'] || '').endsWith(itemListIdSuffix))
+  );
+  if (listNode) {
+    listNode.numberOfItems = items.length;
+    listNode.itemListElement = items.map((item, idx) => mapper(item, idx));
+  }
+  return cloned;
+}
+
+function buildDynamicBlogSchema(blog, canonicalUrl, title, desc, image) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        'url': canonicalUrl,
+        'name': title,
+        'description': desc,
+        'inLanguage': 'en-IN',
+        'isPartOf': {
+          '@type': 'WebSite',
+          '@id': `${BASE_URL}/#website`,
+          'name': 'Winera International',
+          'url': `${BASE_URL}/`
+        },
+        'breadcrumb': { '@id': `${canonicalUrl}#breadcrumb` },
+        'mainEntity': { '@id': `${canonicalUrl}#article` },
+        'primaryImageOfPage': { '@id': `${canonicalUrl}#primaryimage` }
+      },
+      {
+        '@type': 'ImageObject',
+        '@id': `${canonicalUrl}#primaryimage`,
+        'url': image,
+        'caption': `${blog.title || ''} ${blog.subtitle || ''}`.trim() || title
+      },
+      {
+        '@type': 'BlogPosting',
+        '@id': `${canonicalUrl}#article`,
+        'headline': `${blog.title || ''} ${blog.subtitle || ''}`.trim() || title,
+        'description': desc,
+        'image': { '@id': `${canonicalUrl}#primaryimage` },
+        'datePublished': blog.createdAt || blog.date || '2026-01-01',
+        'dateModified': blog.updatedAt || blog.createdAt || '2026-01-01',
+        'author': {
+          '@type': 'Person',
+          'name': blog.author || 'Divyang Mandani',
+          'worksFor': { '@id': `${BASE_URL}/#organization` }
+        },
+        'publisher': {
+          '@type': 'Organization',
+          '@id': `${BASE_URL}/#organization`,
+          'name': 'Winera International Pvt. Ltd.',
+          'url': `${BASE_URL}/`,
+          'logo': {
+            '@type': 'ImageObject',
+            'url': 'https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345673/winera_uploads/dqjnjhybdtibqy4soznu.png'
+          }
+        },
+        'mainEntityOfPage': { '@id': `${canonicalUrl}#webpage` },
+        'isPartOf': {
+          '@type': 'Blog',
+          '@id': `${BASE_URL}/blog#blog`,
+          'name': 'Winera International Blog',
+          'url': `${BASE_URL}/blog`
+        },
+        'articleSection': blog.category || 'Insights',
+        'inLanguage': 'en-IN'
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
+          { '@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': `${BASE_URL}/blog` },
+          { '@type': 'ListItem', 'position': 3, 'name': blog.title || title, 'item': canonicalUrl }
+        ]
+      }
+    ]
+  };
+}
+
+function buildDynamicProjectSchema(project, canonicalUrl, title, desc, image) {
+  const images = [
+    image,
+    ...(Array.isArray(project.galleryImages) ? project.galleryImages : []),
+    project.clientImg,
+    project.solutionImg
+  ].filter(Boolean).map(u => toAbsoluteUrl(u, DEFAULT_IMAGE));
+  const uniqueImages = Array.from(new Set(images));
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ItemPage',
+        '@id': `${canonicalUrl}#webpage`,
+        'url': canonicalUrl,
+        'name': title,
+        'description': desc,
+        'inLanguage': 'en-IN',
+        'isPartOf': {
+          '@type': 'WebSite',
+          'name': 'Winera International',
+          'url': `${BASE_URL}/`
+        },
+        'breadcrumb': { '@id': `${canonicalUrl}#breadcrumb` },
+        'mainEntity': { '@id': `${canonicalUrl}#project` },
+        'primaryImageOfPage': {
+          '@type': 'ImageObject',
+          'url': image
+        }
+      },
+      {
+        '@type': 'CreativeWork',
+        '@id': `${canonicalUrl}#project`,
+        'name': project.name || title,
+        'headline': title,
+        'description': desc,
+        'genre': project.category || project.type || 'Game Zone Setup',
+        ...(project.city || project.state ? {
+          'locationCreated': {
+            '@type': 'Place',
+            'name': project.name || title,
+            'address': {
+              '@type': 'PostalAddress',
+              ...(project.city ? { 'addressLocality': project.city } : {}),
+              ...(project.state ? { 'addressRegion': project.state } : {}),
+              'addressCountry': 'IN'
+            }
+          }
+        } : {}),
+        'creator': {
+          '@type': 'Organization',
+          'name': 'Winera International Pvt. Ltd.',
+          'url': `${BASE_URL}/`,
+          'logo': 'https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345673/winera_uploads/dqjnjhybdtibqy4soznu.png'
+        },
+        'image': uniqueImages.length > 0 ? uniqueImages : [image]
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
+          { '@type': 'ListItem', 'position': 2, 'name': 'Project', 'item': `${BASE_URL}/project` },
+          { '@type': 'ListItem', 'position': 3, 'name': project.name || title, 'item': canonicalUrl }
+        ]
+      }
+    ]
+  };
+}
+
 /**
  * Metadata resolver for Blog posts
  */
@@ -371,7 +720,19 @@ export async function getBlogSeoData(slug) {
     } catch (e) {}
   }
 
-  if (!blog) return null;
+  if (!blog || !isLiveVisibleItem(blog, true)) {
+    const dbConnected = Boolean(mongoose.connection && mongoose.connection.readyState === 1);
+    if (dbConnected) {
+      return buildNotFoundResponse(
+        `${BASE_URL}/blog/${normalizedSlug}`,
+        'Blog Post Not Found',
+        'The requested blog post could not be found on Winera International.',
+        '/blog',
+        'Browse all blogs'
+      );
+    }
+    return null;
+  }
 
   // Title formatting
   let title = blog.metaTitle && blog.metaTitle.trim();
@@ -408,37 +769,9 @@ export async function getBlogSeoData(slug) {
     </article>
   `;
 
-  // Route Schema check (from SEO_SCHEMAS) or fallback to dynamic BlogPosting Schema
+  // Route Schema check (from SEO_SCHEMAS) or fallback to full dynamic BlogPosting Graph Schema
   const blogRoute = `/blog/${normalizedSlug}`;
-  let schema = SEO_SCHEMAS[blogRoute] || null;
-
-  if (!schema) {
-    schema = {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      'headline': blog.title || title,
-      'description': desc,
-      'image': [image],
-      'datePublished': blog.createdAt || blog.date || '2024-01-01',
-      'dateModified': blog.updatedAt || blog.createdAt || '2024-01-01',
-      'author': {
-        '@type': 'Person',
-        'name': blog.author || 'Divyang Mandani'
-      },
-      'publisher': {
-        '@type': 'Organization',
-        'name': 'Winera International Pvt. Ltd.',
-        'logo': {
-          '@type': 'ImageObject',
-          'url': 'https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345673/winera_uploads/dqjnjhybdtibqy4soznu.png'
-        }
-      },
-      'mainEntityOfPage': {
-        '@type': 'WebPage',
-        '@id': canonicalUrl
-      }
-    };
-  }
+  const schema = SEO_SCHEMAS[blogRoute] || buildDynamicBlogSchema(blog, canonicalUrl, title, desc, image);
 
   return {
     title,
@@ -469,16 +802,11 @@ export async function getProductSeoData(slug) {
 
     let bodyHtml = null;
 
-    if (normalizedSlug === 'arcade-games') {
+    if (normalizedSlug === 'arcade-games' || normalizedSlug === 'vr-games') {
       try {
-        const arcadeData = JSON.parse(fs.readFileSync(new URL('../data/allArcadeProducts.json', import.meta.url), 'utf-8'));
-        const cards = (arcadeData && arcadeData.cards) || [];
+        const cards = await getMergedCategoryProducts(normalizedSlug === 'vr-games' ? 'vr' : 'arcade');
         const links = cards
-          .filter(c => {
-            const s = (c.slug || c.title || c.name || '').toLowerCase();
-            return s && !/^to(-\d+)?$/i.test(s) && !/invoice-wi/i.test(s) && s !== 'example';
-          })
-          .map(c => `<li><a href="/product/${c.slug || c.title || c.name}">${escapeAttr(c.name || c.title)}</a></li>`)
+          .map(c => `<li><a href="/product/${escapeAttr(c.slug)}">${escapeAttr(c.name || c.title)}</a></li>`)
           .join('\n');
         bodyHtml = `
           <main style="max-width:1200px;margin:0 auto;padding:24px;">
@@ -490,30 +818,7 @@ export async function getProductSeoData(slug) {
           </main>
         `;
       } catch (e) {
-        console.warn('Error pre-rendering arcade games:', e.message);
-      }
-    } else if (normalizedSlug === 'vr-games') {
-      try {
-        const vrData = JSON.parse(fs.readFileSync(new URL('../data/allVrGames.json', import.meta.url), 'utf-8'));
-        const cards = (vrData && vrData.cards) || [];
-        const links = cards
-          .filter(c => {
-            const s = (c.slug || c.title || c.name || '').toLowerCase();
-            return s && !/^to(-\d+)?$/i.test(s) && !/invoice-wi/i.test(s) && s !== 'example';
-          })
-          .map(c => `<li><a href="/product/${c.slug || c.title || c.name}">${escapeAttr(c.name || c.title)}</a></li>`)
-          .join('\n');
-        bodyHtml = `
-          <main style="max-width:1200px;margin:0 auto;padding:24px;">
-            <h1>${escapeAttr(h1)}</h1>
-            <p>${escapeAttr(desc)}</p>
-            <ul>
-              ${links}
-            </ul>
-          </main>
-        `;
-      } catch (e) {
-        console.warn('Error pre-rendering VR games:', e.message);
+        console.warn(`Error pre-rendering ${normalizedSlug}:`, e.message);
       }
     }
 
@@ -756,10 +1061,17 @@ const PRESET_PRODUCT_SLUGS = new Set([
 export async function getProjectSeoData(slug) {
   const normalizedSlug = (slug || '').toLowerCase().trim();
   let project = null;
+  const dbConnected = Boolean(mongoose.connection && mongoose.connection.readyState === 1);
 
-  if (mongoose.connection && mongoose.connection.readyState === 1) {
+  if (dbConnected) {
     try {
       project = await Project.findOne({ slug: normalizedSlug }).maxTimeMS(2000).lean();
+      if (!project) {
+        const contentDoc = await Content.findOne({ sectionKey: 'projectItems' }).maxTimeMS(2000).lean();
+        if (Array.isArray(contentDoc?.data)) {
+          project = contentDoc.data.find(p => (p?.slug || '').toLowerCase().trim() === normalizedSlug) || null;
+        }
+      }
     } catch (e) {
       console.warn('[SeoHtml] Project query warning:', e.message);
     }
@@ -770,9 +1082,21 @@ export async function getProjectSeoData(slug) {
     project = list.find(p => (p.slug || '').toLowerCase() === normalizedSlug);
   }
 
-  if (!project) {
+  const projectRoute = `/project/${normalizedSlug}`;
+  const hasPresetSchema = Boolean(SEO_SCHEMAS[projectRoute]);
+
+  if (!project || !isLiveVisibleItem(project)) {
+    if (dbConnected && !hasPresetSchema) {
+      return buildNotFoundResponse(
+        `${BASE_URL}/project/${normalizedSlug}`,
+        'Project Not Found',
+        'The requested project could not be found on Winera International.',
+        '/project',
+        'Back to all projects'
+      );
+    }
+
     const readable = normalizedSlug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-    const projectRoute = `/project/${normalizedSlug}`;
     const schema = SEO_SCHEMAS[projectRoute] || null;
     const fallbackProjectBody = `
       <main style="max-width:1200px;margin:0 auto;padding:24px;">
@@ -802,14 +1126,11 @@ export async function getProjectSeoData(slug) {
     desc = cleanPlainText(project.description || `${project.name} turnkey game zone installation in ${project.city || 'India'} by Winera International.`, 160);
   }
 
-  let image = project.img || project.clientImg || DEFAULT_IMAGE;
-  if (image && !image.startsWith('http://') && !image.startsWith('https://')) {
-    image = `${BASE_URL}${image.startsWith('/') ? '' : '/'}${image}`;
-  }
+  const image = toAbsoluteUrl(project.img || project.clientImg, DEFAULT_IMAGE);
 
   const canonicalUrl = `${BASE_URL}/project/${project.slug || normalizedSlug}`;
-  const projectRoute = `/project/${project.slug || normalizedSlug}`;
-  const schema = SEO_SCHEMAS[projectRoute] || SEO_SCHEMAS[`/project/${normalizedSlug}`] || null;
+  const resolvedRoute = `/project/${project.slug || normalizedSlug}`;
+  const schema = SEO_SCHEMAS[resolvedRoute] || SEO_SCHEMAS[projectRoute] || buildDynamicProjectSchema(project, canonicalUrl, title, desc, image);
 
   const projectH1 = [
     project.titleLine1,
@@ -854,12 +1175,14 @@ export async function getStaticPageSeoData(rawPath) {
     const h1 = cfg.getHeading(hero, seo);
 
     let bodyHtml = null;
+    const pRoute = p === '/' ? '/' : p;
+    let schema = SEO_SCHEMAS[pRoute] || null;
 
     if (p === '/blog') {
-      const blogs = getBlogsFromJson();
+      const blogs = await getMergedPublishedBlogs();
       const blogLinks = blogs.map(b => `
         <article style="margin-bottom:24px;">
-          <h2><a href="/blog/${b.slug}">${escapeAttr(b.title)} ${escapeAttr(b.subtitle || '')}</a></h2>
+          <h2><a href="/blog/${escapeAttr(b.slug)}">${escapeAttr(b.title)} ${escapeAttr(b.subtitle || '')}</a></h2>
           <p>${escapeAttr(b.excerpt || '')}</p>
         </article>
       `).join('');
@@ -873,6 +1196,14 @@ export async function getStaticPageSeoData(rawPath) {
           </section>
         </main>
       `;
+
+      schema = withDynamicItemList(schema, '#posts', blogs, (b, idx) => ({
+        '@type': 'ListItem',
+        'position': idx + 1,
+        'name': `${b.title || ''} ${b.subtitle || ''}`.trim() || b.slug,
+        'url': `${BASE_URL}/blog/${b.slug}`,
+        'image': toAbsoluteUrl(b.imageUrl || b.image, DEFAULT_IMAGE)
+      }));
     } else if (p === '/') {
       bodyHtml = `
         <header style="padding:24px;">
@@ -902,10 +1233,10 @@ export async function getStaticPageSeoData(rawPath) {
         </header>
       `;
     } else if (p === '/project') {
-      const projects = getProjectsFromJson();
+      const projects = await getMergedActiveProjects();
       const projectLinks = projects.map(proj => `
         <article style="margin-bottom:20px;">
-          <h2><a href="/project/${proj.slug}">${escapeAttr(proj.name || proj.titleLine1 || 'Game Zone Project')}</a></h2>
+          <h2><a href="/project/${escapeAttr(proj.slug)}">${escapeAttr(proj.name || proj.titleLine1 || 'Game Zone Project')}</a></h2>
           <p>${escapeAttr(proj.desc || proj.description || '')}</p>
         </article>
       `).join('');
@@ -919,6 +1250,14 @@ export async function getStaticPageSeoData(rawPath) {
           </section>
         </main>
       `;
+
+      schema = withDynamicItemList(schema, '#projects', projects, (proj, idx) => ({
+        '@type': 'ListItem',
+        'position': idx + 1,
+        'name': proj.city ? `${proj.name || proj.slug} – ${proj.city}` : (proj.name || proj.slug),
+        'url': `${BASE_URL}/project/${proj.slug}`,
+        'image': toAbsoluteUrl(proj.img || proj.clientImg, DEFAULT_IMAGE)
+      }));
     } else {
       bodyHtml = `
         <main style="max-width:1200px;margin:0 auto;padding:24px;">
@@ -931,9 +1270,6 @@ export async function getStaticPageSeoData(rawPath) {
       `;
     }
 
-    const pRoute = p === '/' ? '/' : p;
-    const schema = SEO_SCHEMAS[pRoute] || null;
-
     return {
       title,
       description: desc,
@@ -945,17 +1281,49 @@ export async function getStaticPageSeoData(rawPath) {
     };
   }
 
-  const pRoute = p === '/' ? '/' : p;
-  const schema = SEO_SCHEMAS[pRoute] || null;
+  // Keep Admin dashboard & known legacy alias routes working cleanly without indexing
+  if (p === '/admin' || p === '/admin/login') {
+    return {
+      noindex: true,
+      title: 'Admin Dashboard | Winera International',
+      description: DEFAULT_DESC,
+      image: DEFAULT_IMAGE,
+      canonicalUrl: `${BASE_URL}${p}`,
+      ogType: 'website',
+      schema: null
+    };
+  }
 
-  return {
-    title: DEFAULT_TITLE,
-    description: DEFAULT_DESC,
-    image: DEFAULT_IMAGE,
-    canonicalUrl: `${BASE_URL}${p === '/' ? '/' : p}`,
-    ogType: 'website',
-    schema
-  };
+  const KNOWN_ALIAS_ROUTES = new Set([
+    '/home',
+    '/contact-us',
+    '/auth/privacy-policy',
+    '/roi',
+    '/safety-standards',
+    '/faq',
+    '/arcade-game',
+    '/products'
+  ]);
+  if (KNOWN_ALIAS_ROUTES.has(p) || p.startsWith('/products/')) {
+    return {
+      noindex: true,
+      title: DEFAULT_TITLE,
+      description: DEFAULT_DESC,
+      image: DEFAULT_IMAGE,
+      canonicalUrl: `${BASE_URL}${p}`,
+      ogType: 'website',
+      schema: null
+    };
+  }
+
+  // Strictly return 404 + noindex for unknown non-existent routes (prevents Soft 404 in Google Search Console)
+  return buildNotFoundResponse(
+    `${BASE_URL}${p}`,
+    '404 - Page Not Found',
+    'The requested page could not be found on Winera International.',
+    '/',
+    'Back to Home'
+  );
 }
 
 /**

@@ -11,6 +11,7 @@ import ArcadeProduct from '../models/ArcadeProduct.js';
 import VrGame from '../models/VrGame.js';
 import jwt from 'jsonwebtoken';
 import { checkAndPublishScheduledItems } from '../services/scheduledPublishService.js';
+import { clearSeoCmsCache } from '../utils/seoCache.js';
 import {
   addOrUpdateUrlInSitemap,
   addMultipleUrlsToSitemap,
@@ -39,6 +40,7 @@ export const clearContentCache = () => {
   cachedFullContent = null;
   cachedHomeContent = null;
   lastCacheTime = 0;
+  clearSeoCmsCache();
 };
 
 if (!fs.existsSync('uploads')) {
@@ -2962,55 +2964,32 @@ export const updateContent = async (req, res) => {
       }
     }
 
-    // Automatic SEO Sitemap Synchronizer (Code-driven, zero admin manual management required)
-    try {
-      if (sectionKey === 'blogPosts') {
-        const blogsArray = Array.isArray(data) ? data : (data?.posts && Array.isArray(data.posts) ? data.posts : []);
-        const blogUrls = blogsArray
-          .filter(b => b && (b.slug || b.title))
-          .map(b => ({
-            url: `https://winera.in/blog/${b.slug || b.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
-            priority: '0.8',
-            changefreq: 'weekly'
-          }));
-        if (blogUrls.length > 0) {
-          addMultipleUrlsToSitemap(blogUrls).catch(e => console.warn('Auto-sitemap blog sync error:', e?.message));
-        }
-      } else if (sectionKey === 'projectItems') {
-        const projsArray = Array.isArray(data) ? data : [];
-        const projUrls = projsArray
-          .filter(p => p && (p.slug || p.name))
-          .map(p => ({
-            url: `https://winera.in/project/${p.slug || p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
-            priority: '0.8',
-            changefreq: 'weekly'
-          }));
-        if (projUrls.length > 0) {
-          addMultipleUrlsToSitemap(projUrls).catch(e => console.warn('Auto-sitemap project sync error:', e?.message));
-        }
-      } else if (sectionKey === 'arcadeCategories' || sectionKey === 'vrCategories' || sectionKey === 'vrRange') {
+    if (sectionKey === 'arcadeCategories' || sectionKey === 'vrCategories' || sectionKey === 'vrRange') {
+      try {
         const cards = data?.cards && Array.isArray(data.cards) ? data.cards : (Array.isArray(data) ? data : []);
-        const prodUrls = cards
-          .filter(c => c && (c.slug || c.title || c.name))
-          .map(c => ({
-            url: `https://winera.in/product/${c.slug || (c.title || c.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
-            priority: '0.8',
-            changefreq: 'monthly'
-          }));
-        const catUrls = (data?.categoriesList && Array.isArray(data.categoriesList) ? data.categoriesList : [])
-          .filter(Boolean)
-          .map(cat => ({
-            url: `https://winera.in/product/${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
-            priority: '0.9',
-            changefreq: 'weekly'
-          }));
-        const combined = [...prodUrls, ...catUrls];
-        if (combined.length > 0) {
-          addMultipleUrlsToSitemap(combined).catch(e => console.warn('Auto-sitemap product/category sync error:', e?.message));
+        const targetModel = sectionKey === 'arcadeCategories' ? ArcadeProduct : VrGame;
+        for (const card of cards) {
+          if (!card || (!card.slug && !card.title && !card.name)) continue;
+          const cardSlug = (card.slug || card.title || card.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          if (!cardSlug) continue;
+          const { _id, id, ...cleanSet } = card;
+          cleanSet.slug = cardSlug;
+          cleanSet.name = card.name || card.title;
+          cleanSet.title = card.title || card.name;
+          await targetModel.findOneAndUpdate(
+            { slug: cardSlug },
+            { $set: cleanSet },
+            { upsert: true }
+          );
         }
+      } catch (prodSyncErr) {
+        console.warn(`Error syncing ${sectionKey} to model in updateContent:`, prodSyncErr?.message);
       }
-    } catch (sitemapErr) {
-      console.warn('Auto-sitemap update notice:', sitemapErr?.message);
+    }
+
+    // Automatic SEO Sitemap & Cache Synchronizer (Code-driven, zero admin manual management required)
+    if (['blogPosts', 'projectItems', 'arcadeCategories', 'vrCategories', 'vrRange'].includes(sectionKey)) {
+      syncAllDatabaseToSitemap().catch(e => console.warn('Auto-sitemap sync error:', e?.message));
     }
 
     clearContentCache();
@@ -3241,20 +3220,8 @@ export const mutateContentItem = async (req, res) => {
         console.warn(`Sync ${sectionKey} to model warning:`, syncErr?.message);
       }
 
-      if (action !== 'delete' && item) {
-        try {
-          const itemSlug = item.slug || (item.title || item.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-          if (itemSlug) {
-            addOrUpdateUrlInSitemap({ url: `https://winera.in/product/${itemSlug}`, priority: '0.8', changefreq: 'monthly' }).catch(() => { });
-          }
-          if (item.category) {
-            const catSlug = item.category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-            if (catSlug) {
-              addOrUpdateUrlInSitemap({ url: `https://winera.in/product/${catSlug}`, priority: '0.9', changefreq: 'weekly' }).catch(() => { });
-            }
-          }
-        } catch (sErr) { }
-      }
+      // Always resync sitemaps on add, update, AND delete so product-sitemap.xml stays exact
+      syncAllDatabaseToSitemap().catch(e => console.warn('[Sitemap Auto-Sync Note]:', e?.message));
 
       clearContentCache();
       return res.json({

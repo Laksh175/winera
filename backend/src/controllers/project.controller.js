@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import Project from '../models/Project.js';
 import Content from '../models/Content.js';
+import { clearContentCache } from './content.controller.js';
 import { addOrUpdateUrlInSitemap, syncAllDatabaseToSitemap } from '../utils/sitemapService.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -267,6 +268,7 @@ export const createProject = async (req, res) => {
       }).catch(e => console.warn('Sitemap auto-update notice on project create:', e.message));
     }
 
+    clearContentCache();
     res.json({ success: true, project: created });
   } catch (error) {
     console.error('Error creating project:', error);
@@ -327,6 +329,7 @@ export const updateProject = async (req, res) => {
       }).catch(e => console.warn('Sitemap auto-update notice on project update:', e.message));
     }
 
+    clearContentCache();
     res.json({ success: true, project: updated });
   } catch (error) {
     console.error('Error updating project:', error);
@@ -371,6 +374,7 @@ export const deleteProject = async (req, res) => {
     // Resync sitemap
     syncAllDatabaseToSitemap().catch(e => console.warn('Sitemap notice on project delete:', e.message));
 
+    clearContentCache();
     res.json({ success: true, message: 'Project deleted successfully' });
   } catch (error) {
     console.error('Error deleting project:', error);

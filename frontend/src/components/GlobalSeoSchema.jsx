@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import SEO_SCHEMAS from '../data/seoSchemas';
+import { setNoIndexRobots } from '../utils/seoDom';
 
 /**
  * GlobalSeoSchema
@@ -23,6 +24,7 @@ export default function GlobalSeoSchema() {
     let scriptTag = document.getElementById('winera-dynamic-ld-json');
 
     if (schemaData) {
+      setNoIndexRobots(normalizedPath.startsWith('/admin'));
       if (!scriptTag) {
         scriptTag = document.createElement('script');
         scriptTag.id = 'winera-dynamic-ld-json';
@@ -30,9 +32,9 @@ export default function GlobalSeoSchema() {
         document.head.appendChild(scriptTag);
       }
       scriptTag.textContent = JSON.stringify(schemaData, null, 2);
-    } else if (scriptTag && normalizedPath.startsWith('/admin')) {
-      // Only clean up on admin dashboard routes so dynamic product/blog schemas remain intact
-      scriptTag.remove();
+    } else if (normalizedPath.startsWith('/admin')) {
+      setNoIndexRobots(true);
+      if (scriptTag) scriptTag.remove();
     }
   }, [pathname]);
 

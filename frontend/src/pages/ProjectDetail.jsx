@@ -26,6 +26,8 @@ import CtaBanner from '../components/CtaBanner';
 import { fetchProjectBySlug, fetchProjects } from '../services/api';
 import { sanitizeAndFormatHtml } from './BlogDetail';
 import { isValidVideoUrl } from '../utils/videoUtils';
+import { setNoIndexRobots, setDynamicJsonLd } from '../utils/seoDom';
+import SEO_SCHEMAS from '../data/seoSchemas';
 const bumpercarCtaBannerBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345647/winera_uploads/ncvfqvtbv4zdvf9cd4n7.jpg";
 const projHulaboo = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345673/winera_uploads/a52mbp31belkkslptdal.jpg";
 const projNeon1 = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345675/winera_uploads/s8v6jwxs7eyoq877yeso.jpg";
@@ -343,10 +345,13 @@ export default function ProjectDetail({ siteData }) {
   const { openVideoModal } = useVideoModal();
   const { slug } = useParams();
   const [apiProject, setApiProject] = useState(null);
+  const [projectLookupDone, setProjectLookupDone] = useState(false);
   const [dynamicProjects, setDynamicProjects] = useState([]);
 
   useEffect(() => {
     let isMounted = true;
+    setProjectLookupDone(false);
+    setApiProject(null);
     if (slug) {
       fetchProjectBySlug(slug)
         .then(res => {
@@ -355,7 +360,12 @@ export default function ProjectDetail({ siteData }) {
             setApiProject(proj);
           }
         })
-        .catch(err => console.warn('Dynamic project by slug fetch notice:', err));
+        .catch(err => console.warn('Dynamic project by slug fetch notice:', err))
+        .finally(() => {
+          if (isMounted) setProjectLookupDone(true);
+        });
+    } else {
+      setProjectLookupDone(true);
     }
     return () => { isMounted = false; };
   }, [slug]);
@@ -748,9 +758,20 @@ export default function ProjectDetail({ siteData }) {
   const videoImg = getValidImageUrl(currentProject.videoImg || videoData.image, projectSectionVideo);
   const videoLink = currentProject.videoUrl || videoData.videoUrl || '';
 
-  // Set page title and meta description for SEO
+  // Set page title, meta description, canonical, and dynamic JSON-LD for SEO
+  const isMissingProject = Boolean(slug && projectLookupDone && !resolvedItem && !SEO_SCHEMAS[`/project/${targetSlug}`]);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    if (isMissingProject) {
+      document.title = 'Project Not Found | Winera International';
+      setNoIndexRobots(true);
+      setDynamicJsonLd(null);
+      return;
+    }
+
+    setNoIndexRobots(false);
     const pageTitle = currentProject.metaTitle || `${currentProject.name} | Case Study | Winera International`;
     const metaDesc = currentProject.metaDescription || `Explore how Winera International designed and built ${currentProject.name} in ${currentProject.location}. Turnkey setup across ${currentProject.area}.`;
     document.title = pageTitle;
@@ -783,7 +804,44 @@ export default function ProjectDetail({ siteData }) {
       document.head.appendChild(ogUrlTag);
     }
     ogUrlTag.setAttribute('content', resolvedCanonical);
-  }, [slug, currentProject]);
+
+    if (!SEO_SCHEMAS[`/project/${slug}`] && resolvedItem) {
+      setDynamicJsonLd({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'ItemPage',
+            '@id': `${resolvedCanonical}#webpage`,
+            url: resolvedCanonical,
+            name: pageTitle,
+            description: metaDesc,
+            inLanguage: 'en-IN',
+            isPartOf: { '@type': 'WebSite', name: 'Winera International', url: 'https://winera.in/' },
+            breadcrumb: { '@id': `${resolvedCanonical}#breadcrumb` },
+            mainEntity: { '@id': `${resolvedCanonical}#project` }
+          },
+          {
+            '@type': 'CreativeWork',
+            '@id': `${resolvedCanonical}#project`,
+            name: currentProject.name,
+            headline: pageTitle,
+            description: metaDesc,
+            genre: currentProject.type || 'Game Zone Setup',
+            image: currentProject.mainImg ? [currentProject.mainImg] : []
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${resolvedCanonical}#breadcrumb`,
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://winera.in/' },
+              { '@type': 'ListItem', position: 2, name: 'Project', item: 'https://winera.in/project' },
+              { '@type': 'ListItem', position: 3, name: currentProject.name, item: resolvedCanonical }
+            ]
+          }
+        ]
+      });
+    }
+  }, [slug, currentProject, isMissingProject, resolvedItem]);
 
   return (
     <div style={{ fontFamily: "'Open Sans', sans-serif", color: '#0f172a', background: '#F5F5F9', minHeight: '100vh', overflowX: 'hidden' }}>

@@ -9,8 +9,9 @@ const gameZoneMobileBanner = projectPageMobileBanner;
 const blogCardImg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345635/winera_uploads/ltwinrzpqitg4s8znfel.png";
 const yellowStrokeLine = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345696/winera_uploads/kllqvzchxecftuxi6zdn.png";
 import WineraImage from '../components/WineraImage';
-import { ChevronDown, Calendar, PenTool } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Calendar, PenTool } from 'lucide-react';
 import { fetchBlogs } from '../services/api';
+import { useUrlPageParam } from '../utils/useUrlPageParam';
 
 const getValidImageUrl = (url, fallback) => {
   if (url && typeof url === 'string' && (url.includes('eqjkboeokagpaus2ifxa') || url.includes('/src/assets/'))) {
@@ -174,17 +175,25 @@ export default function Blog({ siteData }) {
     metaDescription: 'Read the Winera International blog for expert insights on game zone setup, ROI tips, soft play trends, VR gaming, trampoline parks, and indoor amusement equipment.',
   };
 
-  const INITIAL_POSTS_LIMIT = 6;
-  const [visibleCount, setVisibleCount] = useState(INITIAL_POSTS_LIMIT);
-  const visiblePosts = blogPosts.slice(0, visibleCount);
-  const hasMore = visibleCount < blogPosts.length;
+  const BLOGS_PER_PAGE = 9;
+  const [currentPage, setCurrentPage] = useUrlPageParam();
+  const totalPages = Math.max(1, Math.ceil(blogPosts.length / BLOGS_PER_PAGE));
+  const validPage = Math.min(currentPage, totalPages);
+  const startIndex = (validPage - 1) * BLOGS_PER_PAGE;
+  const visiblePosts = blogPosts.slice(startIndex, startIndex + BLOGS_PER_PAGE);
 
-  const handleLoadMore = () => {
-    setVisibleCount((prev) => prev + 6);
+  const getPageHref = (pageNum) => (pageNum <= 1 ? '/blog' : `/blog?page=${pageNum}`);
+
+  const handlePageChange = (targetPage) => {
+    const clamped = Math.max(1, Math.min(targetPage, totalPages));
+    setCurrentPage(clamped);
+    document.getElementById('blog-list-section')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   useEffect(() => {
-    document.title = blogSeo.pageTitle || 'Blog | Winera International – Game Zone Insights & Tips';
+    const baseTitle = blogSeo.pageTitle || 'Blog | Winera International – Game Zone Insights & Tips';
+    document.title = validPage > 1 ? `${baseTitle} - Page ${validPage}` : baseTitle;
+
     let metaTag = document.querySelector('meta[name="description"]');
     if (!metaTag) {
       metaTag = document.createElement('meta');
@@ -195,7 +204,30 @@ export default function Blog({ siteData }) {
       'content',
       blogSeo.metaDescription || 'Read the Winera International blog for expert insights on game zone setup, ROI tips, soft play trends, VR gaming, trampoline parks, and indoor amusement equipment.'
     );
-  }, [blogSeo]);
+
+    const setRelLink = (rel, href) => {
+      let linkEl = document.querySelector(`link[rel="${rel}"][data-winera-pagination="true"]`);
+      if (!href) {
+        if (linkEl) linkEl.remove();
+        return;
+      }
+      if (!linkEl) {
+        linkEl = document.createElement('link');
+        linkEl.setAttribute('rel', rel);
+        linkEl.setAttribute('data-winera-pagination', 'true');
+        document.head.appendChild(linkEl);
+      }
+      linkEl.setAttribute('href', href);
+    };
+
+    setRelLink('prev', validPage > 1 ? `https://winera.in${getPageHref(validPage - 1)}` : null);
+    setRelLink('next', validPage < totalPages ? `https://winera.in${getPageHref(validPage + 1)}` : null);
+
+    return () => {
+      setRelLink('prev', null);
+      setRelLink('next', null);
+    };
+  }, [blogSeo, validPage, totalPages]);
 
   return (
     <div style={{ background: '#F5F5F9', color: '#0f172a', minHeight: '100vh', fontFamily: "'Open Sans', sans-serif", overflowX: 'hidden' }}>
@@ -247,7 +279,7 @@ export default function Blog({ siteData }) {
       </section>
 
       {/* 3. OUR BLOGS SECTION */}
-      <section style={{ padding: '25px 4vw 60px', background: '#F5F5F9' }}>
+      <section id="blog-list-section" style={{ padding: '25px 4vw 60px', background: '#F5F5F9' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
           {/* Section Header */}
           <motion.div
@@ -294,7 +326,7 @@ export default function Blog({ siteData }) {
 
               return (
                 <motion.div
-                  key={post.id || index}
+                  key={post._id || post.slug || post.id || index}
                   data-framer-motion="true"
                   initial={{ opacity: 0, x: startX, y: startY }}
                   whileInView={{ opacity: 1, x: 0, y: 0 }}
@@ -407,21 +439,147 @@ export default function Blog({ siteData }) {
             })}
           </div>
 
-          {/* ── LOAD MORE BUTTON ───────────────────────────────────── */}
-          {hasMore && (
-            <div style={{ textAlign: 'center', marginTop: '50px' }}>
-              <div className="winera-cyan-cta-wrapper winera-cyan-cta-wrapper-sm" style={{ display: 'inline-block' }}>
-                <button
-                  onClick={handleLoadMore}
-                  className="winera-cyan-cta-btn winera-cyan-cta-btn-sm"
-                  style={{ cursor: 'pointer', border: 'none' }}
-                >
-                  <span>Load More Blogs</span>
-                  <ChevronDown style={{ width: '18px', height: '18px', strokeWidth: 2.5 }} />
-                </button>
-              </div>
-            </div>
-          )}
+          {/* ── SEO NUMBERED PAGINATION (?page=2, crawlable <a href> links) ── */}
+          {totalPages > 1 && (() => {
+            const getPaginationRange = (curr, total) => {
+              if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+              if (curr <= 4) return [1, 2, 3, 4, 5, '...', total];
+              if (curr >= total - 3) return [1, '...', total - 4, total - 3, total - 2, total - 1, total];
+              return [1, '...', curr - 1, curr, curr + 1, '...', total];
+            };
+            const pageRange = getPaginationRange(validPage, totalPages);
+
+            return (
+              <nav
+                aria-label="Blog pagination"
+                className="winera-desktop-pagination"
+                style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', marginTop: '46px', gap: '10px' }}
+              >
+                <div style={{
+                  background: 'rgba(224, 242, 254, 0.65)',
+                  border: '1.5px solid #7dd3fc',
+                  borderRadius: '16px',
+                  padding: isPhone ? '6px 12px' : '6px 20px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  justifyContent: 'center',
+                  gap: isPhone ? '4px' : '8px',
+                  maxWidth: '100%'
+                }}>
+                  {validPage > 1 ? (
+                    <Link
+                      to={getPageHref(validPage - 1)}
+                      aria-label="Previous Page"
+                      rel="prev"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handlePageChange(validPage - 1);
+                      }}
+                      style={{
+                        color: '#475569',
+                        display: 'flex',
+                        alignItems: 'center',
+                        padding: '4px',
+                        textDecoration: 'none'
+                      }}
+                    >
+                      <ChevronLeft style={{ width: '18px', height: '18px' }} />
+                    </Link>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      style={{
+                        color: '#cbd5e1',
+                        cursor: 'not-allowed',
+                        display: 'flex',
+                        alignItems: 'center',
+                        padding: '4px'
+                      }}
+                    >
+                      <ChevronLeft style={{ width: '18px', height: '18px' }} />
+                    </span>
+                  )}
+
+                  {pageRange.map((item, idx) => {
+                    if (item === '...') {
+                      return (
+                        <span key={`ellipsis-${idx}`} style={{ padding: '0 4px', color: '#94a3b8', fontWeight: 'bold' }}>
+                          ...
+                        </span>
+                      );
+                    }
+                    const pageNum = item;
+                    const isActive = pageNum === validPage;
+                    return (
+                      <Link
+                        key={pageNum}
+                        to={getPageHref(pageNum)}
+                        aria-current={isActive ? 'page' : undefined}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handlePageChange(pageNum);
+                        }}
+                        style={{
+                          width: isPhone ? '32px' : '36px',
+                          height: isPhone ? '32px' : '36px',
+                          borderRadius: '12px',
+                          background: isActive ? '#38bdf8' : 'transparent',
+                          color: isActive ? '#ffffff' : '#475569',
+                          fontSize: '14.5px',
+                          fontWeight: isActive ? '800' : '600',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          textDecoration: 'none',
+                          transition: 'all 0.15s ease'
+                        }}
+                      >
+                        {pageNum}
+                      </Link>
+                    );
+                  })}
+
+                  {validPage < totalPages ? (
+                    <Link
+                      to={getPageHref(validPage + 1)}
+                      aria-label="Next Page"
+                      rel="next"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handlePageChange(validPage + 1);
+                      }}
+                      style={{
+                        color: '#475569',
+                        display: 'flex',
+                        alignItems: 'center',
+                        padding: '4px',
+                        textDecoration: 'none'
+                      }}
+                    >
+                      <ChevronRight style={{ width: '18px', height: '18px' }} />
+                    </Link>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      style={{
+                        color: '#cbd5e1',
+                        cursor: 'not-allowed',
+                        display: 'flex',
+                        alignItems: 'center',
+                        padding: '4px'
+                      }}
+                    >
+                      <ChevronRight style={{ width: '18px', height: '18px' }} />
+                    </span>
+                  )}
+                </div>
+                <span style={{ fontSize: '13px', color: '#64748b', fontWeight: '600' }}>
+                  Page {validPage} of {totalPages} ({blogPosts.length} Blogs)
+                </span>
+              </nav>
+            );
+          })()}
         </div>
       </section>
 

@@ -1,10 +1,13 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Gamepad2, ArrowLeft } from 'lucide-react';
+import { setNoIndexRobots, setDynamicJsonLd } from '../utils/seoDom';
 
 export default function NotFoundPage() {
   useEffect(() => {
     document.title = "404 - Page Not Found | Winera International";
+    setNoIndexRobots(true);
+    setDynamicJsonLd(null);
     window.scrollTo(0, 0);
   }, []);
 

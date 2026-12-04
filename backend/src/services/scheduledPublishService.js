@@ -2,7 +2,7 @@ import Blog from '../models/Blog.js';
 import Project from '../models/Project.js';
 import Content from '../models/Content.js';
 import { clearContentCache } from '../controllers/content.controller.js';
-import { addOrUpdateUrlInSitemap } from '../utils/sitemapService.js';
+import { syncAllDatabaseToSitemap } from '../utils/sitemapService.js';
 
 /**
  * Checks for any scheduled blogs or projects whose target date/time has arrived,
@@ -48,16 +48,10 @@ export const checkAndPublishScheduledItems = async () => {
           console.warn('[Auto-Publisher] Blog sync notice:', syncErr.message);
         }
 
-        // Add to Sitemap
-        if (blog.slug) {
-          addOrUpdateUrlInSitemap({
-            url: `https://winera.in/blog/${blog.slug}`,
-            priority: '0.8',
-            changefreq: 'weekly'
-          }).catch(e => console.warn('[Auto-Publisher] Sitemap notice on blog publish:', e.message));
-        }
+        // Sitemap & cache synced once after dueBlogs loop
       }
       clearContentCache();
+      syncAllDatabaseToSitemap().catch(e => console.warn('[Auto-Publisher] Sitemap notice on blog publish:', e.message));
     }
 
     // 2. Process Due Scheduled Projects
@@ -114,16 +108,10 @@ export const checkAndPublishScheduledItems = async () => {
           console.warn('[Auto-Publisher] builtProjects sync notice:', builtErr.message);
         }
 
-        // Add to Sitemap
-        if (project.slug) {
-          addOrUpdateUrlInSitemap({
-            url: `https://winera.in/project/${project.slug}`,
-            priority: '0.8',
-            changefreq: 'weekly'
-          }).catch(e => console.warn('[Auto-Publisher] Sitemap notice on project publish:', e.message));
-        }
+        // Sitemap & cache synced once after dueProjects loop
       }
       clearContentCache();
+      syncAllDatabaseToSitemap().catch(e => console.warn('[Auto-Publisher] Sitemap notice on project publish:', e.message));
     }
 
     // 3. Direct scan of Content collection for projectItems
@@ -151,6 +139,7 @@ export const checkAndPublishScheduledItems = async () => {
           contentProjDoc.markModified('data');
           await contentProjDoc.save();
           clearContentCache();
+          syncAllDatabaseToSitemap().catch(e => console.warn('[Auto-Publisher] Sitemap notice on projectItems publish:', e.message));
         }
       }
     } catch (e) {
@@ -184,6 +173,7 @@ export const checkAndPublishScheduledItems = async () => {
           contentBlogDoc.markModified('data');
           await contentBlogDoc.save();
           clearContentCache();
+          syncAllDatabaseToSitemap().catch(e => console.warn('[Auto-Publisher] Sitemap notice on blogPosts publish:', e.message));
         }
       }
     } catch (e) {

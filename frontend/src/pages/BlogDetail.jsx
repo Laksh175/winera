@@ -13,6 +13,8 @@ import { Calendar, Clock, PenTool, ChevronDown } from 'lucide-react';
 import { fetchBlogBySlug, fetchBlogs } from '../services/api';
 import { sanitizeAndFormatHtml, normalizeRawContent } from '../utils/sanitizeHtml';
 import { calculateReadTime } from '../utils/readTime';
+import { setNoIndexRobots, setDynamicJsonLd } from '../utils/seoDom';
+import SEO_SCHEMAS from '../data/seoSchemas';
 
 const getValidImageUrl = (url, fallback) => {
   if (url && typeof url === 'string' && (url.includes('eqjkboeokagpaus2ifxa') || url.includes('/src/assets/'))) {
@@ -664,6 +666,7 @@ export default function BlogDetail({ siteData }) {
   const navPost = location.state?.post;
   const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
   const [apiBlog, setApiBlog] = useState(null);
+  const [blogLookupDone, setBlogLookupDone] = useState(false);
   const [dynamicBlogPosts, setDynamicBlogPosts] = useState(() => {
     try {
       const cached = sessionStorage.getItem('winera_dynamic_blogs');
@@ -675,12 +678,21 @@ export default function BlogDetail({ siteData }) {
 
   useEffect(() => {
     let isMounted = true;
+    setBlogLookupDone(false);
+    setApiBlog(null);
     if (id) {
-      fetchBlogBySlug(id).then(res => {
-        if (isMounted && (res?.blog || res?.post)) {
-          setApiBlog(res.blog || res.post);
-        }
-      }).catch(err => console.warn('Blog fetch by slug notice:', err));
+      fetchBlogBySlug(id)
+        .then(res => {
+          if (isMounted && (res?.blog || res?.post)) {
+            setApiBlog(res.blog || res.post);
+          }
+        })
+        .catch(err => console.warn('Blog fetch by slug notice:', err))
+        .finally(() => {
+          if (isMounted) setBlogLookupDone(true);
+        });
+    } else {
+      setBlogLookupDone(true);
     }
     return () => { isMounted = false; };
   }, [id]);
@@ -765,8 +777,19 @@ export default function BlogDetail({ siteData }) {
       })
     : [];
 
+  const isMissingBlog = Boolean(id && blogLookupDone && !post?.title && !post?.subtitle);
+
   useEffect(() => {
-    if (!post?.title && !post?.subtitle) return;
+    if (!post?.title && !post?.subtitle) {
+      if (isMissingBlog) {
+        document.title = 'Blog Post Not Found | Winera International';
+        setNoIndexRobots(true);
+        setDynamicJsonLd(null);
+      }
+      return;
+    }
+
+    setNoIndexRobots(false);
 
     // 1. Dynamic Meta Title Tag
     const fullTitle = `${post.title || ''} ${post.subtitle || ''}`.trim();
@@ -823,13 +846,61 @@ export default function BlogDetail({ siteData }) {
     }
     ogUrlTag.setAttribute('content', resolvedCanonical);
 
+    // Dynamically sync JSON-LD schema for CMS-added blogs not in static seoSchemas.js
+    const staticSchema = SEO_SCHEMAS[`/blog/${currentSlug}`];
+    if (!staticSchema) {
+      const schemaImg = (post.imageUrl || post.image || 'https://winera.in/winera-favicon.jpeg');
+      setDynamicJsonLd({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            '@id': `${resolvedCanonical}#webpage`,
+            url: resolvedCanonical,
+            name: seoTitle,
+            description: seoDesc,
+            inLanguage: 'en-IN',
+            isPartOf: { '@type': 'WebSite', '@id': 'https://winera.in/#website', name: 'Winera International', url: 'https://winera.in/' },
+            breadcrumb: { '@id': `${resolvedCanonical}#breadcrumb` },
+            mainEntity: { '@id': `${resolvedCanonical}#article` }
+          },
+          {
+            '@type': 'BlogPosting',
+            '@id': `${resolvedCanonical}#article`,
+            headline: fullTitle || seoTitle,
+            description: seoDesc,
+            image: [schemaImg],
+            datePublished: post.createdAt || post.date || '2026-01-01',
+            dateModified: post.updatedAt || post.createdAt || '2026-01-01',
+            author: { '@type': 'Person', name: post.author || 'Divyang Mandani' },
+            publisher: {
+              '@type': 'Organization',
+              '@id': 'https://winera.in/#organization',
+              name: 'Winera International Pvt. Ltd.',
+              url: 'https://winera.in/'
+            },
+            mainEntityOfPage: { '@id': `${resolvedCanonical}#webpage` }
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${resolvedCanonical}#breadcrumb`,
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://winera.in/' },
+              { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://winera.in/blog' },
+              { '@type': 'ListItem', position: 3, name: post.title || seoTitle, item: resolvedCanonical }
+            ]
+          }
+        ]
+      });
+    }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     // Canonical SEO URL Redirect: If accessed via numeric ID (e.g. /blog/2), seamlessly replace URL with SEO-friendly slug
     if (/^\d+$/.test(String(id || '')) && post?.slug && String(id) !== String(post.slug)) {
       navigate(`/blog/${post.slug}`, { replace: true });
     }
-  }, [id, post, navigate]);
+  }, [id, post, navigate, isMissingBlog]);
 
   // Resolve rich article content: prioritize fullContent, then content, then legacy description & sections
   let rawArticleContent = '';
@@ -859,6 +930,32 @@ export default function BlogDetail({ siteData }) {
   }
 
   const headings = extractHeadings(rawArticleContent);
+
+  if (isMissingBlog) {
+    return (
+      <div style={{ background: '#F5F5F9', color: '#0f172a', minHeight: '100vh', fontFamily: "'Open Sans', sans-serif" }}>
+        <Header headerData={header} />
+        <main style={{ maxWidth: '720px', margin: '0 auto', padding: '140px 20px 90px', textAlign: 'center' }}>
+          <h1 style={{ fontSize: '32px', fontWeight: '800', marginBottom: '12px' }}>Blog Post Not Found</h1>
+          <p style={{ color: '#475569', fontSize: '16px', marginBottom: '24px' }}>
+            The article you are looking for may have been moved or removed.
+          </p>
+          <Link to="/blog" style={{
+            display: 'inline-block',
+            background: '#0284c7',
+            color: '#ffffff',
+            padding: '12px 24px',
+            borderRadius: '999px',
+            fontWeight: '700',
+            textDecoration: 'none'
+          }}>
+            &larr; Browse All Blogs
+          </Link>
+        </main>
+        <Footer footerData={footer} />
+      </div>
+    );
+  }
 
   return (
     <div style={{ background: '#F5F5F9', color: '#0f172a', minHeight: '100vh', fontFamily: "'Open Sans', sans-serif" }}>
