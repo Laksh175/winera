@@ -5960,9 +5960,23 @@ html {
   }
 
   /* Founder Section Mobile Overrides */
+  .winera-about-founder-container {
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+  }
+
   .winera-about-founder-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 30px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .winera-about-founder-grid > div {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
   }
 
   .winera-about-founder-grid img {
@@ -21431,6 +21445,24 @@ li a,
     text-wrap: wrap !important;
   }
 
+  .winera-projects-marquee-section h2,
+  .winera-projects-marquee-section h2.winera-section-heading-h2 {
+    font-size: 20px !important;
+    line-height: 1.2 !important;
+  }
+
+  .winera-vr-attractions-text h2 {
+    font-size: 17.5px !important;
+    line-height: 1.2 !important;
+  }
+
+  .winera-projects-marquee-section h2 br,
+  .winera-vr-attractions-text h2 br {
+    display: inline !important;
+    content: "" !important;
+    margin-right: 0.28em !important;
+  }
+
   .winera-partner-title-wrapper h2 span.winera-partner-line,
   .winera-partner-title-wrapper h2 span.winera-partner-line-1,
   .winera-partner-title-wrapper h2 span.winera-partner-line-2,
@@ -21499,7 +21531,7 @@ li a,
   .winera-clients-section .winera-section-heading-container h2,
   #clients h2,
   #clients .winera-section-heading-container h2 {
-    font-size: 25px !important;
+    font-size: 20px !important;
     line-height: 1.25 !important;
     white-space: normal !important;
     text-wrap: wrap !important;

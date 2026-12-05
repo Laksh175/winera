@@ -1001,9 +1001,19 @@ const PRESET_PRODUCT_SLUGS = new Set([
     desc = `Commercial ${product.category || 'Arcade'} equipment manufactured and supplied by Winera International across 50+ cities in India.`;
   }
 
-  let image = product.imageUrl || product.img || DEFAULT_IMAGE;
+  let image =
+    product.imageUrl ||
+    product.img ||
+    (Array.isArray(product.gallery) && product.gallery.find(Boolean)) ||
+    DEFAULT_IMAGE;
   if (image && !image.startsWith('http://') && !image.startsWith('https://')) {
     image = `${BASE_URL}${image.startsWith('/') ? '' : '/'}${image}`;
+  }
+  // Ensure WhatsApp/Facebook/LinkedIn social crawlers receive a universally supported JPEG preview
+  if (image && image.includes('res.cloudinary.com') && image.includes('/image/upload/')) {
+    image = image
+      .replace('/image/upload/f_auto,', '/image/upload/f_jpg,')
+      .replace(/\.webp(\?.*)?$/i, '.jpg$1');
   }
 
   const canonicalUrl = `${BASE_URL}/product/${product.slug || normalizedSlug}`;

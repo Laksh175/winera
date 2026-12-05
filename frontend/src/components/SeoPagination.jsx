@@ -30,7 +30,7 @@ export default function SeoPagination({
   return (
     <nav
       aria-label={ariaLabel}
-      className="winera-desktop-pagination"
+      className="winera-seo-pagination"
       style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', marginTop: '46px', gap: '10px' }}
     >
       <div style={{
