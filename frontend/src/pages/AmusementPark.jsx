@@ -340,7 +340,7 @@ export default function AmusementPark({ siteData }) {
                 style={{ display: 'block', width: '380px', height: '10px', marginBottom: '12px' }}
               />
               <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.2, margin: 0 }}>
-                {renderTitleMarkup(siteData?.amusementBanner?.title, "Complete Amusement Park<br/>*Setups, Built for Indian Venues*", '#38bdf8')}
+                {renderTitleMarkup(siteData?.amusementBanner?.title, "Complete Amusement Park<br/>*Setups, Built for Indian Venues*", '#00a8ff')}
               </h2>
             </div>
 

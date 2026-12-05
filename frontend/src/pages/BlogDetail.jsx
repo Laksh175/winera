@@ -1039,8 +1039,8 @@ export default function BlogDetail({ siteData }) {
               marginBottom: '0',
               paddingBottom: '16px',
               borderBottom: '1.5px solid #cbd5e1',
-              flexWrap: 'nowrap',
-              whiteSpace: 'nowrap'
+              flexWrap: 'wrap',
+              rowGap: '8px'
             }}>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap', flexShrink: 0 }}>
                 <Calendar style={{ width: '15px', height: '15px', color: '#0284c7' }} />
