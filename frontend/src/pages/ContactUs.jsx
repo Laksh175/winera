@@ -6,8 +6,8 @@ import Footer from '../components/Footer';
 import SectionHeading from '../components/SectionHeading';
 import CtaBanner from '../components/CtaBanner';
 import FaqSection from '../components/FaqSection';
-import { Phone, Mail, Building2, Globe, CheckCircle2, MapPin, MessageCircle } from 'lucide-react';
-import { submitLeadApi } from '../services/api';
+import ProjectInquiryFormCard from '../components/ProjectInquiryFormCard';
+import { Phone, Mail, Building2, Globe, MapPin } from 'lucide-react';
 import { sanitizeAndFormatHtml } from './BlogDetail';
 import projectPageMobileBanner from '../assets/project-page-mobile-banner.png';
 const contactUsHeroBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345647/winera_uploads/z2qo5dtx8u7tyfvzjhmr.png";
@@ -30,15 +30,6 @@ const getValidImageUrl = (url, fallback) => {
 };
 
 export default function ContactUs({ siteData }) {
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    inquiry: ''
-  });
-  const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [waLink, setWaLink] = useState('');
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' ? window.innerWidth <= 850 : false);
   const [isPhone, setIsPhone] = useState(() => typeof window !== 'undefined' ? window.innerWidth <= 768 : false);
 
@@ -51,64 +42,6 @@ export default function ContactUs({ siteData }) {
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!formData.name.trim() || !formData.phone.trim()) return;
-
-    setSubmitting(true);
-    try {
-      await submitLeadApi({
-        name: formData.name.trim(),
-        countryCode: '+91',
-        phone: formData.phone.trim(),
-        pageSource: `Contact Us Page${formData.inquiry ? ': ' + formData.inquiry.substring(0, 100) : ''}`,
-        pageUrl: typeof window !== 'undefined' ? window.location.href : '/contact-us'
-      });
-    } catch (err) {
-      console.error('Lead submission error:', err);
-    }
-
-    const targetPhone = '919157873576';
-    const fullPageUrl = typeof window !== 'undefined' && window.location.href.startsWith('http')
-      ? window.location.href
-      : 'https://winerainternational.com/contact-us';
-
-    const customerMessage = formData.inquiry.trim()
-      ? formData.inquiry.trim()
-      : 'Interested in commercial Game Zone setup, turnkey consultation & project quotation.';
-
-    const messageLines = [
-      'Hello Winera International! 👋',
-      '',
-      '*New Contact Inquiry:*',
-      `👤 *Name:* ${formData.name.trim()}`,
-      `📞 *Phone:* ${formData.phone.trim()}`,
-      formData.email ? `✉️ *Email:* ${formData.email.trim()}` : null,
-      `📌 *Interest:* Commercial Game Zone Setup`,
-      `💬 *Message:* ${customerMessage}`,
-      `🌐 *Page Link:* ${fullPageUrl}`
-    ].filter(Boolean);
-
-    const rawContactMsg = messageLines.join('\n');
-    const generatedWaUrl = `https://api.whatsapp.com/send?phone=${targetPhone}&text=${encodeURIComponent(rawContactMsg)}`;
-
-    setWaLink(generatedWaUrl);
-    setSubmitted(true);
-    setSubmitting(false);
-
-    // Auto open WhatsApp
-    setTimeout(() => {
-      try {
-        const newWin = window.open(generatedWaUrl, '_blank');
-        if (!newWin || newWin.closed || typeof newWin.closed === 'undefined') {
-          window.location.href = generatedWaUrl;
-        }
-      } catch (err) {
-        window.location.href = generatedWaUrl;
-      }
-    }, 900);
-  };
 
   const contactSeo = siteData?.contactSeo || {
     pageTitle: "Contact Winera International | Game Zone Equipment Setup",
@@ -160,14 +93,6 @@ export default function ContactUs({ siteData }) {
         boxSizing: 'border-box',
         overflow: 'hidden'
       }}>
-        {/* SEO crawler discoverable image with alt text */}
-        <img
-          src={isPhone ? mobileHeroBg : heroBg}
-          alt={isPhone ? mobileBgAlt : bgAlt}
-          style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 }}
-          loading="lazy"
-          decoding="async"
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           <span className="winera-contact-hero-h1" style={{
             fontSize: isPhone ? '1.15rem' : '21px',
@@ -263,11 +188,11 @@ export default function ContactUs({ siteData }) {
                   line2 = line2.replace(/\s+/g, ' ').trim();
 
                   return [
-                    <span key="line1" className="winera-contact-title-line1" style={{ display: 'block', color: '#00a8ff', whiteSpace: 'nowrap', lineHeight: 1.18 }}>
+                    <span key="line1" className="winera-contact-title-line1" style={{ display: 'block', color: '#00a8ff', lineHeight: 1.18 }}>
                       {line1}
                     </span>,
                     line2 ? (
-                      <span key="line2" className="winera-contact-title-line2" style={{ display: 'block', color: '#0f172a', whiteSpace: 'nowrap', lineHeight: 1.18 }}>
+                      <span key="line2" className="winera-contact-title-line2" style={{ display: 'block', color: '#0f172a', lineHeight: 1.18 }}>
                         {line2}
                       </span>
                     ) : null
@@ -320,7 +245,7 @@ export default function ContactUs({ siteData }) {
                   position: 'absolute',
                   top: '-14px',
                   left: '-7px',
-                  width: '290px',
+                  width: 'min(290px, 100%)',
                   height: '113px',
                   background: '#38bdf8',
                   borderRadius: '10px 15px 0 30px',
@@ -350,7 +275,7 @@ export default function ContactUs({ siteData }) {
                   >
                     <Phone style={{ width: '22px', height: '22px' }} />
                   </motion.div>
-                  <div style={{ position: 'relative', zIndex: 3 }}>
+                  <div style={{ position: 'relative', zIndex: 3, minWidth: 0, overflowWrap: 'break-word' }}>
                     <h5 className="winera-contact-card-title" style={{ fontSize: '15px', fontWeight: '700', color: '#0f172a', letterSpacing: '0.5px', textTransform: 'uppercase', margin: '0 0 4px' }}>
                       {siteData?.contactPage?.callTitle || "CALL US DIRECTLY"}
                     </h5>
@@ -397,7 +322,7 @@ export default function ContactUs({ siteData }) {
                   position: 'absolute',
                   top: '-14px',
                   left: '-7px',
-                  width: '290px',
+                  width: 'min(290px, 100%)',
                   height: '113px',
                   background: '#ffcd00',
                   borderRadius: '10px 15px 0 30px',
@@ -427,7 +352,7 @@ export default function ContactUs({ siteData }) {
                   >
                     <Mail style={{ width: '22px', height: '22px' }} />
                   </motion.div>
-                  <div style={{ position: 'relative', zIndex: 3 }}>
+                  <div style={{ position: 'relative', zIndex: 3, minWidth: 0, overflowWrap: 'break-word' }}>
                     <h5 className="winera-contact-card-title" style={{ fontSize: '15px', fontWeight: '700', color: '#0f172a', letterSpacing: '0.5px', textTransform: 'uppercase', margin: '0 0 4px' }}>
                       {siteData?.contactPage?.emailTitle || "EMAIL OUR TEAM"}
                     </h5>
@@ -439,168 +364,13 @@ export default function ContactUs({ siteData }) {
           </div>
 
           {/* RIGHT COLUMN: Contact Form Card ("Let’s Start Your Project") */}
-          <div className="winera-contact-form-card" style={{
-            position: 'relative',
-            background: '#ffffff',
-            borderRadius: '24px',
-            padding: '36px 32px',
-            boxShadow: 'none',
-            overflow: 'hidden',
-            textAlign: 'left',
-            maxWidth: '480px',
-            margin: '0 auto',
-            width: '100%'
-          }}>
-            {/* Top Multi-Color Gradient Line (Cyan -> Lime -> Yellow) */}
-            <div style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              height: '7px',
-              background: 'linear-gradient(90deg, #38bdf8 0%, #a3e635 50%, #ffcd00 100%)'
-            }}></div>
-
-            <h3 style={{ fontSize: '1.45rem', fontWeight: '800', color: '#0f172a', marginBottom: '24px', marginTop: '4px' }}>
-              {siteData?.contactPage?.formTitle || "Let’s Start Your Project"}
-            </h3>
-
-            {submitted ? (
-              <div style={{
-                background: '#f0fdf4',
-                border: '1.5px solid #86efac',
-                borderRadius: '20px',
-                padding: '36px 20px',
-                textAlign: 'center'
-              }}>
-                <CheckCircle2 style={{ width: '50px', height: '50px', color: '#16a34a', margin: '0 auto 14px' }} />
-                <h4 style={{ fontSize: '1.3rem', fontWeight: '900', color: '#14532d', marginBottom: '8px' }}>Inquiry Submitted!</h4>
-                <p style={{ color: '#475569', fontSize: '14px', lineHeight: 1.6, margin: '0 auto 16px' }}>
-                  Thank you for reaching out, <strong>{formData.name}</strong>. Your inquiry has been received by our admin team.
-                </p>
-                <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '12px 16px', margin: '0 auto 18px', maxWidth: '380px' }}>
-                  <p style={{ margin: 0, fontSize: '13px', color: '#166534', fontWeight: '600' }}>
-                    Connecting directly to our specialist on WhatsApp (+91 91578 73576)...
-                  </p>
-                </div>
-                {waLink && (
-                  <div style={{ marginBottom: '20px' }}>
-                    <a
-                      href={waLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '8px',
-                        background: '#25D366',
-                        color: '#ffffff',
-                        padding: '12px 24px',
-                        borderRadius: '12px',
-                        fontWeight: '800',
-                        fontSize: '14px',
-                        textDecoration: 'none',
-                        boxShadow: '0 4px 14px rgba(37, 211, 102, 0.35)',
-                        transition: 'transform 0.2s ease'
-                      }}
-                    >
-                      <MessageCircle style={{ width: '18px', height: '18px' }} />
-                      Open WhatsApp Chat Now
-                    </a>
-                  </div>
-                )}
-                <button
-                  onClick={() => { setSubmitted(false); setFormData({ name: '', phone: '', email: '', inquiry: '' }); }}
-                  style={{ background: 'transparent', color: '#64748b', border: 'none', padding: '8px 16px', borderRadius: '10px', fontSize: '13px', fontWeight: '700', cursor: 'pointer', textDecoration: 'underline' }}
-                >
-                  Send Another Message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-                <div>
-                  <label htmlFor="contact_name" className="winera-contact-form-label" style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#0f172a', letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: '8px' }}>
-                    FULL NAME
-                  </label>
-                  <input
-                    id="contact_name"
-                    name="name"
-                    type="text"
-                    autoComplete="name"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="John Doe"
-                    style={{ width: '100%', padding: '14px 18px', borderRadius: '10px', background: '#f1f5f9', border: 'none', fontSize: '14px', fontWeight: '300', color: '#0f172a', outline: 'none' }}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact_phone" className="winera-contact-form-label" style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#0f172a', letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: '8px' }}>
-                    PHONE NUMBER
-                  </label>
-                  <input
-                    id="contact_phone"
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    required
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="+1 (555) 000-0000"
-                    style={{ width: '100%', padding: '14px 18px', borderRadius: '10px', background: '#f1f5f9', border: 'none', fontSize: '14px', fontWeight: '300', color: '#0f172a', outline: 'none' }}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact_email" className="winera-contact-form-label" style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#0f172a', letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: '8px' }}>
-                    EMAIL ADDRESS
-                  </label>
-                  <input
-                    id="contact_email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="john@company.com"
-                    style={{ width: '100%', padding: '14px 18px', borderRadius: '10px', background: '#f1f5f9', border: 'none', fontSize: '14px', fontWeight: '300', color: '#0f172a', outline: 'none' }}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact_inquiry" className="winera-contact-form-label" style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#0f172a', letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: '8px' }}>
-                    PROJECT DETAILS / INQUIRY
-                  </label>
-                  <textarea
-                    id="contact_inquiry"
-                    name="inquiry"
-                    autoComplete="off"
-                    rows={4}
-                    required
-                    value={formData.inquiry}
-                    onChange={(e) => setFormData({ ...formData, inquiry: e.target.value })}
-                    placeholder="Tell us about your venue requirements, space dimensions, or technical questions..."
-                    style={{ width: '100%', padding: '14px 18px', borderRadius: '10px', background: '#f1f5f9', border: 'none', fontSize: '14px', fontWeight: '300', color: '#0f172a', outline: 'none', resize: 'vertical' }}
-                  />
-                </div>
-
-                <div style={{ display: 'flex', justifyContent: 'center', marginTop: '14px' }}>
-                  <div className="winera-cyan-cta-wrapper">
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="winera-cyan-cta-btn"
-                      style={{ border: 'none', cursor: submitting ? 'not-allowed' : 'pointer', padding: '13px 32px', fontSize: '15.5px', borderRadius: '14px', opacity: submitting ? 0.7 : 1 }}
-                    >
-                      <span>{submitting ? 'Submitting...' : (siteData?.contactPage?.formBtnText || "Request Free Consultation")}</span>
-                    </button>
-                  </div>
-                </div>
-              </form>
-            )}
-          </div>
+          <ProjectInquiryFormCard
+            siteData={siteData}
+            isMobile={isMobile}
+            sourceLabel="Contact Us Page"
+            interestLabel="Commercial Game Zone Setup"
+            idPrefix="contact"
+          />
         </div>
 
         {/* 4. OUR 2 GLOBAL LOCATIONS & MAP SECTION */}
@@ -642,7 +412,7 @@ export default function ContactUs({ siteData }) {
                   position: 'absolute',
                   top: '-10px',
                   left: '-10px',
-                  width: '250px',
+                  width: 'min(250px, 100%)',
                   height: '115px',
                   background: '#38bdf8',
                   borderRadius: '14px',
@@ -731,7 +501,7 @@ export default function ContactUs({ siteData }) {
                   position: 'absolute',
                   top: '-10px',
                   left: '-10px',
-                  width: '250px',
+                  width: 'min(250px, 100%)',
                   height: '115px',
                   background: '#ffcd00',
                   borderRadius: '15px',

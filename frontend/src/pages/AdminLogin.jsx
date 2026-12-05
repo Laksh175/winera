@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { loginAdmin } from '../services/api';
 import { useNavigate } from 'react-router-dom';
 import { Lock, ShieldCheck, User, Key, Gamepad2, ArrowRight } from 'lucide-react';
+import YellowStrokeLine from '../components/YellowStrokeLine';
 const yellowBrushAccent = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345696/winera_uploads/kllqvzchxecftuxi6zdn.png";
 
 export default function AdminLogin() {
@@ -94,17 +95,15 @@ export default function AdminLogin() {
           </div>
 
           <div style={{ display: 'inline-block', position: 'relative' }}>
-            <img
+            <YellowStrokeLine
               src={yellowBrushAccent}
-              alt=""
               className="winera-admin-login-stroke"
               style={{
                 display: 'block',
                 width: '70%',
                 maxWidth: '220px',
                 height: 'auto',
-                margin: '0 auto 4px',
-                objectFit: 'contain'
+                margin: '0 auto 4px'
               }}
             />
             <h2 style={{ fontSize: '1.9rem', fontWeight: '900', color: '#0f172a', letterSpacing: '-0.5px' }}>

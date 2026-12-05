@@ -38,6 +38,8 @@ const talkToRoiButtonImg = "https://res.cloudinary.com/achfsmlm/image/upload/f_a
 const ctaBtn3 = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345647/winera_uploads/vgckfg2bwupvrlk4sva2.png";
 const homePageIcon = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345656/winera_uploads/gp0aisnttd4hpnswmxu4.png";
 import WhyChooseUsMobileSlider from '../components/WhyChooseUsMobileSlider';
+import YellowStrokeLine from '../components/YellowStrokeLine';
+import CssGraphic from '../components/CssGraphic';
 
 
 // Helper function to render title with *word* highlights and <br/> linebreaks (supporting * across breaks)
@@ -146,11 +148,6 @@ export default function SoftPlay({ siteData }) {
         textAlign: 'center',
         color: '#ffffff'
       }}>
-        <img
-          src={heroBgImage}
-          alt={isMobile ? (siteData?.softplayHero?.mobileBgAlt || siteData?.softplayHero?.bgAlt || "Commercial Soft Play Equipment Setup - Winera International") : (siteData?.softplayHero?.bgAlt || "Commercial Soft Play Equipment Setup - Winera International")}
-          style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' }}
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           {/* Main Title / Breadcrumb: Home › Soft Play */}
           <span className="winera-softplay-hero-h1" style={{
@@ -206,14 +203,9 @@ export default function SoftPlay({ siteData }) {
           <div className="winera-softplay-supplier-text">
             {/* Section Title Header */}
             <div style={{ position: 'relative', display: 'block', marginBottom: '16px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                aria-hidden="true"
-                className="winera-yellow-stroke"
-                width={280}
-                height={10}
-                style={{ display: 'block', width: '280px', maxWidth: '75%', height: 'auto', maxHeight: '10px', aspectRatio: '492 / 10', marginBottom: '10px', objectFit: 'contain' }}
+                style={{ display: 'block', width: '280px', maxWidth: '75%', height: 'auto', maxHeight: '10px', aspectRatio: '492 / 10', marginBottom: '10px' }}
               />
               <h1 className="winera-softplay-supplier-h2" style={{ fontFamily: "'Black Han Sans', sans-serif", fontSize: '35px', fontWeight: '400', fontStyle: 'normal', letterSpacing: '0px', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                 <span style={{ color: '#00a8ff' }}>Indoor Soft Play</span>
@@ -267,13 +259,9 @@ export default function SoftPlay({ siteData }) {
           {/* Left Text Content */}
           <div className="winera-softplay-intro-text">
             <div style={{ position: 'relative', display: 'block', marginBottom: '20px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                aria-hidden="true"
-                width={320}
-                height={10}
-                style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+                style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px' }}
               />
               <h2 className="winera-softplay-manufacture-title" style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0, whiteSpace: 'nowrap' }}>
                 {renderTitleMarkup(siteData?.softplayManufacture?.title, "Soft Play *Equipment Manufacture*")}
@@ -346,10 +334,9 @@ export default function SoftPlay({ siteData }) {
         }}>
           {/* Top Title: Technical Specifications */}
           <div className="winera-softplay-specs-title-box" style={{ position: 'relative', display: 'inline-block', marginBottom: '35px' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              style={{ display: 'block', width: '300px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+              style={{ display: 'block', width: '300px', height: '10px', marginBottom: '10px' }}
             />
             <h2 className="winera-softplay-specs-h2" style={{ fontSize: '35px', fontWeight: '900', color: '#ffffff', lineHeight: 1.15, margin: '0 0 24px 0' }}>
               {renderTitleMarkup(siteData?.softplaySpecs?.title, "*Technical* Specifications", "#ffcd00")}
@@ -417,10 +404,9 @@ export default function SoftPlay({ siteData }) {
             <div className="winera-softplay-materials-text">
               {/* Main Title Header */}
               <div style={{ position: 'relative', display: 'block', marginBottom: '16px' }}>
-                <img
+                <YellowStrokeLine
                   src={yellowStrokeLine}
-                  alt=""
-                  style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+                  style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px' }}
                 />
                 <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                   {renderTitleMarkup(siteData?.softplayMaterials?.title, "*Materials — Quality That Defines a* Trusted Soft Play Manufacturer")}
@@ -460,7 +446,7 @@ export default function SoftPlay({ siteData }) {
                 ).map((item, idx) => (
                   <div key={idx} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
                     {/* Home Page Icon */}
-                    <img src={homePageIcon} alt="" style={{ width: '16px', height: '16px', marginTop: '3px', objectFit: 'contain', flexShrink: 0 }} />
+                    <CssGraphic src={homePageIcon} style={{ width: '16px', height: '16px', marginTop: '3px', flexShrink: 0 }} />
                     <div>
                       <h3 style={{ fontSize: '17px', fontWeight: '600', color: '#0f172a', margin: '0 0 4px 0' }}>
                         {item.title}
@@ -488,7 +474,7 @@ export default function SoftPlay({ siteData }) {
                     >
                       <div className="winera-softplay-material-accordion-header">
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: 0 }}>
-                          <img src={homePageIcon} alt="" style={{ width: '15px', height: '15px', objectFit: 'contain', flexShrink: 0 }} />
+                          <CssGraphic src={homePageIcon} style={{ width: '15px', height: '15px', flexShrink: 0 }} />
                           <h3 style={{ fontSize: '15px', fontWeight: '700', color: '#0f172a', margin: 0 }}>
                             {item.title}
                           </h3>
@@ -535,10 +521,9 @@ export default function SoftPlay({ siteData }) {
             transition={{ duration: 0.6 }}
             style={{ textAlign: 'center', marginBottom: '40px', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}
           >
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+              style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px' }}
             />
             <h2 className="winera-softplay-types-h2" style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.18, margin: 0 }}>
               {(() => {
@@ -929,10 +914,9 @@ export default function SoftPlay({ siteData }) {
           {/* Left Text Content Column */}
           <div className="winera-softplay-roi-text">
             <div style={{ position: 'relative', display: 'block', marginBottom: '16px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+                style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px' }}
               />
               <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                 {renderTitleMarkup(siteData?.softplayRoi?.title, "Know Your Returns<br />*Before You Invest*")}
@@ -1037,11 +1021,9 @@ export default function SoftPlay({ siteData }) {
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
           {/* Section Heading */}
           <div style={{ textAlign: 'center', marginBottom: '40px', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke"
-              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', objectFit: 'fill', margin: '0 auto 8px' }}
+              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', margin: '0 auto 8px' }}
             />
             <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
               {renderTitleMarkup(siteData?.softplayWhyUs?.title, "Why Choose *Winera International*")}
@@ -1132,7 +1114,7 @@ export default function SoftPlay({ siteData }) {
                             boxShadow: 'none'
                           }}>
                             {card.iconUrl ? (
-                              <img src={card.iconUrl} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+                              <CssGraphic src={card.iconUrl} style={{ width: '24px', height: '24px' }} />
                             ) : (
                               defaultIcons[cIdx % defaultIcons.length]
                             )}
@@ -1210,7 +1192,7 @@ export default function SoftPlay({ siteData }) {
                               boxShadow: 'none'
                             }}>
                               {card.iconUrl ? (
-                                <img src={card.iconUrl} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+                                <CssGraphic src={card.iconUrl} style={{ width: '24px', height: '24px' }} />
                               ) : (
                                 defaultIcons[(topCards.length + cIdx) % defaultIcons.length]
                               )}
@@ -1232,7 +1214,7 @@ export default function SoftPlay({ siteData }) {
                     items={cards}
                     renderIcon={(item, idx) =>
                       item.iconUrl ? (
-                        <img src={item.iconUrl} alt="" style={{ width: '22px', height: '22px', objectFit: 'contain' }} />
+                        <CssGraphic src={item.iconUrl} style={{ width: '22px', height: '22px' }} />
                       ) : (
                         defaultIcons[idx % defaultIcons.length]
                       )

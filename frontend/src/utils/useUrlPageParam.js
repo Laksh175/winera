@@ -31,3 +31,38 @@ export function useUrlPageParam() {
 
   return [currentPage, setCurrentPage];
 }
+
+/**
+ * Syncs paginated `<title>` suffix and `<link rel="prev" / "next">` tags in document.head.
+ * Returns a cleanup callback to remove injected pagination link tags on unmount.
+ */
+export function syncPaginationHeadTags({ validPage, totalPages, getPageHref, baseTitle }) {
+  if (typeof document === 'undefined') return () => {};
+
+  if (baseTitle) {
+    document.title = validPage > 1 ? `${baseTitle} - Page ${validPage}` : baseTitle;
+  }
+
+  const setRelLink = (rel, href) => {
+    let linkEl = document.querySelector(`link[rel="${rel}"][data-winera-pagination="true"]`);
+    if (!href) {
+      if (linkEl) linkEl.remove();
+      return;
+    }
+    if (!linkEl) {
+      linkEl = document.createElement('link');
+      linkEl.setAttribute('rel', rel);
+      linkEl.setAttribute('data-winera-pagination', 'true');
+      document.head.appendChild(linkEl);
+    }
+    linkEl.setAttribute('href', href);
+  };
+
+  setRelLink('prev', validPage > 1 ? `https://winera.in${getPageHref(validPage - 1)}` : null);
+  setRelLink('next', validPage < totalPages ? `https://winera.in${getPageHref(validPage + 1)}` : null);
+
+  return () => {
+    setRelLink('prev', null);
+    setRelLink('next', null);
+  };
+}

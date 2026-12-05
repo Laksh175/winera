@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import MotionCardFlip from '../components/MotionCardFlip';
+import CssGraphic from '../components/CssGraphic';
 import CountUpNumber from '../components/CountUpNumber';
 import SectionHeading from '../components/SectionHeading';
 import MobileExpandableText from '../components/MobileExpandableText';
@@ -181,11 +182,6 @@ export default function AboutUs({ siteData }) {
         color: '#ffffff',
         overflow: 'hidden'
       }}>
-        <img
-          src={isPhone ? mobileHeroBg : heroBg}
-          alt={isPhone ? (aboutHeroData.mobileBgAlt || aboutHeroData.bgAlt || "About Winera International - Commercial Game Zone Setup & Turnkey FEC Solutions") : (aboutHeroData.bgAlt || "About Winera International - Commercial Game Zone Setup & Turnkey FEC Solutions")}
-          style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0.001, pointerEvents: 'none' }}
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           {isPhone ? (
             <span className="winera-about-hero-h1" style={{
@@ -872,7 +868,7 @@ export default function AboutUs({ siteData }) {
                   onClick={() => setCurrentFounderIndex((prev) => (prev === 0 ? rawFounderItems.length - 1 : prev - 1))}
                   className="winera-founder-arrow-left"
                 >
-                  <img src={homeLeftArrow} alt="Previous" style={{ width: '45px', height: 'auto', display: 'block' }} />
+                  <CssGraphic src={homeLeftArrow} style={{ width: '45px', height: '45px', display: 'block' }} />
                 </button>
               )}
 
@@ -884,7 +880,7 @@ export default function AboutUs({ siteData }) {
                   onClick={() => setCurrentFounderIndex((prev) => (prev === rawFounderItems.length - 1 ? 0 : prev + 1))}
                   className="winera-founder-arrow-right"
                 >
-                  <img src={homeRightArrow} alt="Next" style={{ width: '45px', height: 'auto', display: 'block' }} />
+                  <CssGraphic src={homeRightArrow} style={{ width: '45px', height: '45px', display: 'block' }} />
                 </button>
               )}
 

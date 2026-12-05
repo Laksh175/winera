@@ -7,6 +7,8 @@ import RelatedProductsSection from '../components/RelatedProductsSection';
 import FaqSection from '../components/FaqSection';
 import CtaBanner from '../components/CtaBanner';
 import MobileExpandableText from '../components/MobileExpandableText';
+import YellowStrokeLine from '../components/YellowStrokeLine';
+import CssGraphic from '../components/CssGraphic';
 import { sanitizeAndFormatHtml } from './BlogDetail';
 const amusementHeroBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345536/winera_uploads/s8shz3a3qqju8pkzuosz.png";
 const amusementMobileHeroBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345538/winera_uploads/zoiowsmyqss0g4jfojxg.png";
@@ -223,11 +225,6 @@ export default function AmusementPark({ siteData }) {
         textAlign: 'center',
         color: '#ffffff'
       }}>
-        <img
-          src={heroBgImage}
-          alt={siteData?.amusementHero?.bgAlt || "Turnkey Amusement Park Equipment & Setup - Winera International"}
-          style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' }}
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           {/* Centered Single Line Heading: Home › Amusement Park */}
           <span className="winera-amusement-hero-title" style={{
@@ -279,10 +276,9 @@ export default function AmusementPark({ siteData }) {
           <div className="winera-amusement-supplier-text">
             {/* Yellow Accent Stroke Line */}
             <div className="winera-amusement-title-wrapper" style={{ position: 'relative', display: 'block', marginBottom: '16px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                style={{ display: 'block', width: '320px', height: '10px', marginBottom: '12px', objectFit: 'fill' }}
+                style={{ display: 'block', width: '320px', height: '10px', marginBottom: '12px' }}
               />
               <h1 style={{ fontFamily: "'Black Han Sans', sans-serif", fontSize: '35px', fontWeight: '400', fontStyle: 'normal', letterSpacing: '0px', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                 {renderTitleMarkup(siteData?.amusementIntro?.title, "*Amusement Park Ride*<br/>Manufacturer in India", '#38bdf8')}
@@ -339,10 +335,9 @@ export default function AmusementPark({ siteData }) {
           <div className="winera-amusement-banner-text">
             {/* Yellow Accent Stroke Line */}
             <div style={{ position: 'relative', display: 'block', marginBottom: '16px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                style={{ display: 'block', width: '380px', height: '10px', marginBottom: '12px', objectFit: 'fill' }}
+                style={{ display: 'block', width: '380px', height: '10px', marginBottom: '12px' }}
               />
               <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.2, margin: 0 }}>
                 {renderTitleMarkup(siteData?.amusementBanner?.title, "Complete Amusement Park<br/>*Setups, Built for Indian Venues*", '#38bdf8')}
@@ -410,10 +405,9 @@ export default function AmusementPark({ siteData }) {
             {/* Left Content Column */}
             <div className="winera-amusement-options-text">
               <div className="winera-amusement-title-wrapper" style={{ position: 'relative', display: 'block', marginBottom: '14px' }}>
-                <img
+                <YellowStrokeLine
                   src={yellowStrokeLine}
-                  alt=""
-                  style={{ display: 'block', width: '300px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+                  style={{ display: 'block', width: '300px', height: '10px', marginBottom: '10px' }}
                 />
                 <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                   {renderTitleMarkup(siteData?.amusementOptions?.title, "*Rides & Attractions*<br/>We Supply", '#38bdf8')}
@@ -482,10 +476,9 @@ export default function AmusementPark({ siteData }) {
             {/* Right Text Content Column */}
             <div className="winera-amusement-roi-text">
               <div className="winera-amusement-title-wrapper" style={{ position: 'relative', display: 'block', marginBottom: '14px' }}>
-                <img
+                <YellowStrokeLine
                   src={yellowStrokeLine}
-                  alt=""
-                  style={{ display: 'block', width: '340px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+                  style={{ display: 'block', width: '340px', height: '10px', marginBottom: '10px' }}
                 />
                 <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                   {renderTitleMarkup(siteData?.amusementRoi?.title, "Before You Build,<br/>*Know What It Will Earn*", '#38bdf8')}
@@ -575,11 +568,9 @@ export default function AmusementPark({ siteData }) {
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
           {/* Section Heading Title */}
           <div style={{ textAlign: 'center', marginBottom: '60px', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke"
-              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', objectFit: 'fill', margin: '0 auto 8px' }}
+              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', margin: '0 auto 8px' }}
             />
             <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
               {renderTitleMarkup(siteData?.amusementWhyUs?.title, "Why Choose *Winera International*", '#38bdf8')}
@@ -639,7 +630,7 @@ export default function AmusementPark({ siteData }) {
                       boxShadow: 'none'
                     }}>
                       {card.iconUrl ? (
-                        <img src={card.iconUrl} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+                        <CssGraphic src={card.iconUrl} style={{ width: '24px', height: '24px' }} />
                       ) : (
                         whyUsIcons[cIdx % whyUsIcons.length]
                       )}
@@ -718,7 +709,7 @@ export default function AmusementPark({ siteData }) {
                         boxShadow: 'none'
                       }}>
                         {card.iconUrl ? (
-                          <img src={card.iconUrl} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+                          <CssGraphic src={card.iconUrl} style={{ width: '24px', height: '24px' }} />
                         ) : (
                           whyUsIcons[(topCards.length + bIdx) % whyUsIcons.length]
                         )}
@@ -744,7 +735,7 @@ export default function AmusementPark({ siteData }) {
             items={whyUsCards}
             renderIcon={(item, idx) =>
               item.iconUrl ? (
-                <img src={item.iconUrl} alt="" style={{ width: '22px', height: '22px', objectFit: 'contain' }} />
+                <CssGraphic src={item.iconUrl} style={{ width: '22px', height: '22px' }} />
               ) : (
                 whyUsIcons[idx % whyUsIcons.length]
               )

@@ -169,27 +169,7 @@ export default function CtaBanner({
               filter: (blurBg && !isCustomBgUploaded) ? 'blur(6px) scale(1.05)' : 'none',
               borderRadius: '24px',
               zIndex: 0
-            }}>
-              {finalBg && (
-                <img
-                  src={finalBg}
-                  alt={bgAlt || (typeof title === 'string' ? title : "Winera Commercial Setup Banner")}
-                  style={{
-                    position: 'absolute',
-                    width: '1px',
-                    height: '1px',
-                    padding: 0,
-                    margin: '-1px',
-                    overflow: 'hidden',
-                    clip: 'rect(0, 0, 0, 0)',
-                    whiteSpace: 'nowrap',
-                    border: 0
-                  }}
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
-            </div>
+            }} />
 
             {/* Dark Background Overlay (disabled/transparent for custom uploaded banners to preserve 100% image brightness) */}
             {showOverlay && (

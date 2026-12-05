@@ -5,6 +5,7 @@ import SectionHeading from '../components/SectionHeading';
 import MobileExpandableText from '../components/MobileExpandableText';
 import ClientsMarqueeSection from '../components/ClientsMarqueeSection';
 import MotionCardFlip from '../components/MotionCardFlip';
+import CssGraphic from '../components/CssGraphic';
 import { sanitizeAndFormatHtml } from '../utils/sanitizeHtml';
 
 const Footer = React.lazy(() => import('../components/Footer'));
@@ -790,7 +791,7 @@ export default function Home({ siteData }) {
                     const validFeats = (Array.isArray(feats) ? feats : defaultAboutFeatures).filter(f => f && f.trim() !== '');
                     return (validFeats.length > 0 ? validFeats : defaultAboutFeatures).map((feat, idx) => (
                       <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <img src={homePageIcon} alt="check" style={{ width: '18px', height: '18px', objectFit: 'contain', flexShrink: 0 }} />
+                        <CssGraphic src={homePageIcon} style={{ width: '18px', height: '18px', flexShrink: 0 }} />
                         <span style={{ fontFamily: "'Open Sans', sans-serif", fontSize: '15px', fontWeight: '500', color: '#475569' }} dangerouslySetInnerHTML={{ __html: sanitizeAndFormatHtml(feat) }} />
                       </div>
                     ));
@@ -1364,7 +1365,7 @@ export default function Home({ siteData }) {
                   transition: 'opacity 0.2s ease'
                 }}
               >
-                <img src={homeLeftArrow} alt="Previous" width={42} height={42} loading="lazy" decoding="async" style={{ width: '100%', height: 'auto', display: 'block' }} />
+                <CssGraphic src={homeLeftArrow} style={{ width: '42px', height: '42px', display: 'block' }} />
               </button>
 
               <div className="winera-industries-track" style={{
@@ -1402,19 +1403,6 @@ export default function Home({ siteData }) {
 
                   return (
                     <React.Fragment>
-                      {/* Eager hidden preloading for all industry images so first-time load and sliding are instant */}
-                      <div style={{ display: 'none' }} aria-hidden="true">
-                        {items.map((indItem, i) => (
-                          <img
-                            key={`preload-ind-dom-${i}`}
-                            src={getValidImageUrl(indItem.img, defaultIndustries[i % defaultIndustries.length]?.img || indMall, 600)}
-                            loading="eager"
-                            decoding="async"
-                            alt=""
-                          />
-                        ))}
-                      </div>
-
                       {items.map((ind, idx, arr) => {
                         const total = arr.length;
                         let offset = (idx - activeIndustryIndex) % total;
@@ -1526,7 +1514,7 @@ export default function Home({ siteData }) {
                   transition: 'opacity 0.2s ease'
                 }}
               >
-                <img src={homeRightArrow} alt="Next" width={42} height={42} loading="lazy" decoding="async" style={{ width: '100%', height: 'auto', display: 'block' }} />
+                <CssGraphic src={homeRightArrow} style={{ width: '42px', height: '42px', display: 'block' }} />
               </button>
             </div>
           </div>
@@ -1926,19 +1914,12 @@ export default function Home({ siteData }) {
                   }}>
                     {whyUsItems.map((item, idx) => (
                       <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '16px' }}>
-                        <img
+                        <CssGraphic
                           src={homeRightSign}
-                          alt=""
-                          aria-hidden="true"
-                          loading="lazy"
-                          decoding="async"
-                          width={42}
-                          height={42}
                           style={{
                             width: '42px',
                             height: '42px',
                             flexShrink: 0,
-                            objectFit: 'contain',
                             marginTop: '2px'
                           }}
                         />

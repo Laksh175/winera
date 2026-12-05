@@ -9,9 +9,11 @@ const gameZoneMobileBanner = projectPageMobileBanner;
 const blogCardImg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345635/winera_uploads/ltwinrzpqitg4s8znfel.png";
 const yellowStrokeLine = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345696/winera_uploads/kllqvzchxecftuxi6zdn.png";
 import WineraImage from '../components/WineraImage';
-import { ChevronLeft, ChevronRight, Calendar, PenTool } from 'lucide-react';
+import { Search, X, Calendar, PenTool } from 'lucide-react';
 import { fetchBlogs } from '../services/api';
-import { useUrlPageParam } from '../utils/useUrlPageParam';
+import SeoPagination from '../components/SeoPagination';
+import YellowStrokeLine from '../components/YellowStrokeLine';
+import { useUrlPageParam, syncPaginationHeadTags } from '../utils/useUrlPageParam';
 
 const getValidImageUrl = (url, fallback) => {
   if (url && typeof url === 'string' && (url.includes('eqjkboeokagpaus2ifxa') || url.includes('/src/assets/'))) {
@@ -176,11 +178,31 @@ export default function Blog({ siteData }) {
   };
 
   const BLOGS_PER_PAGE = 9;
+  const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useUrlPageParam();
-  const totalPages = Math.max(1, Math.ceil(blogPosts.length / BLOGS_PER_PAGE));
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredPosts = normalizedQuery
+    ? blogPosts.filter((post) => {
+        const visibleExcerpt = formatExcerpt(
+          post.excerpt || post.description || (post.line1 ? `${post.line1} ${post.line2 || ''}` : '')
+        );
+        const searchable = [
+          getFullTitle(post),
+          visibleExcerpt,
+          post.author || post.founder || 'Divyang Mandani',
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return searchable.includes(normalizedQuery);
+      })
+    : blogPosts;
+
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / BLOGS_PER_PAGE));
   const validPage = Math.min(currentPage, totalPages);
   const startIndex = (validPage - 1) * BLOGS_PER_PAGE;
-  const visiblePosts = blogPosts.slice(startIndex, startIndex + BLOGS_PER_PAGE);
+  const visiblePosts = filteredPosts.slice(startIndex, startIndex + BLOGS_PER_PAGE);
 
   const getPageHref = (pageNum) => (pageNum <= 1 ? '/blog' : `/blog?page=${pageNum}`);
 
@@ -192,7 +214,6 @@ export default function Blog({ siteData }) {
 
   useEffect(() => {
     const baseTitle = blogSeo.pageTitle || 'Blog | Winera International – Game Zone Insights & Tips';
-    document.title = validPage > 1 ? `${baseTitle} - Page ${validPage}` : baseTitle;
 
     let metaTag = document.querySelector('meta[name="description"]');
     if (!metaTag) {
@@ -205,28 +226,12 @@ export default function Blog({ siteData }) {
       blogSeo.metaDescription || 'Read the Winera International blog for expert insights on game zone setup, ROI tips, soft play trends, VR gaming, trampoline parks, and indoor amusement equipment.'
     );
 
-    const setRelLink = (rel, href) => {
-      let linkEl = document.querySelector(`link[rel="${rel}"][data-winera-pagination="true"]`);
-      if (!href) {
-        if (linkEl) linkEl.remove();
-        return;
-      }
-      if (!linkEl) {
-        linkEl = document.createElement('link');
-        linkEl.setAttribute('rel', rel);
-        linkEl.setAttribute('data-winera-pagination', 'true');
-        document.head.appendChild(linkEl);
-      }
-      linkEl.setAttribute('href', href);
-    };
-
-    setRelLink('prev', validPage > 1 ? `https://winera.in${getPageHref(validPage - 1)}` : null);
-    setRelLink('next', validPage < totalPages ? `https://winera.in${getPageHref(validPage + 1)}` : null);
-
-    return () => {
-      setRelLink('prev', null);
-      setRelLink('next', null);
-    };
+    return syncPaginationHeadTags({
+      validPage,
+      totalPages,
+      getPageHref,
+      baseTitle,
+    });
   }, [blogSeo, validPage, totalPages]);
 
   return (
@@ -251,11 +256,6 @@ export default function Blog({ siteData }) {
         color: '#ffffff',
         overflow: 'hidden'
       }}>
-        <img
-          src={isPhone ? mobileHeroBg : heroBg}
-          alt={isPhone ? (blogHero?.mobileBgAlt || blogHero?.bgAlt || "Winera International Game Zone & Entertainment Industry Blog") : (blogHero?.bgAlt || "Winera International Game Zone & Entertainment Industry Blog")}
-          style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' }}
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           <span className="winera-blog-hero-h1" style={{
             fontSize: isPhone ? '1.15rem' : '21px',
@@ -291,17 +291,15 @@ export default function Blog({ siteData }) {
             className="winera-blog-heading-container"
             style={{ textAlign: 'center', marginBottom: '30px' }}
           >
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
               className="winera-blog-heading-stroke"
               style={{
                 display: 'block',
                 width: isPhone ? '180px' : '200px',
                 maxWidth: '75%',
                 height: '10px',
-                margin: '0 auto 8px',
-                objectFit: 'fill'
+                margin: '0 auto 8px'
               }}
             />
             <h1 className="winera-blog-heading-title" style={{ fontFamily: "'Black Han Sans', sans-serif", fontSize: isPhone ? '28px' : '35px', fontWeight: '400', fontStyle: 'normal', letterSpacing: '0px', color: '#0f172a', margin: 0, textAlign: 'center' }}>
@@ -309,12 +307,158 @@ export default function Blog({ siteData }) {
             </h1>
           </motion.div>
 
+          {/* Search Bar Header */}
+          <div
+            role="search"
+            className="winera-blog-search-bar-wrap"
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid rgba(56, 189, 248, 0.42)',
+              borderRadius: '18px',
+              padding: isPhone ? '10px 12px' : '10px 16px',
+              boxShadow: '0 4px 20px rgba(56, 189, 248, 0.08)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '12px',
+              flexWrap: 'wrap',
+              maxWidth: '780px',
+              margin: isPhone ? '0 auto 24px' : '0 auto 34px',
+              boxSizing: 'border-box',
+              width: '100%'
+            }}
+          >
+            <div style={{
+              position: 'relative',
+              flex: '1 1 220px',
+              minWidth: 0,
+              display: 'flex',
+              alignItems: 'center'
+            }}>
+              <Search style={{
+                position: 'absolute',
+                left: '12px',
+                width: '18px',
+                height: '18px',
+                color: '#0284c7',
+                pointerEvents: 'none'
+              }} />
+              <input
+                type="text"
+                role="searchbox"
+                aria-label="Search blogs"
+                className="winera-blog-search-input"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setCurrentPage(1);
+                }}
+                placeholder="Search blogs (e.g. Bowling, Soft Play, ROI, Setup Cost)..."
+                style={{
+                  width: '100%',
+                  padding: '10px 36px 10px 38px',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(148, 163, 184, 0.35)',
+                  background: '#f8fafc',
+                  fontSize: '14px',
+                  fontWeight: '500',
+                  color: '#0f172a',
+                  outline: 'none',
+                  transition: 'all 0.2s ease',
+                  boxSizing: 'border-box'
+                }}
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  aria-label="Clear blog search"
+                  title="Clear search"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setCurrentPage(1);
+                  }}
+                  style={{
+                    position: 'absolute',
+                    right: '10px',
+                    background: '#e2e8f0',
+                    border: 'none',
+                    borderRadius: '50%',
+                    width: '22px',
+                    height: '22px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    color: '#475569',
+                    padding: 0
+                  }}
+                >
+                  <X style={{ width: '13px', height: '13px' }} />
+                </button>
+              )}
+            </div>
+
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontSize: '13px',
+              color: '#64748b',
+              fontWeight: '600',
+              whiteSpace: 'nowrap',
+              margin: isPhone ? '0 auto' : '0'
+            }}>
+              <span>
+                Showing <strong style={{ color: '#0284c7' }}>{filteredPosts.length}</strong>{' '}
+                {filteredPosts.length === 1 ? 'blog' : 'blogs'}
+              </span>
+            </div>
+          </div>
+
           {/* 9 Cards Grid */}
-          <div className="winera-blog-cards-grid" style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '32px',
-          }}>
+          {filteredPosts.length === 0 ? (
+            <div style={{
+              background: 'linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%)',
+              borderRadius: '24px',
+              padding: '48px 24px',
+              textAlign: 'center',
+              border: '1.5px dashed #7dd3fc',
+              width: '100%',
+              boxSizing: 'border-box'
+            }}>
+              <Search style={{ width: '38px', height: '38px', color: '#38bdf8', margin: '0 auto 12px' }} />
+              <h3 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#0f172a', margin: '0 0 8px' }}>
+                No blogs found matching &ldquo;{searchQuery.trim()}&rdquo;
+              </h3>
+              <p style={{ fontSize: '14px', color: '#64748b', maxWidth: '460px', margin: '0 auto 18px', lineHeight: 1.6 }}>
+                Try searching with a different keyword like Bowling, Trampoline, VR, Soft Play, or ROI.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setCurrentPage(1);
+                }}
+                style={{
+                  background: '#38bdf8',
+                  color: '#ffffff',
+                  border: 'none',
+                  padding: '10px 22px',
+                  borderRadius: '12px',
+                  fontWeight: '800',
+                  cursor: 'pointer',
+                  fontSize: '14px'
+                }}
+              >
+                Clear Search
+              </button>
+            </div>
+          ) : (
+            <div className="winera-blog-cards-grid" style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, 1fr)',
+              gap: '32px',
+            }}>
             {visiblePosts.map((post, index) => {
               const isLeft = index % 3 === 0;
               const isRight = index % 3 === 2;
@@ -438,148 +582,19 @@ export default function Blog({ siteData }) {
               );
             })}
           </div>
+          )}
 
           {/* ── SEO NUMBERED PAGINATION (?page=2, crawlable <a href> links) ── */}
-          {totalPages > 1 && (() => {
-            const getPaginationRange = (curr, total) => {
-              if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
-              if (curr <= 4) return [1, 2, 3, 4, 5, '...', total];
-              if (curr >= total - 3) return [1, '...', total - 4, total - 3, total - 2, total - 1, total];
-              return [1, '...', curr - 1, curr, curr + 1, '...', total];
-            };
-            const pageRange = getPaginationRange(validPage, totalPages);
-
-            return (
-              <nav
-                aria-label="Blog pagination"
-                className="winera-desktop-pagination"
-                style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', marginTop: '46px', gap: '10px' }}
-              >
-                <div style={{
-                  background: 'rgba(224, 242, 254, 0.65)',
-                  border: '1.5px solid #7dd3fc',
-                  borderRadius: '16px',
-                  padding: isPhone ? '6px 12px' : '6px 20px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  justifyContent: 'center',
-                  gap: isPhone ? '4px' : '8px',
-                  maxWidth: '100%'
-                }}>
-                  {validPage > 1 ? (
-                    <Link
-                      to={getPageHref(validPage - 1)}
-                      aria-label="Previous Page"
-                      rel="prev"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handlePageChange(validPage - 1);
-                      }}
-                      style={{
-                        color: '#475569',
-                        display: 'flex',
-                        alignItems: 'center',
-                        padding: '4px',
-                        textDecoration: 'none'
-                      }}
-                    >
-                      <ChevronLeft style={{ width: '18px', height: '18px' }} />
-                    </Link>
-                  ) : (
-                    <span
-                      aria-disabled="true"
-                      style={{
-                        color: '#cbd5e1',
-                        cursor: 'not-allowed',
-                        display: 'flex',
-                        alignItems: 'center',
-                        padding: '4px'
-                      }}
-                    >
-                      <ChevronLeft style={{ width: '18px', height: '18px' }} />
-                    </span>
-                  )}
-
-                  {pageRange.map((item, idx) => {
-                    if (item === '...') {
-                      return (
-                        <span key={`ellipsis-${idx}`} style={{ padding: '0 4px', color: '#94a3b8', fontWeight: 'bold' }}>
-                          ...
-                        </span>
-                      );
-                    }
-                    const pageNum = item;
-                    const isActive = pageNum === validPage;
-                    return (
-                      <Link
-                        key={pageNum}
-                        to={getPageHref(pageNum)}
-                        aria-current={isActive ? 'page' : undefined}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handlePageChange(pageNum);
-                        }}
-                        style={{
-                          width: isPhone ? '32px' : '36px',
-                          height: isPhone ? '32px' : '36px',
-                          borderRadius: '12px',
-                          background: isActive ? '#38bdf8' : 'transparent',
-                          color: isActive ? '#ffffff' : '#475569',
-                          fontSize: '14.5px',
-                          fontWeight: isActive ? '800' : '600',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          textDecoration: 'none',
-                          transition: 'all 0.15s ease'
-                        }}
-                      >
-                        {pageNum}
-                      </Link>
-                    );
-                  })}
-
-                  {validPage < totalPages ? (
-                    <Link
-                      to={getPageHref(validPage + 1)}
-                      aria-label="Next Page"
-                      rel="next"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handlePageChange(validPage + 1);
-                      }}
-                      style={{
-                        color: '#475569',
-                        display: 'flex',
-                        alignItems: 'center',
-                        padding: '4px',
-                        textDecoration: 'none'
-                      }}
-                    >
-                      <ChevronRight style={{ width: '18px', height: '18px' }} />
-                    </Link>
-                  ) : (
-                    <span
-                      aria-disabled="true"
-                      style={{
-                        color: '#cbd5e1',
-                        cursor: 'not-allowed',
-                        display: 'flex',
-                        alignItems: 'center',
-                        padding: '4px'
-                      }}
-                    >
-                      <ChevronRight style={{ width: '18px', height: '18px' }} />
-                    </span>
-                  )}
-                </div>
-                <span style={{ fontSize: '13px', color: '#64748b', fontWeight: '600' }}>
-                  Page {validPage} of {totalPages} ({blogPosts.length} Blogs)
-                </span>
-              </nav>
-            );
-          })()}
+          <SeoPagination
+            currentPage={validPage}
+            totalPages={totalPages}
+            totalItems={filteredPosts.length}
+            itemLabel="Blogs"
+            ariaLabel="Blog pagination"
+            getPageHref={getPageHref}
+            onPageChange={handlePageChange}
+            isPhone={isPhone}
+          />
         </div>
       </section>
 
@@ -635,6 +650,11 @@ export default function Blog({ siteData }) {
         .winera-blog-single-card h3,
         .winera-blog-single-card p {
           text-align: left !important;
+        }
+        .winera-blog-search-input:focus {
+          border-color: #38bdf8 !important;
+          background: #ffffff !important;
+          box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16) !important;
         }
         .winera-blog-card-footer {
           display: flex !important;

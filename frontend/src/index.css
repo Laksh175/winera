@@ -2640,7 +2640,8 @@ html {
     margin-bottom: 16px !important;
   }
 
-  .winera-ar-earn-section img[src*="stroke"] {
+  .winera-ar-earn-section img[src*="stroke"],
+  .winera-ar-earn-section .winera-yellow-stroke {
     width: 200px !important;
     height: 8px !important;
     margin: 0 auto 8px !important;
@@ -2695,7 +2696,8 @@ html {
     margin-bottom: 20px !important;
   }
 
-  .winera-ar-whyus-section img[src*="stroke"] {
+  .winera-ar-whyus-section img[src*="stroke"],
+  .winera-ar-whyus-section .winera-yellow-stroke {
     width: 220px !important;
     height: 8px !important;
     margin: 0 auto 8px !important;
@@ -3027,7 +3029,8 @@ html {
 
   .winera-arcade-why-section img[src*="yellow-brush"],
   .winera-arcade-why-heading-container img,
-  .winera-arcade-why-section img[src*="yellow-stroke"] {
+  .winera-arcade-why-section img[src*="yellow-stroke"],
+  .winera-arcade-why-section .winera-yellow-stroke {
     width: 65% !important;
     max-width: 65% !important;
     margin: 0 auto 6px !important;
@@ -3247,7 +3250,8 @@ html {
     align-items: center !important;
   }
 
-  .winera-vr-supplier-text img[src*="stroke"] {
+  .winera-vr-supplier-text img[src*="stroke"],
+  .winera-vr-supplier-text .winera-yellow-stroke {
     width: 200px !important;
     height: 8px !important;
     margin: 0 auto 6px !important;
@@ -3306,7 +3310,8 @@ html {
     margin-bottom: 14px !important;
   }
 
-  .winera-vr-attractions-text img[src*="stroke"] {
+  .winera-vr-attractions-text img[src*="stroke"],
+  .winera-vr-attractions-text .winera-yellow-stroke {
     width: 200px !important;
     height: 8px !important;
     margin: 0 auto 6px !important;
@@ -3356,7 +3361,8 @@ html {
     margin-bottom: 18px !important;
   }
 
-  .winera-vr-range-section img[src*="stroke"] {
+  .winera-vr-range-section img[src*="stroke"],
+  .winera-vr-range-section .winera-yellow-stroke {
     width: 200px !important;
     height: 8px !important;
     margin: 0 auto 6px !important;
@@ -3404,7 +3410,8 @@ html {
     align-items: center !important;
   }
 
-  .winera-vr-reliability-text img[src*="stroke"] {
+  .winera-vr-reliability-text img[src*="stroke"],
+  .winera-vr-reliability-text .winera-yellow-stroke {
     width: 200px !important;
     height: 8px !important;
     margin: 0 auto 6px !important;
@@ -3533,7 +3540,8 @@ html {
     padding: 10px 0 !important;
   }
 
-  .winera-vr-earn-text img[src*="stroke"] {
+  .winera-vr-earn-text img[src*="stroke"],
+  .winera-vr-earn-text .winera-yellow-stroke {
     width: 200px !important;
     height: 8px !important;
     margin: 0 auto 6px !important;
@@ -3594,7 +3602,8 @@ html {
     border-radius: 16px !important;
   }
 
-  .winera-vr-earn-img-container img:last-child {
+  .winera-vr-earn-img-container img:last-child,
+  .winera-vr-earn-img-container .winera-vr-earn-curve {
     display: block !important;
     position: absolute !important;
     left: -11px !important;
@@ -3616,7 +3625,8 @@ html {
     margin-bottom: 20px !important;
   }
 
-  .winera-vr-whyus-section img[src*="stroke"] {
+  .winera-vr-whyus-section img[src*="stroke"],
+  .winera-vr-whyus-section .winera-yellow-stroke {
     width: 220px !important;
     height: 8px !important;
     margin: 0 auto 8px !important;
@@ -3775,9 +3785,13 @@ html {
   .winera-bumpercar-page img.winera-yellow-stroke,
   .winera-bumpercar-page img[src*="yellow-stroke-line"],
   .winera-bumpercar-specs-container img.winera-yellow-stroke,
+  .winera-bumpercar-specs-container .winera-yellow-stroke,
   .winera-bumpercar-options-text img.winera-yellow-stroke,
+  .winera-bumpercar-options-text .winera-yellow-stroke,
   .winera-bumpercar-comparison-section img.winera-yellow-stroke,
-  .winera-bumpercar-investment-text img.winera-yellow-stroke {
+  .winera-bumpercar-comparison-section .winera-yellow-stroke,
+  .winera-bumpercar-investment-text img.winera-yellow-stroke,
+  .winera-bumpercar-investment-text .winera-yellow-stroke {
     width: 170px !important;
     max-width: 170px !important;
     height: 8px !important;
@@ -4188,7 +4202,8 @@ html {
     align-items: center !important;
   }
 
-  .winera-bumpercar-investment-text img[src*="stroke"] {
+  .winera-bumpercar-investment-text img[src*="stroke"],
+  .winera-bumpercar-investment-text .winera-yellow-stroke {
     margin: 0 auto 10px !important;
     display: block !important;
   }
@@ -4626,7 +4641,8 @@ html {
     padding: 0 !important;
   }
 
-  .winera-bowling-types-text img[src*="stroke"] {
+  .winera-bowling-types-text img[src*="stroke"],
+  .winera-bowling-types-text .winera-yellow-stroke {
     width: 200px !important;
     height: 8px !important;
     margin: 0 auto 6px !important;
@@ -4710,7 +4726,8 @@ html {
     box-sizing: border-box !important;
   }
 
-  .winera-bowling-roi-text img[src*="stroke"] {
+  .winera-bowling-roi-text img[src*="stroke"],
+  .winera-bowling-roi-text .winera-yellow-stroke {
     width: 200px !important;
     height: 8px !important;
     margin: 0 auto 6px !important;
@@ -4763,7 +4780,8 @@ html {
     align-items: center !important;
   }
 
-  .winera-bowling-whyus-text img[src*="stroke"] {
+  .winera-bowling-whyus-text img[src*="stroke"],
+  .winera-bowling-whyus-text .winera-yellow-stroke {
     width: 220px !important;
     height: 8px !important;
     margin: 0 auto 6px !important;
@@ -5351,6 +5369,7 @@ html {
   }
 
   .winera-hypergrid-supplier-text img[src*="stroke"],
+  .winera-hypergrid-supplier-text .winera-yellow-stroke,
   .winera-hypergrid-supplier-text img {
     margin: 0 auto 10px !important;
     max-width: 260px !important;
@@ -5460,6 +5479,7 @@ html {
   }
 
   .winera-amusement-supplier-text img[src*="stroke"],
+  .winera-amusement-supplier-text .winera-yellow-stroke,
   .winera-amusement-supplier-text img {
     margin: 0 auto 6px !important;
     max-width: 260px !important;
@@ -5537,6 +5557,7 @@ html {
   }
 
   .winera-amusement-roi-text img[src*="stroke"],
+  .winera-amusement-roi-text .winera-yellow-stroke,
   .winera-amusement-roi-text img {
     margin: 0 auto 10px !important;
     max-width: 260px !important;
@@ -5606,6 +5627,7 @@ html {
   }
 
   .winera-amusement-options-text img[src*="stroke"],
+  .winera-amusement-options-text .winera-yellow-stroke,
   .winera-amusement-options-text img {
     margin: 0 auto 10px !important;
     max-width: 260px !important;
@@ -5998,7 +6020,9 @@ html {
   }
 
   .winera-founder-arrow-left img,
-  .winera-founder-arrow-right img {
+  .winera-founder-arrow-right img,
+  .winera-founder-arrow-left .winera-css-graphic,
+  .winera-founder-arrow-right .winera-css-graphic {
     width: 22px !important;
     height: 22px !important;
     max-width: 22px !important;
@@ -6046,7 +6070,9 @@ html {
   }
 
   .winera-founder-arrow-left img,
-  .winera-founder-arrow-right img {
+  .winera-founder-arrow-right img,
+  .winera-founder-arrow-left .winera-css-graphic,
+  .winera-founder-arrow-right .winera-css-graphic {
     width: 45px !important;
     height: auto !important;
     max-width: 45px !important;
@@ -6104,7 +6130,9 @@ html {
   }
 
   .winera-founder-arrow-left img,
-  .winera-founder-arrow-right img {
+  .winera-founder-arrow-right img,
+  .winera-founder-arrow-left .winera-css-graphic,
+  .winera-founder-arrow-right .winera-css-graphic {
     width: 20px !important;
     height: 20px !important;
     max-width: 20px !important;
@@ -7927,11 +7955,17 @@ textarea::placeholder,
   }
 
   .winera-hypergrid-supplier-text img[src*="stroke"],
+  .winera-hypergrid-supplier-text .winera-yellow-stroke,
   .winera-hypergrid-banner-text img[src*="stroke"],
+  .winera-hypergrid-banner-text .winera-yellow-stroke,
   .winera-hypergrid-specs-section img[src*="stroke"],
+  .winera-hypergrid-specs-section .winera-yellow-stroke,
   .winera-hypergrid-whyus-section img[src*="stroke"],
+  .winera-hypergrid-whyus-section .winera-yellow-stroke,
   .winera-hypergrid-roi-section img[src*="stroke"],
-  .winera-hypergrid-whywinera-section img[src*="stroke"] {
+  .winera-hypergrid-roi-section .winera-yellow-stroke,
+  .winera-hypergrid-whywinera-section img[src*="stroke"],
+  .winera-hypergrid-whywinera-section .winera-yellow-stroke {
     margin: 0 auto 10px !important;
     max-width: 80% !important;
     display: block !important;
@@ -8925,6 +8959,7 @@ img[src*="yellow-stroke"],
 img[src*="yellow-brush"],
 img.winera-yellow-stroke,
 .winera-yellow-stroke,
+.winera-section-heading-accent,
 img.winera-section-heading-accent {
   max-width: 100%;
   height: auto;
@@ -8947,6 +8982,7 @@ img.winera-section-heading-accent {
   img[src*="yellow-brush"]:not(.winera-admin-login-stroke):not(.winera-vr-intro-stroke):not(.winera-vr-attractions-stroke),
   img.winera-yellow-stroke:not(.winera-vr-intro-stroke):not(.winera-vr-attractions-stroke),
   .winera-yellow-stroke:not(.winera-vr-intro-stroke):not(.winera-vr-attractions-stroke),
+  .winera-section-heading-accent,
   img.winera-section-heading-accent {
     width: 350px !important;
     max-width: 100% !important;
@@ -8957,6 +8993,7 @@ img.winera-section-heading-accent {
   }
 
   .winera-vr-intro-stroke,
+  .winera-vr-supplier-text .winera-yellow-stroke,
   .winera-vr-supplier-text img.winera-yellow-stroke,
   .winera-vr-supplier-text img[src*="yellow-stroke"] {
     width: 260px !important;
@@ -8969,6 +9006,7 @@ img.winera-section-heading-accent {
   }
 
   .winera-vr-attractions-stroke,
+  .winera-vr-attractions-text .winera-yellow-stroke,
   .winera-vr-attractions-text img.winera-yellow-stroke,
   .winera-vr-attractions-text img[src*="yellow-stroke"] {
     width: 300px !important;
@@ -11293,6 +11331,44 @@ span.winera-hero-highlight {
   .winera-contact-hero-h1>span,
   .winera-about-hero-breadcrumb>span,
   .winera-breadcrumb-hero>span,
+  .winera-arcade-hero-h1>span:nth-of-type(1),
+  .winera-bowling-hero-h1>span:nth-of-type(1),
+  .winera-softplay-hero-h1>span:nth-of-type(1),
+  .winera-vr-hero-h1>span:nth-of-type(1),
+  .winera-ar-hero-h1>span:nth-of-type(1),
+  .winera-bumpercar-hero-h1>span:nth-of-type(1),
+  .winera-amusement-hero-h1>span:nth-of-type(1),
+  .winera-amusement-hero-title>span:nth-of-type(1),
+  .winera-trampoline-hero-h1>span:nth-of-type(1),
+  .winera-hypergrid-hero-h1>span:nth-of-type(1),
+  .winera-hypergrid-hero-title>span:nth-of-type(1),
+  .winera-safety-hero-h1>span:nth-of-type(1),
+  .winera-project-hero-h1>span:nth-of-type(1),
+  .winera-roi-hero-h1>span:nth-of-type(1),
+  .winera-blog-hero-h1>span:nth-of-type(1),
+  .winera-lasertag-hero-h1>span:nth-of-type(1),
+  .winera-contact-hero-h1>span:nth-of-type(1),
+  .winera-about-hero-breadcrumb>span:nth-of-type(1),
+  .winera-breadcrumb-hero>span:nth-of-type(1),
+  .winera-arcade-hero-h1>span:nth-of-type(2),
+  .winera-bowling-hero-h1>span:nth-of-type(2),
+  .winera-softplay-hero-h1>span:nth-of-type(2),
+  .winera-vr-hero-h1>span:nth-of-type(2),
+  .winera-ar-hero-h1>span:nth-of-type(2),
+  .winera-bumpercar-hero-h1>span:nth-of-type(2),
+  .winera-amusement-hero-h1>span:nth-of-type(2),
+  .winera-amusement-hero-title>span:nth-of-type(2),
+  .winera-trampoline-hero-h1>span:nth-of-type(2),
+  .winera-hypergrid-hero-h1>span:nth-of-type(2),
+  .winera-hypergrid-hero-title>span:nth-of-type(2),
+  .winera-safety-hero-h1>span:nth-of-type(2),
+  .winera-project-hero-h1>span:nth-of-type(2),
+  .winera-roi-hero-h1>span:nth-of-type(2),
+  .winera-blog-hero-h1>span:nth-of-type(2),
+  .winera-lasertag-hero-h1>span:nth-of-type(2),
+  .winera-contact-hero-h1>span:nth-of-type(2),
+  .winera-about-hero-breadcrumb>span:nth-of-type(2),
+  .winera-breadcrumb-hero>span:nth-of-type(2),
   .winera-arcade-hero-breadcrumb>*,
   .winera-vr-hero-breadcrumb>*,
   .winera-bowling-hero-breadcrumb>*,
@@ -12385,7 +12461,8 @@ button[style*="background:transparent"]:hover,
       justify-content: center !important;
     }
 
-    .winera-bowling-roi-img img:first-child {
+    .winera-bowling-roi-img img:first-child,
+    .winera-bowling-roi-img .winera-bowling-roi-slant {
       display: none !important;
     }
 
@@ -12902,7 +12979,8 @@ button[style*="background:transparent"]:hover,
       border-radius: 16px !important;
     }
 
-    .winera-vr-earn-img-container img:last-child {
+    .winera-vr-earn-img-container img:last-child,
+    .winera-vr-earn-img-container .winera-vr-earn-curve {
       display: block !important;
       position: absolute !important;
       left: -8px !important;
@@ -12946,7 +13024,9 @@ button[style*="background:transparent"]:hover,
     }
 
     div.winera-vr-earn-img-container img:last-child,
-    .winera-vr-earn-img-container img:last-child {
+    .winera-vr-earn-img-container img:last-child,
+    div.winera-vr-earn-img-container .winera-vr-earn-curve,
+    .winera-vr-earn-img-container .winera-vr-earn-curve {
       display: block !important;
       position: absolute !important;
       left: 3px !important;
@@ -12987,7 +13067,8 @@ button[style*="background:transparent"]:hover,
       border-radius: 16px !important;
     }
 
-    .winera-vr-earn-img-container img:last-child {
+    .winera-vr-earn-img-container img:last-child,
+    .winera-vr-earn-img-container .winera-vr-earn-curve {
       display: block !important;
       position: absolute !important;
       left: -10px !important;
@@ -13113,8 +13194,11 @@ button[style*="background:transparent"]:hover,
     }
 
     .winera-hypergrid-roi-section img[src*="stroke"],
+    .winera-hypergrid-roi-section .winera-yellow-stroke,
     .winera-hypergrid-banner-text img[src*="stroke"],
-    .winera-hypergrid-supplier-text img[src*="stroke"] {
+    .winera-hypergrid-banner-text .winera-yellow-stroke,
+    .winera-hypergrid-supplier-text img[src*="stroke"],
+    .winera-hypergrid-supplier-text .winera-yellow-stroke {
       margin-left: 0 !important;
       display: block !important;
       max-width: 280px !important;
@@ -13122,8 +13206,11 @@ button[style*="background:transparent"]:hover,
     }
 
     .winera-hypergrid-whyus-container img[src*="stroke"],
+    .winera-hypergrid-whyus-container .winera-yellow-stroke,
     .winera-hypergrid-whywinera-heading img[src*="stroke"],
-    .winera-hypergrid-roi-section>div>div:first-child img[src*="stroke"] {
+    .winera-hypergrid-whywinera-heading .winera-yellow-stroke,
+    .winera-hypergrid-roi-section>div>div:first-child img[src*="stroke"],
+    .winera-hypergrid-roi-section>div>div:first-child .winera-yellow-stroke {
       margin: 0 auto 8px !important;
       display: block !important;
       max-width: 280px !important;
@@ -14439,7 +14526,8 @@ button[style*="background:transparent"]:hover,
     color: #475569 !important;
   }
 
-  .winera-softplay-materials-text img[src*="yellow-stroke"] {
+  .winera-softplay-materials-text img[src*="yellow-stroke"],
+  .winera-softplay-materials-text .winera-yellow-stroke {
     width: 200px !important;
     height: 7px !important;
     margin-bottom: 6px !important;
@@ -14645,7 +14733,8 @@ button[style*="background:transparent"]:hover,
     margin-bottom: 12px !important;
   }
 
-  .winera-amusement-options-grid img[src*="yellow-stroke"] {
+  .winera-amusement-options-grid img[src*="yellow-stroke"],
+  .winera-amusement-options-grid .winera-yellow-stroke {
     width: 220px !important;
     height: 8px !important;
     margin-bottom: 8px !important;
@@ -14679,7 +14768,8 @@ button[style*="background:transparent"]:hover,
     margin-bottom: 10px !important;
   }
 
-  .winera-amusement-roi-grid img[src*="yellow-stroke"] {
+  .winera-amusement-roi-grid img[src*="yellow-stroke"],
+  .winera-amusement-roi-grid .winera-yellow-stroke {
     width: 220px !important;
     height: 8px !important;
     margin-bottom: 8px !important;
@@ -15363,7 +15453,8 @@ button[style*="background:transparent"]:hover,
     min-height: 100% !important;
   }
 
-  .winera-bowling-roi-img img:first-child {
+  .winera-bowling-roi-img img:first-child,
+  .winera-bowling-roi-img .winera-bowling-roi-slant {
     display: none !important;
   }
 
@@ -15401,7 +15492,8 @@ button[style*="background:transparent"]:hover,
     padding: 10px 0 !important;
   }
 
-  .winera-vr-earn-text img[src*="stroke"] {
+  .winera-vr-earn-text img[src*="stroke"],
+  .winera-vr-earn-text .winera-yellow-stroke {
     margin: 0 auto 6px auto !important;
     width: 240px !important;
   }
@@ -15448,7 +15540,9 @@ button[style*="background:transparent"]:hover,
   }
 
   div.winera-vr-earn-img-container img:last-child,
-  .winera-vr-earn-img-container img:last-child {
+  .winera-vr-earn-img-container img:last-child,
+  div.winera-vr-earn-img-container .winera-vr-earn-curve,
+  .winera-vr-earn-img-container .winera-vr-earn-curve {
     display: block !important;
     position: absolute !important;
     left: -16px !important;
@@ -15537,6 +15631,7 @@ button[style*="background:transparent"]:hover,
   }
 
   .winera-hypergrid-supplier-text img[src*="stroke"],
+  .winera-hypergrid-supplier-text .winera-yellow-stroke,
   .winera-hypergrid-supplier-text img {
     margin: 0 auto 10px auto !important;
   }
@@ -17127,7 +17222,9 @@ button[style*="background:transparent"]:hover,
   }
 
   #industries .winera-industries-btn-left img,
-  #industries .winera-industries-btn-right img {
+  #industries .winera-industries-btn-right img,
+  #industries .winera-industries-btn-left .winera-css-graphic,
+  #industries .winera-industries-btn-right .winera-css-graphic {
     width: 42px !important;
     height: 42px !important;
     max-width: 42px !important;
@@ -17318,7 +17415,9 @@ button[style*="background:transparent"]:hover,
   }
 
   .winera-why-us-btn-left img,
-  .winera-why-us-btn-right img {
+  .winera-why-us-btn-right img,
+  .winera-why-us-btn-left .winera-css-graphic,
+  .winera-why-us-btn-right .winera-css-graphic {
     width: 26px !important;
     height: 26px !important;
     max-width: 26px !important;
@@ -17393,7 +17492,8 @@ button[style*="background:transparent"]:hover,
   }
 
   .winera-arcade-why-heading-container img,
-  .winera-arcade-why-section img[src*="yellow"] {
+  .winera-arcade-why-section img[src*="yellow"],
+  .winera-arcade-why-section .winera-yellow-stroke {
     width: 65% !important;
     max-width: 65% !important;
   }
@@ -17505,9 +17605,34 @@ button[style*="background:transparent"]:hover,
   .winera-softplay-specs-container h2,
   .winera-softplay-specs-h2 {
     font-size: 14.5px !important;
-    white-space: nowrap !important;
+    white-space: normal !important;
     word-break: keep-all !important;
-    overflow-wrap: normal !important;
+    overflow-wrap: break-word !important;
+    text-align: center !important;
+  }
+
+  .winera-lasertag-specs-h2 span,
+  .winera-lasertag-specs-section h2 span,
+  .winera-lasertag-specs-container h2 span,
+  .winera-softplay-specs-h2 span,
+  .winera-softplay-specs-section h2 span,
+  .winera-softplay-specs-container h2 span,
+  .winera-bumpercar-specs-h2 span,
+  .winera-bumpercar-specs-section h2 span,
+  .winera-bumpercar-specs-container h2 span,
+  .winera-hypergrid-specs-h2 span,
+  .winera-hypergrid-specs-section h2 span,
+  .winera-hypergrid-specs-container h2 span,
+  .winera-trampoline-specs-h2 span,
+  .winera-trampoline-specs-section h2 span,
+  .winera-trampoline-specs-container h2 span,
+  .winera-trampoline-specs-card h2 span,
+  [class*="-specs-section"] h2 span,
+  [class*="-specs-container"] h2 span,
+  [class*="-specs-card"] h2 span,
+  [class*="-specs-title-box"] h2 span {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
   }
 }
 
@@ -17830,37 +17955,6 @@ button[style*="background:transparent"]:hover,
     line-height: 1.28 !important;
     max-width: 330px !important;
     margin: 0 auto 12px auto !important;
-    text-align: center !important;
-  }
-
-  .winera-cta-subtitle,
-  .winera-cta-content-box .winera-cta-subtitle,
-  .winera-cta-banner-container .winera-cta-subtitle,
-  .winera-bumpercar-cta-wrapper .winera-cta-subtitle,
-  .winera-bumpercar-page .winera-cta-subtitle,
-  .winera-lasertag-cta-wrapper .winera-cta-subtitle,
-  .winera-lasertag-page .winera-cta-subtitle {
-    font-weight: 400 !important;
-    font-size: clamp(13px, 3.5vw, 14.5px) !important;
-    line-height: 1.45 !important;
-    max-width: 95% !important;
-  }
-}
-
-/* Bumper Car & Laser Tag Quick Comparison Desktop vs Mobile Visibility */
-.winera-bumpercar-comparison-desktop,
-.winera-lasertag-comparison-desktop {
-  display: flex !important;
-}
-
-.winera-bumpercar-comparison-mobile,
-.winera-lasertag-comparison-mobile {
-  display: none !important;
-}
-
-@media (max-width: 900px) {
-  .winera-bumpercar-comparison-desktop,
-  .winera-lasertag-comparison-desktop {
     display: none !important;
   }
 
@@ -18428,7 +18522,7 @@ button[style*="background:transparent"]:hover,
 }
 
 @media (max-width: 480px) {
-
+ 
   .winera-about-purpose-wrapper .winera-section-heading-container h2,
   .winera-about-purpose-wrapper h2 {
     font-size: clamp(23px, 6.2vw, 28px) !important;
@@ -18587,7 +18681,8 @@ button[style*="background:transparent"]:hover,
   }
 
   .winera-project-gallery-heading img,
-  .winera-project-gallery-section img[src*="stroke"] {
+  .winera-project-gallery-section img[src*="stroke"],
+  .winera-project-gallery-section .winera-yellow-stroke {
     margin-bottom: 6px !important;
     width: 220px !important;
     max-width: 80% !important;
@@ -20228,6 +20323,11 @@ img.winera-yellow-stroke,
 [style*="text-align:center"] img[src*="oadq9n7rqdg5bs4u8eyo"],
 [style*="text-align: center"] .winera-yellow-stroke,
 [style*="text-align:center"] .winera-yellow-stroke,
+.winera-roi-comparison-section .winera-yellow-stroke,
+.winera-roi-process-section .winera-yellow-stroke,
+.winera-roi-checklist-section .winera-yellow-stroke,
+.winera-roi-matrix-section .winera-yellow-stroke,
+.winera-roi-cta-section .winera-yellow-stroke,
 .winera-roi-comparison-section img,
 .winera-roi-process-section img,
 .winera-roi-checklist-section img,
@@ -20251,7 +20351,9 @@ img.winera-yellow-stroke,
 
 /* 2. In Left-Aligned Headers & Technical Specifications Cards: ALWAYS LEFT-ALIGN ON DESKTOP */
 @media (min-width: 769px) {
+  [class*="-specs-title-box"] .winera-yellow-stroke,
   [class*="-specs-title-box"] img,
+  [class*="-specs-section"] [class*="-specs-title-box"] .winera-yellow-stroke,
   [class*="-specs-section"] [class*="-specs-title-box"] img,
   .winera-softplay-specs-title-box img,
   .winera-bumpercar-specs-title-box img,
@@ -20267,8 +20369,13 @@ img.winera-yellow-stroke,
   [style*="text-align: left"] img[src*="oadq9n7rqdg5bs4u8eyo"],
   [style*="text-align:left"] img[src*="kllqvzchxecftuxi6zdn"],
   [style*="text-align:left"] img[src*="oadq9n7rqdg5bs4u8eyo"],
+  [style*="text-align: left"] .winera-yellow-stroke,
+  [style*="text-align:left"] .winera-yellow-stroke,
+  .winera-bowling-supplier-text .winera-yellow-stroke,
   .winera-bowling-supplier-text img,
+  .winera-softplay-supplier-text .winera-yellow-stroke,
   .winera-softplay-supplier-text img,
+  .winera-arcade-intro-section .winera-yellow-stroke,
   .winera-arcade-intro-section img[src*="kllqvzchxecftuxi6zdn"] {
     display: block !important;
     margin-left: 0 !important;
@@ -20350,6 +20457,7 @@ img.winera-yellow-stroke,
   .winera-vr-supplier-text img[src*="kllqvzchxecftuxi6zdn"],
   .winera-vr-intro-stroke,
   .winera-vr-attractions-stroke,
+  [class*="winera-"] .winera-yellow-stroke,
   .winera-project-block-text img[src*="kllqvzchxecftuxi6zdn"],
   .winera-safety-intro-text img[src*="kllqvzchxecftuxi6zdn"],
   .winera-roi-intro-text img[src*="kllqvzchxecftuxi6zdn"],
@@ -20462,11 +20570,16 @@ img.winera-yellow-stroke,
   .winera-bowling-page .winera-bowling-premium-title-box img,
   .winera-bowling-page .winera-bowling-supplier-text img,
   .winera-bowling-page .winera-bowling-types-text img[src*="stroke"],
+  .winera-bowling-page .winera-bowling-types-text .winera-yellow-stroke,
   .winera-bowling-page .winera-bowling-roi-text img[src*="stroke"],
+  .winera-bowling-page .winera-bowling-roi-text .winera-yellow-stroke,
   .winera-bowling-page .winera-bowling-whyus-text img[src*="stroke"],
+  .winera-bowling-page .winera-bowling-whyus-text .winera-yellow-stroke,
   .winera-bowling-premium-stroke,
   .winera-bowling-premium-container img[src*="stroke"],
-  .winera-bowling-premium-title-box img[src*="stroke"] {
+  .winera-bowling-premium-container .winera-yellow-stroke,
+  .winera-bowling-premium-title-box img[src*="stroke"],
+  .winera-bowling-premium-title-box .winera-yellow-stroke {
     margin-bottom: 2px !important;
   }
 
@@ -20617,7 +20730,9 @@ img.winera-yellow-stroke,
 .winera-testi-nav-btn svg,
 .winera-related-nav-btn svg,
 .winera-why-us-btn-left img,
-.winera-why-us-btn-right img {
+.winera-why-us-btn-right img,
+.winera-why-us-btn-left .winera-css-graphic,
+.winera-why-us-btn-right .winera-css-graphic {
   pointer-events: none !important;
   user-select: none !important;
   -webkit-user-select: none !important;
@@ -20867,9 +20982,34 @@ div[role="button"][aria-label*="Toggle FAQ"]:active {
   [class*="-specs-card"] h2,
   [class*="-specs-title-box"] h2 {
     font-size: 14.5px !important;
-    white-space: nowrap !important;
+    white-space: normal !important;
     word-break: keep-all !important;
-    overflow-wrap: normal !important;
+    overflow-wrap: break-word !important;
+    text-align: center !important;
+  }
+
+  .winera-lasertag-specs-h2 span,
+  .winera-lasertag-specs-section h2 span,
+  .winera-lasertag-specs-container h2 span,
+  .winera-softplay-specs-h2 span,
+  .winera-softplay-specs-section h2 span,
+  .winera-softplay-specs-container h2 span,
+  .winera-bumpercar-specs-h2 span,
+  .winera-bumpercar-specs-section h2 span,
+  .winera-bumpercar-specs-container h2 span,
+  .winera-hypergrid-specs-h2 span,
+  .winera-hypergrid-specs-section h2 span,
+  .winera-hypergrid-specs-container h2 span,
+  .winera-trampoline-specs-h2 span,
+  .winera-trampoline-specs-section h2 span,
+  .winera-trampoline-specs-container h2 span,
+  .winera-trampoline-specs-card h2 span,
+  [class*="-specs-section"] h2 span,
+  [class*="-specs-container"] h2 span,
+  [class*="-specs-card"] h2 span,
+  [class*="-specs-title-box"] h2 span {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
   }
 }
 
@@ -21161,4 +21301,611 @@ li a,
   font-weight: 500 !important;
   text-decoration: underline !important;
   vertical-align: baseline !important;
+}
+
+/* ==========================================================================
+   SMALL SCREEN (320px - 374px) SAFE RESPONSIVE OVERRIDES
+   Strictly scoped below 375px so 425px mobile, tablet & desktop stay untouched.
+   ========================================================================== */
+@media (max-width: 374px) {
+  html,
+  body,
+  #root {
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+
+  /* Home Hero: Keep natural 1080/1685 banner shape with all text + CTA above bottom notch */
+  .winera-home-hero-section {
+    aspect-ratio: 1080 / 1685 !important;
+    min-height: auto !important;
+    padding-bottom: 0 !important;
+    background: none !important;
+  }
+
+  #hero .winera-hero-animate,
+  .winera-hero-animate {
+    padding-top: 72px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  #hero .winera-hero-badge,
+  #hero .winera-hero-animate > div:first-child,
+  .winera-hero-badge,
+  .winera-hero-animate > div:first-child {
+    margin-bottom: 6px !important;
+    font-size: 11px !important;
+    min-height: 22px !important;
+    line-height: 18px !important;
+    padding: 2px 12px !important;
+  }
+
+  #hero h1.winera-home-hero-h1,
+  #hero .winera-home-hero-h1,
+  .winera-home-hero-section h1,
+  .winera-home-hero-h1 {
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 6px !important;
+  }
+
+  #hero p.winera-home-hero-subtitle,
+  #hero .winera-home-hero-subtitle,
+  .winera-home-hero-section p,
+  .winera-home-hero-subtitle,
+  p.winera-home-hero-subtitle {
+    font-size: 11px !important;
+    line-height: 1.36 !important;
+    margin-bottom: 8px !important;
+    padding: 0 2px !important;
+  }
+
+  #hero .winera-hero-cta-wrapper,
+  .winera-hero-cta-wrapper {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  #hero .winera-hero-cta-btn,
+  .winera-hero-cta-btn {
+    height: 34px !important;
+    padding: 2px 14px 2px 6px !important;
+    gap: 8px !important;
+    font-size: 12px !important;
+  }
+
+  #hero .winera-hero-cta-btn span,
+  .winera-hero-cta-btn span {
+    font-size: 12px !important;
+  }
+
+  #hero .winera-hero-cta-icon,
+  .winera-hero-cta-icon {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  /* Fix #process double horizontal padding so Our Working Process centers cleanly */
+  #process .winera-section-heading-container,
+  #process p.winera-process-subtitle,
+  .winera-process-section .winera-section-heading-container,
+  .winera-process-section p.winera-process-subtitle {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+  }
+
+  /* Center Partner title wrapper & remove -7px offset on 320px */
+  .winera-partner-title-wrapper .winera-section-heading-container,
+  .winera-partner-title-wrapper .winera-section-heading-inner {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+    text-align: center !important;
+  }
+
+  .winera-partner-title-wrapper img.winera-section-heading-accent,
+  .winera-partner-title-wrapper .winera-section-heading-accent {
+    margin: 0 auto 8px auto !important;
+    width: min(210px, 72%) !important;
+    min-width: 0 !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  .winera-partner-title-wrapper h2,
+  .winera-partner-title-wrapper h2.winera-section-heading-h2 {
+    font-size: 25px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+    white-space: normal !important;
+    text-wrap: wrap !important;
+  }
+
+  .winera-partner-title-wrapper h2 span.winera-partner-line,
+  .winera-partner-title-wrapper h2 span.winera-partner-line-1,
+  .winera-partner-title-wrapper h2 span.winera-partner-line-2,
+  .winera-partner-title-wrapper h2 span.winera-partner-line-3 {
+    white-space: normal !important;
+    text-align: center !important;
+    display: block !important;
+    margin: 0 auto !important;
+  }
+
+  /* Center all heading containers & beat L16280 div[class*="-section"] double padding on 320px */
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-section-heading-container,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-section-heading-inner,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-section-heading-container > div,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-section-title-wrapper,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) div[class*="title-wrapper"],
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) div[class*="heading-wrapper"],
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-arcade-why-heading-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    display: block !important;
+    box-sizing: border-box !important;
+  }
+
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-section-heading-container img,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-section-heading-accent,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-yellow-stroke,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) img[src*="kllqvzchxecftuxi6zdn"] {
+    width: min(210px, 72%) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    object-fit: contain !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block !important;
+  }
+
+  /* Uniform 25px centered headings matching VR Gaming Machine Supplier in India on 320px */
+  section:not(#hero):not(.winera-home-hero-section):not([class*="-hero-section"]):not(.winera-blog-main-article-section):not(.winera-cta-banner-section) h1:not([class*="-hero-h1"]):not(.winera-blog-article-title),
+  section:not(#hero):not(.winera-home-hero-section):not([class*="-hero-section"]):not(.winera-blog-main-article-section):not(.winera-cta-banner-section) h2:not([class*="-specs-h2"]):not(.winera-blog-article-content *):not(.winera-blog-article-main-col *):not(.winera-cta-banner-container *):not(.winera-cta-content-box *),
+  .winera-section-heading-container h2:not([class*="-specs-h2"]),
+  .winera-section-heading-container h1:not([class*="-hero-h1"]),
+  .winera-section-heading-h2:not([class*="-specs-h2"]),
+  #industries h2,
+  #industries .winera-section-heading-h2,
+  #industries .winera-section-heading-container h2,
+  #process h2,
+  #process .winera-section-heading-h2,
+  #process .winera-section-heading-container h2,
+  .winera-process-section h2,
+  .winera-process-section .winera-section-heading-h2,
+  .winera-process-section .winera-section-heading-container h2,
+  #testimonials h2,
+  #testimonials .winera-section-heading-h2,
+  #testimonials .winera-section-heading-container h2,
+  .winera-testi-section h2,
+  .winera-testi-section .winera-section-heading-container h2,
+  .winera-clients-section h2,
+  .winera-clients-section .winera-section-heading-container h2,
+  #clients h2,
+  #clients .winera-section-heading-container h2 {
+    font-size: 25px !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    text-wrap: wrap !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  #industries h2 span,
+  #industries .winera-section-heading-container h2 span,
+  #process h2 span,
+  #process .winera-section-heading-container h2 span,
+  #testimonials h2 span,
+  #testimonials .winera-section-heading-container h2 span,
+  .winera-testi-section h2 span,
+  .winera-testi-section .winera-section-heading-container h2 span,
+  #clients h2 span,
+  #clients .winera-section-heading-container h2 span {
+    white-space: normal !important;
+    display: inline !important;
+  }
+
+  /* Projects Marquee Header centered cleanly on 320px */
+  #projects .winera-projects-marquee-header,
+  .winera-projects-marquee-header {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .winera-projects-marquee-header .winera-projects-marquee-header-left,
+  .winera-projects-marquee-header .winera-section-heading-container,
+  .winera-projects-marquee-header .winera-section-heading-inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    display: block !important;
+    text-align: center !important;
+  }
+
+  .winera-projects-marquee-header .winera-section-heading-accent,
+  .winera-projects-marquee-header img.winera-section-heading-accent {
+    width: min(210px, 72%) !important;
+    min-width: 0 !important;
+    object-fit: contain !important;
+    margin: 0 auto 8px auto !important;
+    display: block !important;
+  }
+
+  .winera-projects-marquee-header h2,
+  .winera-projects-marquee-header h2.winera-section-heading-h2,
+  .winera-projects-marquee-header .winera-section-heading-container h2 {
+    font-size: 25px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    text-wrap: wrap !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 auto 8px auto !important;
+  }
+
+  .winera-projects-marquee-header h2 > span,
+  .winera-projects-marquee-header .winera-section-heading-h2 > span,
+  .winera-projects-marquee-header h2 span {
+    white-space: normal !important;
+    display: inline !important;
+    text-align: center !important;
+  }
+
+  /* Home Products Accordion Expanded Card: prevent bottom white box clipping on 320px */
+  .winera-products-container .winera-product-card.is-expanded,
+  .winera-product-card.is-expanded {
+    height: auto !important;
+    min-height: 350px !important;
+  }
+
+  .winera-product-card.is-expanded > div > div:first-child {
+    min-height: 110px !important;
+  }
+
+  .winera-product-card.is-expanded .winera-expanded-info-box {
+    margin: 12px !important;
+    padding: 14px 16px !important;
+  }
+
+  /* Contact Us 320px */
+  .winera-contact-main-section,
+  section.winera-contact-main-section {
+    padding: 28px 14px 45px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .winera-contact-heading-wrap .winera-section-heading-container h1,
+  .winera-contact-heading-wrap .winera-section-heading-h2,
+  .winera-contact-heading-wrap h1.winera-section-heading-h2 {
+    font-size: 25px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    text-wrap: wrap !important;
+  }
+
+  .winera-contact-heading-wrap .winera-contact-title-line1,
+  .winera-contact-heading-wrap .winera-contact-title-line2 {
+    display: block !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  .winera-contact-desc {
+    text-align: center !important;
+    padding: 0 2px !important;
+    line-height: 1.65 !important;
+  }
+
+  .winera-contact-info-card > div:last-child {
+    padding: 18px 16px !important;
+    gap: 14px !important;
+  }
+
+  .winera-contact-form-card {
+    padding: 26px 16px !important;
+    border-radius: 22px !important;
+  }
+
+  /* Project Page 320px */
+  .winera-project-heading-wrapper .winera-section-heading-container h1,
+  .winera-project-heading-wrapper .winera-section-heading-h2,
+  .winera-project-heading-wrapper h1.winera-section-heading-h2 {
+    font-size: 25px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    text-wrap: wrap !important;
+  }
+
+  .winera-project-heading-wrapper .winera-project-heading-line1,
+  .winera-project-heading-wrapper .winera-project-heading-line2 {
+    display: block !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  /* Beat L16278 25px side padding on 320px sections so titles have full 292px width */
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) section:not(.winera-about-stats-section):not(.winera-marquee-fullwidth):not(.winera-clients-section):not(.winera-projects-marquee-section):not(.winera-trampoline-inside-section):not(.winera-about-mindmap-section):not(#why-choose-us-detail):not(#clients):not(#projects):not(#partners):not(.winera-channel-partners-section):not(#hero):not(.winera-home-hero-section):not([class*="-hero-section"]):not(.winera-cta-banner-section):not(.winera-blog-main-article-section),
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) section:has(.winera-stats-card),
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) #about,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) #products,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-products-section,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) #process,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-process-section,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) #industries,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) #testimonials,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) #faqs {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  section h3 {
+    white-space: normal !important;
+    text-wrap: wrap !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Arcade Game & Arcade Game Detail Pages (320px) */
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-arcade-intro-section,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) section.winera-arcade-intro-section {
+    padding: 14px 14px 20px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: clip !important;
+  }
+
+  .winera-arcade-intro-section > div {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .winera-arcade-intro-section > div > div,
+  .winera-arcade-intro-text {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .winera-arcade-intro-desc {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+
+  .winera-arcade-feature-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    grid-template-columns: 36px minmax(0, 1fr) !important;
+    padding: 14px !important;
+  }
+
+  .winera-arcade-feature-card h3 {
+    text-align: left !important;
+    text-wrap: wrap !important;
+  }
+
+  .winera-arcade-intro-section .winera-arcade-intro-actions {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+
+  .winera-arcade-intro-section button[style*="width: 190px"],
+  .winera-arcade-intro-section a[style*="width: 190px"] {
+    width: min(140px, 43vw) !important;
+    height: 56px !important;
+    font-size: 13px !important;
+  }
+
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-categories-section {
+    padding: 20px 14px 24px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: clip !important;
+  }
+
+  .winera-categories-section .winera-section-heading-container {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .winera-categories-section .winera-section-heading-h2 {
+    white-space: normal !important;
+    text-wrap: wrap !important;
+    font-size: 25px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+  }
+
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-commercial-section,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) section.winera-commercial-section {
+    padding: 24px 14px 20px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: clip !important;
+  }
+
+  .winera-commercial-section > div {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .winera-commercial-text-container {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .winera-commercial-text-container p {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .winera-commercial-point-title {
+    width: 100% !important;
+    max-width: 100% !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .winera-commercial-point-title h3 {
+    text-align: left !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    font-size: 17px !important;
+    line-height: 1.35 !important;
+    text-wrap: wrap !important;
+  }
+
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) section.winera-arcade-why-section,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-arcade-why-section {
+    padding: 20px 14px 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .winera-arcade-why-section .winera-arcade-why-h2,
+  .winera-arcade-why-section h2 {
+    font-size: 25px !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    text-wrap: wrap !important;
+    text-align: center !important;
+  }
+
+  .winera-arcade-why-section .winera-section-heading-container h2 span {
+    white-space: normal !important;
+    display: inline !important;
+    text-align: center !important;
+  }
+
+  .winera-why-us-mobile-slider {
+    max-width: 100% !important;
+    gap: 6px !important;
+  }
+
+  .winera-why-us-mobile-card {
+    max-width: 100% !important;
+    padding: 16px 14px !important;
+  }
+
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-arcade-specs-section,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) section.winera-arcade-specs-section {
+    padding: 20px 14px 16px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+  }
+
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) .winera-arcade-detail-section,
+  html:not(#_w1):not(#_w2):not(#_w3):not(#_w4) section.winera-arcade-detail-section {
+    padding: 20px 14px 36px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+  }
+
+  .winera-arcade-detail-section h2 {
+    font-size: 25px !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    text-wrap: wrap !important;
+    text-align: center !important;
+  }
+
+  .winera-spec-details-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  .winera-spec-detail-card-hover {
+    padding: 18px 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .winera-spec-detail-card-hover h3 {
+    justify-content: flex-start !important;
+    align-items: baseline !important;
+    text-align: left !important;
+    font-size: 1.05rem !important;
+    width: 100% !important;
+    text-wrap: wrap !important;
+  }
+
+  .winera-spec-detail-card-hover h3 span,
+  .winera-spec-detail-card-hover p {
+    text-align: left !important;
+  }
+
+  .winera-arcade-dim-container {
+    width: 100% !important;
+    gap: 6px !important;
+  }
+
+  .winera-arcade-dim-card {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    padding: 8px 4px !important;
+  }
+
+  .winera-arcade-cta-row button,
+  .winera-arcade-cta-row a {
+    min-width: 0 !important;
+    height: 46px !important;
+    font-size: 12.5px !important;
+  }
+}
+
+/* Desktop default: hide mobile comparison slider cards on desktop viewports */
+@media (min-width: 851px) {
+  .winera-lasertag-comparison-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 993px) {
+  .winera-bumpercar-comparison-mobile {
+    display: none !important;
+  }
 }

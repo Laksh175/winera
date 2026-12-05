@@ -29,6 +29,8 @@ const downloadButtonImg = "https://res.cloudinary.com/achfsmlm/image/upload/f_au
 const bumpercarMobileHeroBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345487/winera_uploads/euuvj5czlmbwfxazwcy8.png";
 import WhyChooseUsMobileSlider from '../components/WhyChooseUsMobileSlider';
 import MobileExpandableText from '../components/MobileExpandableText';
+import YellowStrokeLine from '../components/YellowStrokeLine';
+import CssGraphic from '../components/CssGraphic';
 
 const splitTextForMobilePreview = (text, charLimit = 130) => {
   if (!text || typeof text !== 'string') return { preview: text, expanded: null };
@@ -314,11 +316,6 @@ export default function BumperCar({ siteData }) {
         textAlign: 'center',
         color: '#ffffff'
       }}>
-        <img
-          src={heroBgImage}
-          alt={siteData?.bumpercarHero?.bgAlt || "Commercial Bumper Cars Manufacturer - Winera International"}
-          style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' }}
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           {/* Centered Single Line Heading: Home › Bumper Car */}
           <span className="winera-bumpercar-hero-h1" style={{
@@ -356,11 +353,9 @@ export default function BumperCar({ siteData }) {
           <div className="winera-bumpercar-supplier-text">
             {/* Section Title Header */}
             <div style={{ position: 'relative', display: 'block', marginBottom: '16px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                className="winera-yellow-stroke"
-                style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+                style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px' }}
               />
               <h1 style={{ fontFamily: "'Black Han Sans', sans-serif", fontSize: '35px', fontWeight: '400', fontStyle: 'normal', letterSpacing: '0px', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                 {renderTitleMarkup(
@@ -492,14 +487,12 @@ export default function BumperCar({ siteData }) {
         }}>
           {/* Top Title with Cyan Shield Badge */}
           <div className="winera-bumpercar-thrill-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '14px', marginBottom: '16px' }}>
-            <img
+            <CssGraphic
               src={bumperCarIcon}
-              alt=""
               className="winera-bumpercar-thrill-icon"
               style={{
                 width: '44px',
                 height: '44px',
-                objectFit: 'contain',
                 flexShrink: 0
               }}
             />
@@ -593,17 +586,11 @@ export default function BumperCar({ siteData }) {
           flexDirection: 'column',
           justifyContent: 'space-between'
         }}>
-          <img
-            src={siteData?.bumpercarSpecs?.bgUrl || bumpercarSpecsBg}
-            alt={siteData?.bumpercarSpecs?.bgAlt || "Bumper Car Commercial Setup Technical Specifications - Winera"}
-            style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0.001, pointerEvents: 'none' }}
-          />
           {/* Top Title: Technical Specifications */}
           <div className="winera-bumpercar-specs-title-box" style={{ position: 'relative', display: 'inline-block', marginBottom: '30px' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              style={{ display: 'block', width: '300px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+              style={{ display: 'block', width: '300px', height: '10px', marginBottom: '10px' }}
             />
             <h2 className="winera-bumpercar-specs-h2" style={{ fontSize: '35px', fontWeight: '900', color: '#ffffff', lineHeight: 1.15, margin: '0 0 24px 0' }}>
               {renderTitleMarkup(siteData?.bumpercarSpecs?.title, "*Technical* Specifications", "#ffcd00")}
@@ -701,11 +688,9 @@ export default function BumperCar({ siteData }) {
           <div className="winera-bumpercar-options-text">
             {/* Title */}
             <div style={{ position: 'relative', display: 'block', marginBottom: '12px', marginTop: '35px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                className="winera-yellow-stroke"
-                style={{ display: 'block', width: '65%', height: '9px', marginBottom: '10px', objectFit: 'fill' }}
+                style={{ display: 'block', width: '65%', height: '9px', marginBottom: '10px' }}
               />
               <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                 {renderTitleMarkup(siteData?.bumpercarOptions?.title, "Indoor Bumper Car<br/>Options *for Your Venue*", '#00a8ff')}
@@ -844,11 +829,9 @@ export default function BumperCar({ siteData }) {
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
           {/* Section Heading */}
           <div style={{ textAlign: 'center', marginBottom: '45px', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke"
-              style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+              style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px' }}
             />
             <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
               {renderTitleMarkup(siteData?.bumpercarComparison?.title, "*Quick Comparison* Table", '#00a8ff')}
@@ -1134,11 +1117,9 @@ export default function BumperCar({ siteData }) {
           <div className="winera-bumpercar-investment-text">
             {/* Yellow Top Brush Line & Title */}
             <div style={{ position: 'relative', display: 'block', marginBottom: '16px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                className="winera-yellow-stroke"
-                style={{ display: 'block', width: '80%', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+                style={{ display: 'block', width: '80%', height: '10px', marginBottom: '10px' }}
               />
               <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                 {renderTitleMarkup(siteData?.bumpercarInvestment?.title, "Is a Bumper Car Ride a <br/>Smart *Investment for <br/>Your Venue?*", '#00a8ff')}
@@ -1161,13 +1142,11 @@ export default function BumperCar({ siteData }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '24px' }}>
               {(siteData?.bumpercarInvestment?.bullets || defaultInvestmentBullets).map((bText, idx) => (
                 <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                  <img
+                  <CssGraphic
                     src={bumperCarIconPng}
-                    alt=""
                     style={{
                       width: '22px',
                       height: '22px',
-                      objectFit: 'contain',
                       flexShrink: 0,
                       marginTop: '3px',
                       marginLeft: 0,
@@ -1238,11 +1217,9 @@ export default function BumperCar({ siteData }) {
         <div style={{ maxWidth: '1140px', margin: '0 auto' }}>
           {/* Section Heading */}
           <div className="winera-bumpercar-whyus-heading" style={{ textAlign: 'center', marginBottom: '60px', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke"
-              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', objectFit: 'fill', margin: '0 auto 8px' }}
+              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', margin: '0 auto 8px' }}
             />
             <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
               {renderTitleMarkup(siteData?.bumpercarWhyChoose?.title, "Why Choose *Winera International*", '#00a8ff')}
@@ -1323,7 +1300,7 @@ export default function BumperCar({ siteData }) {
                             boxShadow: 'none'
                           }}>
                             {card.iconUrl ? (
-                              <img src={card.iconUrl} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+                              <CssGraphic src={card.iconUrl} style={{ width: '24px', height: '24px' }} />
                             ) : (
                               whyChooseIcons[cIdx % whyChooseIcons.length]
                             )}
@@ -1409,7 +1386,7 @@ export default function BumperCar({ siteData }) {
                               boxShadow: 'none'
                             }}>
                               {card.iconUrl ? (
-                                <img src={card.iconUrl} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+                                <CssGraphic src={card.iconUrl} style={{ width: '24px', height: '24px' }} />
                               ) : (
                                 whyChooseIcons[(topCards.length + bIdx) % whyChooseIcons.length]
                               )}
@@ -1440,7 +1417,7 @@ export default function BumperCar({ siteData }) {
                     items={cards}
                     renderIcon={(item, idx) =>
                       item.iconUrl ? (
-                        <img src={item.iconUrl} alt="" style={{ width: '22px', height: '22px', objectFit: 'contain' }} />
+                        <CssGraphic src={item.iconUrl} style={{ width: '22px', height: '22px' }} />
                       ) : (
                         whyChooseIcons[idx % whyChooseIcons.length]
                       )

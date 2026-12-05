@@ -123,21 +123,21 @@ export default function SectionHeading({
               ...accentStyle
             }} />
           ) : (
-            <img
+            <span
+              aria-hidden="true"
               className="winera-section-heading-accent"
-              src={yellowStrokeLine}
-              alt=""
-              width="350"
-              height="10"
               style={{
                 display: 'block',
                 width: accentWidth,
                 maxWidth: accentMaxWidth,
-                height: 'auto',
+                height: accentHeight || '10px',
                 maxHeight: accentHeight || '10px',
                 aspectRatio: '492 / 10',
                 margin: `0 0 ${accentMarginBottom} 0`,
-                objectFit: 'contain',
+                backgroundImage: `url(${yellowStrokeLine})`,
+                backgroundSize: '100% 100%',
+                backgroundRepeat: 'no-repeat',
+                backgroundPosition: 'center',
                 filter: accentFilter || 'none',
                 ...accentStyle
               }}
@@ -191,21 +191,21 @@ export default function SectionHeading({
             ...accentStyle
           }} />
         ) : (
-          <img
+          <span
+            aria-hidden="true"
             className="winera-section-heading-accent"
-            src={yellowStrokeLine}
-            alt=""
-            width="492"
-            height="10"
             style={{
               display: 'block',
               width: accentWidth,
               maxWidth: accentMaxWidth,
-              height: 'auto',
+              height: accentHeight || '10px',
               maxHeight: accentHeight || '10px',
               aspectRatio: '492 / 10',
               margin: isLeft ? `0 0 ${accentMarginBottom} 0` : `0 auto ${accentMarginBottom}`,
-              objectFit: 'contain',
+              backgroundImage: `url(${yellowStrokeLine})`,
+              backgroundSize: '100% 100%',
+              backgroundRepeat: 'no-repeat',
+              backgroundPosition: 'center',
               filter: accentFilter || 'none',
               ...accentStyle
             }}

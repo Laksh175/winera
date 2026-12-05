@@ -10,6 +10,8 @@ import FaqSection from '../components/FaqSection';
 import CtaBanner from '../components/CtaBanner';
 import MobileExpandableText from '../components/MobileExpandableText';
 import WhyChooseUsMobileSlider from '../components/WhyChooseUsMobileSlider';
+import YellowStrokeLine from '../components/YellowStrokeLine';
+import CssGraphic from '../components/CssGraphic';
 const arHeroBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345630/winera_uploads/jq7orz67ipny5xtqs9bb.png";
 const arHeroMobileBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345484/winera_uploads/cjhcvoxksmptc84yslh2.png";
 const arSupplierCollage = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345623/winera_uploads/jnv3jpypar3oyptok2ua.png";
@@ -122,11 +124,6 @@ export default function ArGames({ siteData }) {
         textAlign: 'center',
         color: '#ffffff'
       }}>
-        <img
-          src={heroBgImage}
-          alt={siteData?.arHero?.bgAlt || "AR Games Equipment Supplier & Interactive Solutions - Winera International"}
-          style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' }}
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           {/* Centered Single Line Heading: Home › AR Games */}
           <span className="winera-ar-hero-h1" style={{
@@ -163,10 +160,9 @@ export default function ArGames({ siteData }) {
           {/* Left Text Content Column */}
           <div className="winera-ar-supplier-text">
             <div style={{ position: 'relative', display: 'block', marginBottom: '16px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+                style={{ display: 'block', width: '320px', height: '10px', marginBottom: '10px' }}
               />
               <h1 style={{ fontFamily: "'Black Han Sans', sans-serif", fontSize: '35px', fontWeight: '400', fontStyle: 'normal', letterSpacing: '0px', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                 {renderTitleMarkup(siteData?.arIntro?.title, "*AR Games* Supplier<br/>in India", '#00a8ff')}
@@ -247,10 +243,9 @@ export default function ArGames({ siteData }) {
           {/* Right Text Column */}
           <div className="winera-ar-attractions-text">
             <div style={{ position: 'relative', display: 'block', marginBottom: '22px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                style={{ display: 'block', width: '300px', height: '10px', marginBottom: '12px', objectFit: 'fill' }}
+                style={{ display: 'block', width: '300px', height: '10px', marginBottom: '12px' }}
               />
               <h2 style={{
                 fontSize: '35px',
@@ -343,10 +338,9 @@ export default function ArGames({ siteData }) {
             {/* Left Content */}
             <div className="winera-ar-feature-col-text" style={{ textAlign: 'left' }}>
               <div className="winera-ar-feature-title" style={{ position: 'relative', display: 'block', marginBottom: '14px' }}>
-                <img
+                <YellowStrokeLine
                   src={yellowStrokeLine}
-                  alt=""
-                  style={{ display: 'block', width: '260px', height: '10px', marginBottom: '8px', objectFit: 'fill' }}
+                  style={{ display: 'block', width: '260px', height: '10px', marginBottom: '8px' }}
                 />
                 <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', margin: 0, lineHeight: 1.15 }}>
                   {renderTitleMarkup(siteData?.arFeatures?.f1Title, "*Exciting* Attractions", '#00a8ff')}
@@ -390,10 +384,9 @@ export default function ArGames({ siteData }) {
             {/* Right Content */}
             <div className="winera-ar-feature-col-text" style={{ textAlign: 'left' }}>
               <div className="winera-ar-feature-title" style={{ position: 'relative', display: 'block', marginBottom: '14px' }}>
-                <img
+                <YellowStrokeLine
                   src={yellowStrokeLine}
-                  alt=""
-                  style={{ display: 'block', width: '260px', height: '10px', marginBottom: '8px', objectFit: 'fill' }}
+                  style={{ display: 'block', width: '260px', height: '10px', marginBottom: '8px' }}
                 />
                 <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', margin: 0, lineHeight: 1.15 }}>
                   {renderTitleMarkup(siteData?.arFeatures?.f2Title, "High-Quality *Equipment*", '#00a8ff')}
@@ -419,10 +412,9 @@ export default function ArGames({ siteData }) {
             {/* Left Content */}
             <div className="winera-ar-feature-col-text" style={{ textAlign: 'left' }}>
               <div className="winera-ar-feature-title" style={{ position: 'relative', display: 'block', marginBottom: '14px' }}>
-                <img
+                <YellowStrokeLine
                   src={yellowStrokeLine}
-                  alt=""
-                  style={{ display: 'block', width: '280px', height: '10px', marginBottom: '8px', objectFit: 'fill' }}
+                  style={{ display: 'block', width: '280px', height: '10px', marginBottom: '8px' }}
                 />
                 <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', margin: 0, lineHeight: 1.15 }}>
                   {renderTitleMarkup(siteData?.arFeatures?.f3Title, "*Budget-Friendly AR*<br/>Entertainment Setup", '#00a8ff')}
@@ -464,10 +456,9 @@ export default function ArGames({ siteData }) {
         }}>
           {/* Centered Heading */}
           <div style={{ textAlign: 'center', marginBottom: '40px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              style={{ display: 'block', width: '320px', height: '10px', marginBottom: '14px', objectFit: 'fill' }}
+              style={{ display: 'block', width: '320px', height: '10px', marginBottom: '14px' }}
             />
             <h2 style={{
               fontSize: '35px',
@@ -556,11 +547,9 @@ export default function ArGames({ siteData }) {
         <div style={{ maxWidth: '1140px', margin: '0 auto' }}>
           {/* Section Heading */}
           <div style={{ textAlign: 'center', marginBottom: '60px', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke"
-              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', objectFit: 'fill', margin: '0 auto 8px' }}
+              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', margin: '0 auto 8px' }}
             />
             <h2 className="winera-ar-whyus-h2" style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
               {renderTitleMarkup(siteData?.arWhyUs?.title, "Why Choose *Winera International*", '#00a8ff')}
@@ -657,12 +646,12 @@ export default function ArGames({ siteData }) {
                             boxShadow: 'none'
                           }}>
                             {card.iconUrl ? (
-                              <img src={card.iconUrl} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+                              <CssGraphic src={card.iconUrl} style={{ width: '24px', height: '24px' }} />
                             ) : (
                               iconsList[cIdx % iconsList.length]
                             )}
                           </div>
-                          <h3 style={{ fontSize: '1.15rem', fontWeight: '500', color: '#0f172a', margin: '0 0 10px 0', whiteSpace: 'nowrap' }}>
+                          <h3 style={{ fontSize: '1.15rem', fontWeight: '500', color: '#0f172a', margin: '0 0 10px 0' }}>
                             {card.title}
                           </h3>
                           <p
@@ -738,12 +727,12 @@ export default function ArGames({ siteData }) {
                               boxShadow: 'none'
                             }}>
                               {card.iconUrl ? (
-                                <img src={card.iconUrl} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+                                <CssGraphic src={card.iconUrl} style={{ width: '24px', height: '24px' }} />
                               ) : (
                                 iconsList[(topCards.length + bIdx) % iconsList.length]
                               )}
                             </div>
-                            <h3 style={{ fontSize: '1.15rem', fontWeight: '500', color: '#0f172a', margin: '0 0 10px 0', whiteSpace: 'nowrap' }}>
+                            <h3 style={{ fontSize: '1.15rem', fontWeight: '500', color: '#0f172a', margin: '0 0 10px 0' }}>
                               {card.title}
                             </h3>
                             <p
@@ -763,7 +752,7 @@ export default function ArGames({ siteData }) {
                     items={cards}
                     renderIcon={(item, idx) =>
                       item.iconUrl ? (
-                        <img src={item.iconUrl} alt="" style={{ width: '22px', height: '22px', objectFit: 'contain' }} />
+                        <CssGraphic src={item.iconUrl} style={{ width: '22px', height: '22px' }} />
                       ) : (
                         iconsList[idx % iconsList.length]
                       )

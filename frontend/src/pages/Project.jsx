@@ -5,7 +5,9 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import SectionHeading from '../components/SectionHeading';
 import CtaBanner from '../components/CtaBanner';
+import SeoPagination from '../components/SeoPagination';
 import { fetchProjects } from '../services/api';
+import { useUrlPageParam, syncPaginationHeadTags } from '../utils/useUrlPageParam';
 import projectPageMobileBanner from '../assets/project-page-mobile-banner.png';
 
 const projectBanner = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345673/winera_uploads/jp7chlrldb0lxltyst5b.png";
@@ -17,7 +19,7 @@ const projectImage01 = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,
 const projectImage3 = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345677/winera_uploads/hifdo3jiuvbvu4cxkgq4.jpg";
 const projectImage4 = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345677/winera_uploads/nt4puaf87gc83fawddbc.jpg";
 const projectCtaBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345675/winera_uploads/jk3i8dno06b01dvjhwvi.png";
-import { ArrowRight, ChevronRight, ChevronLeft, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
 
 const resolveProjectImg = (proj) => {
   const url = proj?.img || proj?.imageUrl || proj?.imgUrl || '';
@@ -237,27 +239,24 @@ export default function Project({ siteData }) {
     ? projectList
     : projectList.filter(p => (p.category || "").toLowerCase().includes(activeCategory.toLowerCase()));
 
-  // Responsive initial load limit: 3 on mobile (<768px), 6 on desktop
-  const getInitialLimit = () => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      return 3;
-    }
-    return 6;
+  const PROJECTS_PER_PAGE = 9;
+  const [currentPage, setCurrentPage] = useUrlPageParam();
+  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE));
+  const validPage = Math.min(currentPage, totalPages);
+  const startIndex = (validPage - 1) * PROJECTS_PER_PAGE;
+  const visibleProjects = filteredProjects.slice(startIndex, startIndex + PROJECTS_PER_PAGE);
+
+  const getPageHref = (pageNum) => (pageNum <= 1 ? '/project' : `/project?page=${pageNum}`);
+
+  const handlePageChange = (targetPage) => {
+    const clamped = Math.max(1, Math.min(targetPage, totalPages));
+    setCurrentPage(clamped);
+    document.getElementById('project-list-section')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const [visibleCount, setVisibleCount] = useState(getInitialLimit);
-
-  // Reset visible projects count on category tab change
-  useEffect(() => {
-    setVisibleCount(getInitialLimit());
-  }, [activeCategory]);
-
-  const visibleProjects = filteredProjects.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredProjects.length;
-
-  const handleLoadMore = () => {
-    const step = typeof window !== 'undefined' && window.innerWidth < 768 ? 3 : 6;
-    setVisibleCount(prev => prev + step);
+  const handleCategorySelect = (cat) => {
+    setActiveCategory(cat);
+    setCurrentPage(1);
   };
 
   const categoryTabsRef = useRef(null);
@@ -292,11 +291,11 @@ export default function Project({ siteData }) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
 
+  useEffect(() => {
     const pageTitle = seoData.pageTitle || seoData.title || "Our Projects | Game Zones & Play Destinations | Winera International";
     const metaDesc = seoData.metaDescription || "Explore Winera International's completed game zone, bowling alley, soft play, and VR projects across India. Planned, designed, and delivered turnkey.";
-
-    document.title = pageTitle;
 
     let metaDesc_el = document.querySelector('meta[name="description"]');
     if (!metaDesc_el) {
@@ -305,7 +304,14 @@ export default function Project({ siteData }) {
       document.head.appendChild(metaDesc_el);
     }
     metaDesc_el.setAttribute('content', metaDesc);
-  }, [seoData]);
+
+    return syncPaginationHeadTags({
+      validPage,
+      totalPages,
+      getPageHref,
+      baseTitle: pageTitle,
+    });
+  }, [seoData, validPage, totalPages]);
 
   return (
     <div style={{ fontFamily: "'Open Sans', sans-serif", color: '#0f172a', background: '#F5F5F9', minHeight: '100vh', overflowX: 'hidden' }}>
@@ -329,14 +335,6 @@ export default function Project({ siteData }) {
         color: '#ffffff',
         overflow: 'hidden'
       }}>
-        {/* SEO crawler discoverable image with alt text */}
-        <img
-          src={isPhone ? mobileBannerImg : bannerImg}
-          alt={isPhone ? (heroData.mobileBgAlt || heroData.bannerImgAlt || heroData.bgAlt || "Commercial Game Zone Projects Turnkey Setup - Winera International") : (heroData.bannerImgAlt || heroData.bgAlt || "Commercial Game Zone Projects Turnkey Setup - Winera International")}
-          style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 }}
-          loading="lazy"
-          decoding="async"
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           {/* Centered Breadcrumb: Home › Project */}
           <span className="winera-project-hero-h1" style={{
@@ -361,7 +359,7 @@ export default function Project({ siteData }) {
       </section>
 
       {/* 3. MAIN CATALOG & FILTER TABS SECTION */}
-      <section className="winera-project-main-section" style={{ padding: '70px 4vw 35px', maxWidth: '1240px', margin: '0 auto' }}>
+      <section id="project-list-section" className="winera-project-main-section" style={{ padding: '70px 4vw 35px', maxWidth: '1240px', margin: '0 auto' }}>
         {/* Title: Crafting India's Best Play Destinations */}
         <div className="winera-project-heading-wrapper">
           <SectionHeading as="h1" marginBottom="45px" accentWidth="220px" accentMaxWidth="260px">
@@ -406,7 +404,7 @@ export default function Project({ siteData }) {
                 <button
                   key={idx}
                   ref={(el) => { categoryBtnRefs.current[cat] = el; }}
-                  onClick={() => setActiveCategory(cat)}
+                  onClick={() => handleCategorySelect(cat)}
                   style={{
                     padding: '8px 24px',
                     borderRadius: '20px',
@@ -435,7 +433,7 @@ export default function Project({ siteData }) {
               const currentIdx = categoriesList.indexOf(activeCategory);
               const nextIdx = (currentIdx + 1) % categoriesList.length;
               const nextCat = categoriesList[nextIdx];
-              setActiveCategory(nextCat);
+              handleCategorySelect(nextCat);
             }}
             aria-label="Next Category"
             style={{
@@ -463,10 +461,11 @@ export default function Project({ siteData }) {
 
         {/* PROJECTS CARDS GRID (3 COLUMNS) */}
         <motion.div
+          key={`${activeCategory}-${validPage}`}
           layout
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
             gap: '30px'
           }}
         >
@@ -583,21 +582,17 @@ export default function Project({ siteData }) {
           </AnimatePresence>
         </motion.div>
 
-        {/* Load More Button */}
-        {hasMore && (
-          <div style={{ textAlign: 'center', marginTop: '45px' }}>
-            <div className="winera-cyan-cta-wrapper winera-cyan-cta-wrapper-sm" style={{ display: 'inline-block' }}>
-              <button
-                onClick={handleLoadMore}
-                className="winera-cyan-cta-btn winera-cyan-cta-btn-sm"
-                style={{ cursor: 'pointer', border: 'none' }}
-              >
-                <span>Load More Projects</span>
-                <ChevronDown style={{ width: '18px', height: '18px', strokeWidth: 2.5 }} />
-              </button>
-            </div>
-          </div>
-        )}
+        {/* ── SEO NUMBERED PAGINATION (?page=2, crawlable <a href> links) ── */}
+        <SeoPagination
+          currentPage={validPage}
+          totalPages={totalPages}
+          totalItems={filteredProjects.length}
+          itemLabel="Projects"
+          ariaLabel="Project pagination"
+          getPageHref={getPageHref}
+          onPageChange={handlePageChange}
+          isPhone={isPhone}
+        />
       </section>
 
       {/* 3. CTA BANNER SECTION */}

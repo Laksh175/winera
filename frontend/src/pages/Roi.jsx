@@ -23,6 +23,7 @@ const ctaMainBanner = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q
 const yellowStrokeLine = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345696/winera_uploads/kllqvzchxecftuxi6zdn.png";
 import TestimonialsSection from '../components/TestimonialsSection';
 import MotionCardFlip from '../components/MotionCardFlip';
+import YellowStrokeLine from '../components/YellowStrokeLine';
 import { sanitizeAndFormatHtml } from './BlogDetail';
 
 const getValidImageUrl = (url, fallback) => {
@@ -262,11 +263,6 @@ export default function Roi({ siteData }) {
         color: '#ffffff',
         overflow: 'hidden'
       }}>
-        <img
-          src={isPhone ? getValidImageUrl(roiHero.mobileBgUrl, gameZoneMobileBanner) : getValidImageUrl(roiHero.bgUrl, roiBgImage)}
-          alt={isPhone ? (roiHero?.mobileBgAlt || roiHero?.bgAlt || "ROI Consultation for Commercial Game Zone - Winera International") : (roiHero?.bgAlt || "ROI Consultation for Commercial Game Zone - Winera International")}
-          style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' }}
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           <span className="winera-roi-hero-h1" style={{
             fontSize: isPhone ? '1.15rem' : '21px',
@@ -312,11 +308,10 @@ export default function Roi({ siteData }) {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="winera-roi-intro-text"
             >
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
                 className="winera-roi-intro-stroke"
-                style={{ display: 'block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '14px', objectFit: 'fill' }}
+                style={{ display: 'block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '14px' }}
               />
               <h1 className="winera-roi-intro-h2" style={{
                 fontFamily: "'Black Han Sans', sans-serif",
@@ -426,10 +421,9 @@ export default function Roi({ siteData }) {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="winera-roi-pain-text"
             >
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                style={{ display: 'block', maxWidth: '100%', width: '240px', height: '8px', marginBottom: '14px', objectFit: 'fill' }}
+                style={{ display: 'block', maxWidth: '100%', width: '240px', height: '8px', marginBottom: '14px' }}
               />
               <h2 className="winera-roi-pain-h2" style={{
                 fontSize: '35px',
@@ -559,10 +553,9 @@ export default function Roi({ siteData }) {
         <div style={{ maxWidth: '1240px', margin: '0 auto', textAlign: 'center' }}>
           {/* Yellow Stroke + Title */}
           <div style={{ marginBottom: '20px' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              style={{ display: 'inline-block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '10px', objectFit: 'fill' }}
+              style={{ display: 'inline-block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '10px' }}
             />
             <h2 style={{
               fontSize: '35px',
@@ -927,10 +920,9 @@ export default function Roi({ siteData }) {
         <div style={{ maxWidth: '1240px', margin: '0 auto', textAlign: 'center' }}>
           {/* Yellow Stroke + Title */}
           <div style={{ marginBottom: '30px' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              style={{ display: 'inline-block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '2px', objectFit: 'fill' }}
+              style={{ display: 'inline-block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '2px' }}
             />
             <h2 style={{
               fontSize: '35px',
@@ -1194,10 +1186,9 @@ export default function Roi({ siteData }) {
               className="winera-roi-get-content"
               style={{ paddingLeft: '20px' }}
             >
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                style={{ display: 'block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '14px', objectFit: 'fill' }}
+                style={{ display: 'block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '14px' }}
               />
               <h2 className="winera-roi-get-h2" style={{
                 fontSize: '35px',
@@ -1244,10 +1235,9 @@ export default function Roi({ siteData }) {
         <div style={{ maxWidth: '1240px', margin: '0 auto', textAlign: 'center' }}>
           {/* Title Header */}
           <div style={{ marginBottom: '30px' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              style={{ display: 'inline-block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '2px', objectFit: 'fill' }}
+              style={{ display: 'inline-block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '2px' }}
             />
             <h2 style={{
               fontSize: '35px',

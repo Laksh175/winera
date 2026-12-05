@@ -537,14 +537,16 @@ export default function TestimonialsSection({
 
               {/* Bottom: Founder / Client Profile Row */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                <img
-                  src={currentItem.founderImage || currentItem.img || testiOwner}
-                  alt={currentItem.founderImgAlt || currentItem.imgAlt || currentItem.gameZoneName || currentItem.name || "Client Review"}
+                <div
+                  aria-hidden="true"
                   style={{
                     width: '48px',
                     height: '48px',
                     borderRadius: '50%',
-                    objectFit: 'cover'
+                    flexShrink: 0,
+                    backgroundImage: `url("${currentItem.founderImage || currentItem.img || testiOwner}"), url("${testiOwner}")`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center'
                   }}
                 />
                 <div>
@@ -590,22 +592,19 @@ export default function TestimonialsSection({
                   position: 'relative',
                   background: '#0f172a'
                 }}>
-                  <img
-                    src={videoThumbnail}
-                    alt={currentItem.videoImgAlt || `${currentItem.gameZoneName || currentItem.name || 'Client'} - Video Review`}
+                  <div
+                    aria-hidden="true"
                     style={{
                       width: '100%',
                       height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: 'center',
                       position: 'absolute',
                       inset: 0,
+                      backgroundImage: videoThumbnail.includes('sddefault')
+                        ? `url("${videoThumbnail}"), url("${videoThumbnail.replace('sddefault.jpg', 'hqdefault.jpg')}"), url("${testiOwner}")`
+                        : `url("${videoThumbnail}"), url("${testiOwner}")`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
                       transform: (videoThumbnail.includes('youtube') || videoThumbnail.includes('sddefault') || videoThumbnail.includes('hqdefault')) ? 'scale(1.35)' : 'scale(1.02)'
-                    }}
-                    onError={(e) => {
-                      if (e.target.src.includes('sddefault')) {
-                        e.target.src = e.target.src.replace('sddefault.jpg', 'hqdefault.jpg');
-                      }
                     }}
                   />
                   {isValidVideoUrl(activeVideoUrl) && (
@@ -768,15 +767,16 @@ export default function TestimonialsSection({
 
               {/* Profile */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                <img
-                  src={currentItem.founderImage || currentItem.img || testiOwner}
-                  alt={currentItem.founderImgAlt || currentItem.imgAlt || currentItem.gameZoneName || currentItem.name || "Client Review"}
+                <div
+                  aria-hidden="true"
                   style={{
                     width: '46px',
                     height: '46px',
                     borderRadius: '50%',
-                    objectFit: 'cover',
-                    flexShrink: 0
+                    flexShrink: 0,
+                    backgroundImage: `url("${currentItem.founderImage || currentItem.img || testiOwner}"), url("${testiOwner}")`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center'
                   }}
                 />
                 <div>
@@ -811,22 +811,19 @@ export default function TestimonialsSection({
                 background: '#000',
                 aspectRatio: '16/10'
               }}>
-                <img
-                  src={videoThumbnail}
-                  alt={currentItem.videoImgAlt || `${currentItem.gameZoneName || currentItem.name || 'Client'} - Video Review`}
+                <div
+                  aria-hidden="true"
                   style={{
                     width: '100%',
                     height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: 'center',
                     position: 'absolute',
                     inset: 0,
+                    backgroundImage: videoThumbnail.includes('sddefault')
+                      ? `url("${videoThumbnail}"), url("${videoThumbnail.replace('sddefault.jpg', 'hqdefault.jpg')}"), url("${testiOwner}")`
+                      : `url("${videoThumbnail}"), url("${testiOwner}")`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
                     transform: (videoThumbnail.includes('youtube') || videoThumbnail.includes('sddefault') || videoThumbnail.includes('hqdefault')) ? 'scale(1.35)' : 'scale(1.02)'
-                  }}
-                  onError={(e) => {
-                    if (e.target.src.includes('sddefault')) {
-                      e.target.src = e.target.src.replace('sddefault.jpg', 'hqdefault.jpg');
-                    }
                   }}
                 />
                 {isValidVideoUrl(currentItem.youtubeVideoUrl) && (

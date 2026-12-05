@@ -865,14 +865,6 @@ export default function ProjectDetail({ siteData }) {
         color: '#ffffff',
         overflow: 'hidden'
       }}>
-        {/* SEO crawler discoverable image with alt text */}
-        <img
-          src={isPhone ? mobileBannerImg : bannerImg}
-          alt={isPhone ? (heroData.mobileBgAlt || heroData.bannerImgAlt || heroData.bgAlt || `${currentProject?.name || 'Commercial Game Zone Project'} - Winera International`) : (heroData.bannerImgAlt || heroData.bgAlt || `${currentProject?.name || 'Commercial Game Zone Project'} - Winera International`)}
-          style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 }}
-          loading="lazy"
-          decoding="async"
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           {/* Breadcrumb: Home › Project › Name */}
           <span className="winera-project-hero-h1" style={{
@@ -909,10 +901,19 @@ export default function ProjectDetail({ siteData }) {
         }}>
           {/* Content Side */}
           <div className="winera-project-block-text">
-            <img
-              src={strokeImg}
-              alt=""
-              style={{ display: 'block', maxWidth: '100%', width: '300px', height: '8px', marginBottom: '12px', objectFit: 'fill' }}
+            <span
+              aria-hidden="true"
+              className="winera-section-heading-accent"
+              style={{
+                display: 'block',
+                maxWidth: '100%',
+                width: '300px',
+                height: '8px',
+                marginBottom: '12px',
+                backgroundImage: `url(${strokeImg})`,
+                backgroundSize: '100% 100%',
+                backgroundRepeat: 'no-repeat'
+              }}
             />
 
             <h1 style={{
@@ -1019,10 +1020,19 @@ export default function ProjectDetail({ siteData }) {
           justifyContent: 'center'
         }}>
           <div style={{ marginBottom: '20px' }}>
-            <img
-              src={strokeImg}
-              alt=""
-              style={{ display: 'block', maxWidth: '100%', width: '240px', height: '8px', marginBottom: '10px', objectFit: 'fill' }}
+            <span
+              aria-hidden="true"
+              className="winera-section-heading-accent"
+              style={{
+                display: 'block',
+                maxWidth: '100%',
+                width: '240px',
+                height: '8px',
+                marginBottom: '10px',
+                backgroundImage: `url(${strokeImg})`,
+                backgroundSize: '100% 100%',
+                backgroundRepeat: 'no-repeat'
+              }}
             />
             <h2 style={{
               fontSize: '35px',
@@ -1074,10 +1084,19 @@ export default function ProjectDetail({ siteData }) {
       {/* 4. WHAT THE CLIENT WANTED BLOCK */}
       <section className="winera-project-client-section" style={{ padding: '30px 4vw 20px', maxWidth: '1240px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <img
-            src={strokeImg}
-            alt=""
-            style={{ display: 'inline-block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '8px', objectFit: 'fill' }}
+          <span
+            aria-hidden="true"
+            className="winera-section-heading-accent"
+            style={{
+              display: 'inline-block',
+              maxWidth: '100%',
+              width: '280px',
+              height: '8px',
+              margin: '0 auto 8px',
+              backgroundImage: `url(${strokeImg})`,
+              backgroundSize: '100% 100%',
+              backgroundRepeat: 'no-repeat'
+            }}
           />
           <h2 style={{
             fontSize: '35px',
@@ -1152,10 +1171,19 @@ export default function ProjectDetail({ siteData }) {
       {/* 5. WHAT SOLUTION WE PROVIDE BLOCK */}
       <section className="winera-project-solution-section" style={{ padding: '20px 4vw 50px', maxWidth: '1240px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <img
-            src={strokeImg}
-            alt=""
-            style={{ display: 'inline-block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '8px', objectFit: 'fill' }}
+          <span
+            aria-hidden="true"
+            className="winera-section-heading-accent"
+            style={{
+              display: 'inline-block',
+              maxWidth: '100%',
+              width: '280px',
+              height: '8px',
+              margin: '0 auto 8px',
+              backgroundImage: `url(${strokeImg})`,
+              backgroundSize: '100% 100%',
+              backgroundRepeat: 'no-repeat'
+            }}
           />
           <h2 style={{
             fontSize: '35px',
@@ -1277,10 +1305,19 @@ export default function ProjectDetail({ siteData }) {
             transition={{ duration: 0.55 }}
             style={{ marginBottom: '45px' }}
           >
-            <img
-              src={strokeImg}
-              alt=""
-              style={{ display: 'inline-block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '8px', objectFit: 'fill' }}
+            <span
+              aria-hidden="true"
+              className="winera-section-heading-accent"
+              style={{
+                display: 'inline-block',
+                maxWidth: '100%',
+                width: '280px',
+                height: '8px',
+                margin: '0 auto 8px',
+                backgroundImage: `url(${strokeImg})`,
+                backgroundSize: '100% 100%',
+                backgroundRepeat: 'no-repeat'
+              }}
             />
             <h2 style={{ fontSize: '42px', fontWeight: '900', color: '#0f172a', margin: 0, lineHeight: 1.15 }}>
               <span style={{ color: '#00a8ff' }}>{galleryTitleCyan}</span>

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import CtaBanner from '../components/CtaBanner';
+import YellowStrokeLine from '../components/YellowStrokeLine';
 const arcadegame1Bg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345630/winera_uploads/uxyfn86dept4hu7geyyq.png";
 const arcadegamesImg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345630/winera_uploads/bwrkmv2tzczs7ciayqn5.png";
 const bikeArcade = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345630/winera_uploads/schxkoaxrvkg5cdfqatw.jpg";
@@ -1309,19 +1310,16 @@ export default function ArcadeGameDetail({ siteData }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', paddingLeft: '8px' }} className="winera-arcade-details-col">
                 {/* Title Box containing Yellow Stroke & Heading with tight spacing */}
                 <div className="winera-arcade-title-box" style={{ display: 'flex', flexDirection: 'column', width: '100%', margin: 0, padding: 0 }}>
-                  <img
+                  <YellowStrokeLine
                     src={yellowBrushAccent}
-                    alt=""
-                    className="winera-yellow-stroke winera-arcade-detail-stroke"
+                    className="winera-arcade-detail-stroke"
                     style={{
                       width: '210px',
                       maxWidth: '85%',
                       height: '10px',
-                      objectFit: 'fill',
                       marginBottom: '4px',
                       marginLeft: 0,
-                      marginRight: 'auto',
-                      display: 'block'
+                      marginRight: 'auto'
                     }}
                   />
 
@@ -1575,20 +1573,16 @@ export default function ArcadeGameDetail({ siteData }) {
           <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
             {/* Section Header with Yellow Brush Accent Line */}
             <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowBrushAccent}
-                alt=""
-                className="winera-yellow-stroke"
                 style={{
                   width: '240px',
                   maxWidth: '85%',
                   height: 'auto',
                   aspectRatio: '492 / 10',
-                  objectFit: 'contain',
                   marginBottom: '8px',
                   marginLeft: 'auto',
-                  marginRight: 'auto',
-                  display: 'block'
+                  marginRight: 'auto'
                 }}
               />
               <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', margin: 0, lineHeight: 1.2 }}>

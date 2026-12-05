@@ -307,7 +307,7 @@ export default function ProjectsMarqueeSection({
             gap: '30px',
             flexWrap: 'wrap'
           }}>
-            <div className="winera-projects-marquee-header-left" style={{ flex: '1 1 580px', minWidth: '300px' }}>
+            <div className="winera-projects-marquee-header-left" style={{ flex: '1 1 580px', minWidth: 'min(100%, 300px)' }}>
               <SectionHeading align="left" marginBottom="0" accentWidth={accentWidth} accentMaxWidth={accentMaxWidth} accentHeight={accentHeight} accentMarginBottom={accentMarginBottom} accentAlign={accentAlign}>
                 {typeof title === 'string' ? (
                   (() => {
@@ -389,8 +389,10 @@ export default function ProjectsMarqueeSection({
               willChange: 'transform'
             }}
           >
-            {[...Array(2)].map((_, setIdx) => (
-              <div key={setIdx} style={{ display: 'flex', alignItems: 'center', gap: '14px', paddingRight: '14px' }}>
+            {[...Array(2)].map((_, setIdx) => {
+              const isCloneSet = setIdx > 0;
+              return (
+              <div key={setIdx} aria-hidden={isCloneSet || undefined} style={{ display: 'flex', alignItems: 'center', gap: '14px', paddingRight: '14px' }}>
                 {items.map((proj, idx) => {
                   const matchedCmsItem = Array.isArray(siteData?.projectItems)
                     ? siteData.projectItems.find(p => {
@@ -432,45 +434,33 @@ export default function ProjectsMarqueeSection({
                     return finalImgSrc;
                   })();
 
-                  return (
-                    <a
-                      key={idx}
-                      href={href}
-                      onClick={handleCardClick}
-                      draggable="false"
-                      style={{
-                        width: '325px',
-                        height: '325px',
-                        borderRadius: '24px',
-                        overflow: 'hidden',
-                        position: 'relative',
-                        boxShadow: '0 10px 25px rgba(0,0,0,0.12)',
-                        background: '#0f172a',
-                        cursor: isGrabbing ? 'grabbing' : 'pointer',
-                        flexShrink: 0,
-                        textDecoration: 'none',
-                        display: 'block',
-                        userSelect: 'none'
-                      }}
-                    >
-                      <img
-                        src={optimizedProjectSrc}
-                        alt={proj.imgAlt || matchedCmsItem?.imgAlt || `${proj.name || proj.title || "Commercial Game Zone Setup"} - Winera International`}
-                        loading="lazy"
-                        decoding="async"
-                        draggable="false"
-                        width="325"
-                        height="325"
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = projHulaboo;
-                        }}
+                  const cardStyle = {
+                    width: '325px',
+                    height: '325px',
+                    borderRadius: '24px',
+                    overflow: 'hidden',
+                    position: 'relative',
+                    boxShadow: '0 10px 25px rgba(0,0,0,0.12)',
+                    background: '#0f172a',
+                    cursor: isGrabbing ? 'grabbing' : 'pointer',
+                    flexShrink: 0,
+                    textDecoration: 'none',
+                    display: 'block',
+                    userSelect: 'none'
+                  };
+
+                  const cardContent = (
+                    <>
+                      <div
+                        aria-hidden="true"
                         style={{
                           position: 'absolute',
                           inset: 0,
                           width: '100%',
                           height: '100%',
-                          objectFit: 'cover',
+                          backgroundImage: `url("${optimizedProjectSrc}"), url("${projHulaboo}")`,
+                          backgroundSize: 'cover',
+                          backgroundPosition: 'center',
                           zIndex: 0,
                           pointerEvents: 'none',
                           userSelect: 'none'
@@ -488,9 +478,15 @@ export default function ProjectsMarqueeSection({
                         pointerEvents: 'none'
                       }}>
                         <div style={{ textAlign: 'left' }}>
-                          <h3 style={{ fontSize: '1.05rem', fontWeight: '700', color: '#ffffff', margin: 0, textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
-                            {proj.name || proj.title}
-                          </h3>
+                          {isCloneSet ? (
+                            <span style={{ display: 'block', fontSize: '1.05rem', fontWeight: '700', color: '#ffffff', margin: 0, textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
+                              {proj.name || proj.title}
+                            </span>
+                          ) : (
+                            <h3 style={{ fontSize: '1.05rem', fontWeight: '700', color: '#ffffff', margin: 0, textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>
+                              {proj.name || proj.title}
+                            </h3>
+                          )}
                           <p className="winera-project-marquee-city" style={{ fontSize: '13.5px', color: '#e2e8f0', fontWeight: '500', margin: '2px 0 0 0', textTransform: 'capitalize' }}>
                             {proj.city || proj.location}
                           </p>
@@ -503,11 +499,42 @@ export default function ProjectsMarqueeSection({
                           </svg>
                         </div>
                       </div>
+                    </>
+                  );
+
+                  if (isCloneSet) {
+                    return (
+                      <div
+                        key={idx}
+                        role="presentation"
+                        onClick={(e) => {
+                          handleCardClick(e);
+                          if (!hasMovedRef.current && typeof window !== 'undefined') {
+                            window.location.href = href;
+                          }
+                        }}
+                        style={cardStyle}
+                      >
+                        {cardContent}
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <a
+                      key={idx}
+                      href={href}
+                      onClick={handleCardClick}
+                      draggable="false"
+                      style={cardStyle}
+                    >
+                      {cardContent}
                     </a>
                   );
                 })}
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

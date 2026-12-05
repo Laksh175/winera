@@ -667,6 +667,7 @@ export default function BlogDetail({ siteData }) {
   const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
   const [apiBlog, setApiBlog] = useState(null);
   const [blogLookupDone, setBlogLookupDone] = useState(false);
+  const [blogConfirmedNotFound, setBlogConfirmedNotFound] = useState(false);
   const [dynamicBlogPosts, setDynamicBlogPosts] = useState(() => {
     try {
       const cached = sessionStorage.getItem('winera_dynamic_blogs');
@@ -679,15 +680,25 @@ export default function BlogDetail({ siteData }) {
   useEffect(() => {
     let isMounted = true;
     setBlogLookupDone(false);
+    setBlogConfirmedNotFound(false);
     setApiBlog(null);
     if (id) {
       fetchBlogBySlug(id)
         .then(res => {
-          if (isMounted && (res?.blog || res?.post)) {
+          if (!isMounted) return;
+          if (res?.blog || res?.post) {
             setApiBlog(res.blog || res.post);
+            setBlogConfirmedNotFound(false);
+          } else if (res && res.success === false) {
+            setBlogConfirmedNotFound(true);
           }
         })
-        .catch(err => console.warn('Blog fetch by slug notice:', err))
+        .catch(err => {
+          console.warn('Blog fetch by slug notice:', err);
+          if (isMounted && err?.response?.status === 404) {
+            setBlogConfirmedNotFound(true);
+          }
+        })
         .finally(() => {
           if (isMounted) setBlogLookupDone(true);
         });
@@ -777,7 +788,7 @@ export default function BlogDetail({ siteData }) {
       })
     : [];
 
-  const isMissingBlog = Boolean(id && blogLookupDone && !post?.title && !post?.subtitle);
+  const isMissingBlog = Boolean(id && blogLookupDone && blogConfirmedNotFound && !post?.title && !post?.subtitle);
 
   useEffect(() => {
     if (!post?.title && !post?.subtitle) {
@@ -979,11 +990,6 @@ export default function BlogDetail({ siteData }) {
         color: '#ffffff',
         overflow: 'hidden'
       }}>
-        <img
-          src={isPhone ? mobileHeroBg : heroBg}
-          alt={isPhone ? (blogHero?.mobileBgAlt || blogHero?.bgAlt || "Winera International Game Zone & Entertainment Industry Blog") : (blogHero?.bgAlt || "Winera International Game Zone & Entertainment Industry Blog")}
-          style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' }}
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           <div className="winera-blog-hero-h1" style={{
             fontSize: '21px',

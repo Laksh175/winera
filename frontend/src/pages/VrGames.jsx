@@ -11,6 +11,8 @@ import MobileExpandableText from '../components/MobileExpandableText';
 import SectionHeading from '../components/SectionHeading';
 import WineraImage from '../components/WineraImage';
 import ArcadeSwipeCardDeck from '../components/ArcadeSwipeCardDeck';
+import YellowStrokeLine from '../components/YellowStrokeLine';
+import CssGraphic from '../components/CssGraphic';
 import { fetchVrGames } from '../services/api';
 import { sanitizeAndFormatHtml } from './BlogDetail';
 import { useUrlPageParam } from '../utils/useUrlPageParam';
@@ -115,6 +117,9 @@ export default function VrGames({ siteData }) {
   const [activeCategory, setActiveCategory] = useState("All VR Games");
   const [expandedCat, setExpandedCat] = useState("All VR Games");
   const [isCatDropdownOpen, setIsCatDropdownOpen] = useState(false);
+  const [isSwipeDeckViewport, setIsSwipeDeckViewport] = useState(
+    typeof window !== 'undefined' ? window.innerWidth <= 850 : false
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useUrlPageParam();
   const [selectedSpecsProduct, setSelectedSpecsProduct] = useState(null);
@@ -130,6 +135,14 @@ export default function VrGames({ siteData }) {
       ? siteData.vrCategories.categoriesList
       : DEFAULT_VR_CATEGORIES
   );
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsSwipeDeckViewport(window.innerWidth <= 850);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -256,14 +269,6 @@ export default function VrGames({ siteData }) {
         textAlign: 'center',
         color: '#ffffff'
       }}>
-        {/* SEO crawler discoverable image with alt text */}
-        <img
-          src={heroBgImage}
-          alt={siteData?.vrHero?.bgAlt || "Virtual Reality VR Games Machines Setup - Winera International"}
-          style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 }}
-          loading="lazy"
-          decoding="async"
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           {/* Centered Single Line Heading: Home › VR Games */}
           <span className="winera-vr-hero-h1" style={{
@@ -315,11 +320,10 @@ export default function VrGames({ siteData }) {
           {/* Right Text Content Column */}
           <div className="winera-vr-supplier-text">
             <div style={{ position: 'relative', display: 'block', marginBottom: '16px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                className="winera-yellow-stroke winera-vr-intro-stroke"
-                style={{ display: 'block', width: '260px', maxWidth: '100%', height: '10px', marginBottom: '10px', objectFit: 'fill', margin: '0 0 10px 0' }}
+                className="winera-vr-intro-stroke"
+                style={{ display: 'block', width: '260px', maxWidth: '100%', height: '10px', marginBottom: '10px', margin: '0 0 10px 0' }}
               />
               <h1 style={{ fontFamily: "'Black Han Sans', sans-serif", fontSize: '35px', fontWeight: '400', fontStyle: 'normal', letterSpacing: '0px', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                 {renderTitleMarkup(siteData?.vrIntro?.title, "*VR Gaming Machine*<br/>supplier in India", '#00a8ff')}
@@ -371,11 +375,10 @@ export default function VrGames({ siteData }) {
           {/* Left Text Column */}
           <div className="winera-vr-attractions-text">
             <div style={{ position: 'relative', display: 'block', marginBottom: '22px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                className="winera-yellow-stroke winera-vr-attractions-stroke"
-                style={{ display: 'block', width: '300px', maxWidth: '100%', height: '10px', marginBottom: '10px', objectFit: 'fill', margin: '0 0 10px 0' }}
+                className="winera-vr-attractions-stroke"
+                style={{ display: 'block', width: '300px', maxWidth: '100%', height: '10px', marginBottom: '10px', margin: '0 0 10px 0' }}
               />
               <h2 style={{
                 fontSize: '35px',
@@ -847,8 +850,75 @@ export default function VrGames({ siteData }) {
                       </div>
                     </div>
 
-                    {/* Desktop Product Cards Grid */}
-                    {prodCards.length === 0 ? (
+                    {/* Product Cards: mount only active viewport representation */}
+                    {isSwipeDeckViewport ? (
+                      prodCards.length > 0 ? (
+                        <ArcadeSwipeCardDeck
+                          cards={prodCards.map(c => ({
+                            ...c,
+                            category: c.category || (activeCategory && activeCategory !== 'All VR Games' ? activeCategory : 'VR Game')
+                          }))}
+                          getCardSlug={getCardSlug}
+                        />
+                      ) : (
+                        <div style={{
+                          gridColumn: '1 / -1',
+                          background: 'linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%)',
+                          borderRadius: '24px',
+                          padding: '45px 24px',
+                          textAlign: 'center',
+                          border: '1.5px dashed #7dd3fc',
+                          width: '100%',
+                          boxSizing: 'border-box'
+                        }}>
+                          <Search style={{ width: '36px', height: '36px', color: '#38bdf8', margin: '0 auto 12px' }} />
+                          <h3 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#0f172a', margin: '0 0 8px' }}>
+                            {searchQuery ? `No VR machines found matching "${searchQuery}"` : `Custom ${activeCategory} Machines Available`}
+                          </h3>
+                          <p style={{ fontSize: '13.5px', color: '#64748b', maxWidth: '460px', margin: '0 auto 18px', lineHeight: 1.6 }}>
+                            {searchQuery ? `Try searching with another keyword or clear the search filter.` : `We manufacture and supply commercial-grade ${activeCategory} virtual reality machines customized for your space.`}
+                          </p>
+                          {searchQuery ? (
+                            <button
+                              onClick={() => { setSearchQuery(''); setCurrentPage(1); }}
+                              style={{
+                                background: '#38bdf8',
+                                color: '#ffffff',
+                                border: 'none',
+                                padding: '10px 22px',
+                                borderRadius: '12px',
+                                fontWeight: '800',
+                                cursor: 'pointer',
+                                fontSize: '14px'
+                              }}
+                            >
+                              Clear Search
+                            </button>
+                          ) : (
+                            <a
+                              href={`https://wa.me/919157873576?text=${encodeURIComponent(`Hello Winera International! I want to inquire about ${activeCategory} catalog and pricing.`)}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '8px',
+                                background: '#38bdf8',
+                                color: '#ffffff',
+                                padding: '11px 22px',
+                                borderRadius: '12px',
+                                fontSize: '14px',
+                                fontWeight: '700',
+                                textDecoration: 'none',
+                                boxShadow: '0 4px 14px rgba(56, 189, 248, 0.35)'
+                              }}
+                            >
+                              Request Catalog on WhatsApp
+                            </a>
+                          )}
+                        </div>
+                      )
+                    ) : prodCards.length === 0 ? (
                       <div style={{
                         gridColumn: '1 / -1',
                         background: 'linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%)',
@@ -986,17 +1056,6 @@ export default function VrGames({ siteData }) {
                           );
                         })}
                       </div>
-                    )}
-
-                    {/* Mobile Stacked Swipe Cards Deck (Interactive Animation) */}
-                    {prodCards.length > 0 && (
-                      <ArcadeSwipeCardDeck
-                        cards={prodCards.map(c => ({
-                          ...c,
-                          category: c.category || (activeCategory && activeCategory !== 'All VR Games' ? activeCategory : 'VR Game')
-                        }))}
-                        getCardSlug={getCardSlug}
-                      />
                     )}
                   </>
                 );
@@ -1438,11 +1497,9 @@ export default function VrGames({ siteData }) {
           {/* Left Text Column */}
           <div className="winera-vr-reliability-text" style={{ textAlign: 'left' }}>
             <div style={{ position: 'relative', display: 'block', marginBottom: '20px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                className="winera-yellow-stroke"
-                style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', objectFit: 'fill', margin: '0 auto 8px' }}
+                style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', margin: '0 auto 8px' }}
               />
               <h2 style={{
                 fontSize: '35px',
@@ -1549,11 +1606,9 @@ export default function VrGames({ siteData }) {
           {/* Left Content Column */}
           <div className="winera-vr-earn-text" style={{ padding: '24px 30px 24px 40px', textAlign: 'left', zIndex: 3 }}>
             <div style={{ position: 'relative', display: 'block', marginBottom: '12px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                className="winera-yellow-stroke"
-                style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', objectFit: 'fill', margin: '0 auto 8px' }}
+                style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', margin: '0 auto 8px' }}
               />
               <h2 style={{
                 fontSize: '35px',
@@ -1644,15 +1699,18 @@ export default function VrGames({ siteData }) {
               }}
             />
             {/* Yellow Wave Accent Stroke sitting along the curve */}
-            <img
+            <CssGraphic
               src={vrGameCurveImg}
-              alt=""
+              className="winera-vr-earn-curve"
+              display="block"
+              backgroundSize="100% 100%"
               style={{
                 position: 'absolute',
                 left: '2px',
                 top: '-2px',
                 height: '103%',
                 width: 'auto',
+                aspectRatio: '174 / 602',
                 zIndex: 2,
                 pointerEvents: 'none'
               }}
@@ -1666,11 +1724,9 @@ export default function VrGames({ siteData }) {
         <div style={{ maxWidth: '1140px', margin: '0 auto' }}>
           {/* Section Heading */}
           <div style={{ textAlign: 'center', marginBottom: '60px', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke"
-              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', objectFit: 'fill', margin: '0 auto 8px' }}
+              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', margin: '0 auto 8px' }}
             />
             <h2 className="winera-vr-whyus-h2" style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
               {renderTitleMarkup(siteData?.vrWhyUs?.title, "Why Choose *Winera International*", '#00a8ff')}
@@ -1765,7 +1821,7 @@ export default function VrGames({ siteData }) {
                             boxShadow: 'none'
                           }}>
                             {card.iconUrl ? (
-                              <img src={card.iconUrl} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+                              <CssGraphic src={card.iconUrl} style={{ width: '24px', height: '24px' }} />
                             ) : (
                               iconsList[cIdx % iconsList.length]
                             )}
@@ -1846,7 +1902,7 @@ export default function VrGames({ siteData }) {
                               boxShadow: 'none'
                             }}>
                               {card.iconUrl ? (
-                                <img src={card.iconUrl} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+                                <CssGraphic src={card.iconUrl} style={{ width: '24px', height: '24px' }} />
                               ) : (
                                 iconsList[(topCards.length + bIdx) % iconsList.length]
                               )}
@@ -1871,7 +1927,7 @@ export default function VrGames({ siteData }) {
                     items={cards}
                     renderIcon={(item, idx) =>
                       item.iconUrl ? (
-                        <img src={item.iconUrl} alt="" style={{ width: '22px', height: '22px', objectFit: 'contain' }} />
+                        <CssGraphic src={item.iconUrl} style={{ width: '22px', height: '22px' }} />
                       ) : (
                         iconsList[idx % iconsList.length]
                       )

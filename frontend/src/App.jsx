@@ -228,6 +228,7 @@ function GlobalCanonicalTag({ siteData }) {
 import { VideoModalProvider } from './context/VideoModalContext';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import GlobalSeoSchema from './components/GlobalSeoSchema';
+import ProjectInquiryPopup from './components/ProjectInquiryPopup';
 
 // Legacy Product URL 301 Permanent Redirect Handler
 // Safely redirects old URLs like /product/arcade-games/:slug or /product/vr-games/:slug to canonical /product/:slug
@@ -291,6 +292,7 @@ function AppRoutes({ siteData, loadData }) {
       <GlobalCanonicalTag siteData={siteData} />
       <GlobalSeoSchema />
       <WhatsAppFloat whatsAppUrl={siteData?.header?.whatsAppUrl} />
+      <ProjectInquiryPopup siteData={siteData} />
       <Suspense fallback={
         <div style={{
           minHeight: '100vh',

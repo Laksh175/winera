@@ -248,18 +248,9 @@ export default function RelatedProductsSection({
                 width: '100%',
                 '--related-index': relatedIndex
               }}>
-                {relatedCategories.map((item, idx) => (
-                  <a
-                    key={idx}
-                    href={item.link}
-                    className="winera-related-card"
-                    style={{
-                      textDecoration: 'none',
-                      display: 'block',
-                      flex: '0 0 calc(25% - 18px)',
-                      minWidth: '0'
-                    }}
-                  >
+                {relatedCategories.map((item, idx) => {
+                  const isCloneSlide = N > 0 && (idx < N || idx >= 2 * N);
+                  const innerCard = (
                     <div
                       style={{
                         height: '310px',
@@ -280,17 +271,16 @@ export default function RelatedProductsSection({
                         e.currentTarget.style.boxShadow = '0 15px 35px rgba(0,0,0,0.12)';
                       }}
                     >
-                      <img
-                        src={item.img}
-                        alt={item.imgAlt || `${item.title || 'Game Zone'} Commercial Equipment Setup - Winera International`}
-                        loading="lazy"
-                        decoding="async"
+                      <div
+                        aria-hidden="true"
                         style={{
                           position: 'absolute',
                           inset: 0,
                           width: '100%',
                           height: '100%',
-                          objectFit: 'cover',
+                          backgroundImage: `url("${item.img}")`,
+                          backgroundSize: 'cover',
+                          backgroundPosition: 'center',
                           zIndex: 0
                         }}
                       />
@@ -303,20 +293,38 @@ export default function RelatedProductsSection({
                         alignItems: 'flex-start',
                         justifyContent: 'space-between'
                       }}>
-                        <h3
-                        className="winera-related-card-title"
-                        style={{
-                          fontSize: '20px',
-                          fontWeight: '800',
-                          color: 'rgb(255, 255, 255)',
-                          textAlign: 'left',
-                          margin: '0px',
-                          lineHeight: 1.25,
-                          textShadow: 'white 0px 4px 15px'
-                        }}
-                      >
-                        {item.title}
-                      </h3>
+                        {isCloneSlide ? (
+                          <span
+                            className="winera-related-card-title"
+                            style={{
+                              fontSize: '20px',
+                              fontWeight: '800',
+                              color: 'rgb(255, 255, 255)',
+                              textAlign: 'left',
+                              margin: '0px',
+                              lineHeight: 1.25,
+                              textShadow: 'white 0px 4px 15px',
+                              display: 'block'
+                            }}
+                          >
+                            {item.title}
+                          </span>
+                        ) : (
+                          <h3
+                            className="winera-related-card-title"
+                            style={{
+                              fontSize: '20px',
+                              fontWeight: '800',
+                              color: 'rgb(255, 255, 255)',
+                              textAlign: 'left',
+                              margin: '0px',
+                              lineHeight: 1.25,
+                              textShadow: 'white 0px 4px 15px'
+                            }}
+                          >
+                            {item.title}
+                          </h3>
+                        )}
                         <div style={{
                           width: '34px',
                           height: '34px',
@@ -333,8 +341,47 @@ export default function RelatedProductsSection({
                         </div>
                       </div>
                     </div>
-                  </a>
-                ))}
+                  );
+
+                  if (isCloneSlide) {
+                    return (
+                      <div
+                        key={idx}
+                        aria-hidden="true"
+                        className="winera-related-card"
+                        onClick={() => {
+                          if (typeof window !== 'undefined' && item.link) {
+                            window.location.href = item.link;
+                          }
+                        }}
+                        style={{
+                          textDecoration: 'none',
+                          display: 'block',
+                          flex: '0 0 calc(25% - 18px)',
+                          minWidth: '0'
+                        }}
+                      >
+                        {innerCard}
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <a
+                      key={idx}
+                      href={item.link}
+                      className="winera-related-card"
+                      style={{
+                        textDecoration: 'none',
+                        display: 'block',
+                        flex: '0 0 calc(25% - 18px)',
+                        minWidth: '0'
+                      }}
+                    >
+                      {innerCard}
+                    </a>
+                  );
+                })}
               </div>
             </div>
 

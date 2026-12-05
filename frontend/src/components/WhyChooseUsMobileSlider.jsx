@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { sanitizeAndFormatHtml } from '../utils/sanitizeHtml';
+import CssGraphic from './CssGraphic';
 const homeLeftArrow = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345664/winera_uploads/c1v6ksephaop0pt9laxi.png";
 const homeRightArrow = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345665/winera_uploads/irelt5fskkf6fydyofmp.png";
 const homeRightSign = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345665/winera_uploads/bt1fgaurbhpkmfhczato.png";
@@ -57,7 +58,7 @@ export default function WhyChooseUsMobileSlider({ items = [], customIcon, render
     if (currentItem?.iconUrl) {
       return (
         <div className="winera-why-us-card-icon">
-          <img src={currentItem.iconUrl} alt="" />
+          <CssGraphic src={currentItem.iconUrl} style={{ width: '24px', height: '24px' }} />
         </div>
       );
     }
@@ -71,32 +72,28 @@ export default function WhyChooseUsMobileSlider({ items = [], customIcon, render
         );
       }
       return (
-        <img
+        <CssGraphic
           src={customIcon}
-          alt=""
           style={{
             width: '38px',
             height: '38px',
             minWidth: '38px',
             maxWidth: '38px',
-            flexShrink: 0,
-            objectFit: 'contain'
+            flexShrink: 0
           }}
         />
       );
     }
 
     return (
-      <img
+      <CssGraphic
         src={homeRightSign}
-        alt=""
         style={{
           width: '38px',
           height: '38px',
           minWidth: '38px',
           maxWidth: '38px',
-          flexShrink: 0,
-          objectFit: 'contain'
+          flexShrink: 0
         }}
       />
     );
@@ -119,11 +116,9 @@ export default function WhyChooseUsMobileSlider({ items = [], customIcon, render
             userSelect: 'none'
           }}
         >
-          <img
+          <CssGraphic
             src={homeLeftArrow}
-            alt="Previous"
-            draggable={false}
-            style={{ pointerEvents: 'none', userSelect: 'none', WebkitUserSelect: 'none' }}
+            style={{ width: '26px', height: '26px', pointerEvents: 'none', userSelect: 'none', WebkitUserSelect: 'none' }}
           />
         </button>
 
@@ -168,11 +163,9 @@ export default function WhyChooseUsMobileSlider({ items = [], customIcon, render
             userSelect: 'none'
           }}
         >
-          <img
+          <CssGraphic
             src={homeRightArrow}
-            alt="Next"
-            draggable={false}
-            style={{ pointerEvents: 'none', userSelect: 'none', WebkitUserSelect: 'none' }}
+            style={{ width: '26px', height: '26px', pointerEvents: 'none', userSelect: 'none', WebkitUserSelect: 'none' }}
           />
         </button>
       </div>

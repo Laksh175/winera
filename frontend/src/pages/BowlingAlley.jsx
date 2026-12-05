@@ -10,6 +10,8 @@ import RelatedProductsSection from '../components/RelatedProductsSection';
 import MobileExpandableText from '../components/MobileExpandableText';
 import BrochureModal, { openBrochure } from '../components/BrochureModal';
 import { sanitizeAndFormatHtml } from './BlogDetail';
+import YellowStrokeLine from '../components/YellowStrokeLine';
+import CssGraphic from '../components/CssGraphic';
 import { isValidVideoUrl } from '../utils/videoUtils';
 
 const wineraLogo = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345673/winera_uploads/dqjnjhybdtibqy4soznu.png";
@@ -305,11 +307,10 @@ export default function BowlingAlley({ siteData }) {
           <div className="winera-bowling-supplier-text" style={{ textAlign: 'left' }}>
             {/* Title with yellow stroke line accent */}
             <div style={{ position: 'relative', display: 'block', marginBottom: '16px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                className="winera-yellow-stroke winera-bowling-intro-stroke"
-                style={{ display: 'block', width: '280px', maxWidth: '75%', height: 'auto', maxHeight: '10px', aspectRatio: '492 / 10', marginBottom: '3px', objectFit: 'contain' }}
+                className="winera-bowling-intro-stroke"
+                style={{ display: 'block', width: '280px', maxWidth: '75%', height: 'auto', maxHeight: '10px', aspectRatio: '492 / 10', marginBottom: '3px' }}
               />
               <h1 style={{
                 fontFamily: "'Black Han Sans', sans-serif",
@@ -412,11 +413,10 @@ export default function BowlingAlley({ siteData }) {
         <div className="winera-bowling-premium-container" style={{ maxWidth: '1280px', margin: '0 auto' }}>
           {/* Section Title with Yellow Brush Accent Line in 1 Single Line */}
           <div className="winera-bowling-premium-title-box" style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '32px', textAlign: 'center', width: '100%' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke winera-bowling-premium-stroke"
-              style={{ display: 'block', width: '380px', height: '12px', marginBottom: '3px', objectFit: 'fill' }}
+              className="winera-bowling-premium-stroke"
+              style={{ display: 'block', width: '380px', height: '12px', marginBottom: '3px' }}
             />
             <h2 className="winera-bowling-premium-title" style={{
               fontSize: '35px',
@@ -508,11 +508,9 @@ export default function BowlingAlley({ siteData }) {
             {/* Left Content */}
             <div className="winera-bowling-types-text" style={{ paddingLeft: '15px', paddingRight: '15px' }}>
               <div style={{ position: 'relative', display: 'block', marginBottom: '14px' }}>
-                <img
+                <YellowStrokeLine
                   src={yellowStrokeLine}
-                  alt=""
-                  className="winera-yellow-stroke"
-                  style={{ display: 'block', width: '200px', height: '8px', marginBottom: '3px', objectFit: 'fill' }}
+                  style={{ display: 'block', width: '200px', height: '8px', marginBottom: '3px' }}
                 />
                 <h2 style={{ fontFamily: "'Black Han Sans', sans-serif", fontSize: '35px', fontWeight: '400', fontStyle: 'normal', color: '#0f172a', lineHeight: 1.2, letterSpacing: '0px', margin: 0 }}>
                   {(() => {
@@ -962,11 +960,9 @@ export default function BowlingAlley({ siteData }) {
             {/* Right Content */}
             <div className="winera-bowling-types-text">
               <div style={{ position: 'relative', display: 'block', marginBottom: '14px' }}>
-                <img
+                <YellowStrokeLine
                   src={yellowStrokeLine}
-                  alt=""
-                  className="winera-yellow-stroke"
-                  style={{ display: 'block', width: '200px', height: '8px', marginBottom: '3px', objectFit: 'fill' }}
+                  style={{ display: 'block', width: '200px', height: '8px', marginBottom: '3px' }}
                 />
                 <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                   {(() => {
@@ -1054,10 +1050,9 @@ export default function BowlingAlley({ siteData }) {
           {/* Left Column: 41% width, fitted content */}
           <div className="winera-bowling-roi-text" style={{ padding: '14px 15px', display: 'flex', flexDirection: 'column', justifyContent: 'center', textAlign: 'left', position: 'relative', zIndex: 2 }}>
             <div style={{ position: 'relative', display: 'block', marginBottom: '16px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                style={{ display: 'block', width: '320px', height: '14px', marginBottom: '3px', objectFit: 'fill' }}
+                style={{ display: 'block', width: '320px', height: '14px', marginBottom: '3px' }}
               />
               <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.1, margin: 0 }}>
                 {(() => {
@@ -1177,17 +1172,19 @@ export default function BowlingAlley({ siteData }) {
             overflow: 'hidden'
           }}>
             {/* Slanted Cyan Design Accent attached on left: bowlling-design.png */}
-            <img
+            <CssGraphic
               src={bowlingDesign}
-              alt=""
+              className="winera-bowling-roi-slant"
+              display="block"
+              backgroundSize="cover"
               style={{
                 position: 'absolute',
                 top: '-1px',
                 left: 0,
                 height: '100%',
                 width: 'auto',
+                aspectRatio: '198 / 508',
                 zIndex: 2,
-                objectFit: 'cover',
                 pointerEvents: 'none'
               }}
             />
@@ -1240,11 +1237,9 @@ export default function BowlingAlley({ siteData }) {
             {/* Right: Yellow brush accent + Single-line title + paragraphs */}
             <div className="winera-bowling-whyus-text" style={{ flex: 1, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               {/* Yellow brush accent line */}
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                className="winera-yellow-stroke"
-                style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '3px', objectFit: 'fill', margin: '0 auto 3px' }}
+                style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '3px', margin: '0 auto 3px' }}
               />
               {/* Single-line title */}
               <h2 style={{

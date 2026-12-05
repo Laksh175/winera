@@ -9,6 +9,7 @@ import CtaBanner from '../components/CtaBanner';
 import LeadCaptureModal from '../components/LeadCaptureModal';
 import MobileExpandableText from '../components/MobileExpandableText';
 import BrochureModal, { openBrochure } from '../components/BrochureModal';
+import YellowStrokeLine from '../components/YellowStrokeLine';
 import { sanitizeAndFormatHtml } from './BlogDetail';
 const trampolineParkBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345688/winera_uploads/nri2vtjcndonajowvvqw.png";
 const yellowStrokeLine = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345696/winera_uploads/kllqvzchxecftuxi6zdn.png";
@@ -349,11 +350,6 @@ export default function TrampolinePark({ siteData }) {
         textAlign: 'center',
         color: '#ffffff'
       }}>
-        <img
-          src={bgImage}
-          alt={isMobile ? (siteData?.trampolineHero?.mobileBgAlt || siteData?.trampolineHero?.bgAlt || "Commercial Trampoline Park Manufacturer & Setup - Winera International") : (siteData?.trampolineHero?.bgAlt || "Commercial Trampoline Park Manufacturer & Setup - Winera International")}
-          style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' }}
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           {/* Centered Breadcrumb Heading: Home > Trampoline Park */}
           <span className="winera-trampoline-hero-h1" style={{
@@ -405,10 +401,9 @@ export default function TrampolinePark({ siteData }) {
           <div className="winera-trampoline-intro-text" style={{ textAlign: 'left' }}>
             {/* Yellow Accent Stroke Line */}
             <div style={{ position: 'relative', display: 'block', marginBottom: '14px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                style={{ display: 'block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '12px', objectFit: 'fill', marginLeft: 0 }}
+                style={{ display: 'block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '12px', marginLeft: 0 }}
               />
               <h1 style={{ fontFamily: "'Black Han Sans', sans-serif", fontSize: '35px', fontWeight: '400', fontStyle: 'normal', letterSpacing: '0px', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                 {renderTitleMarkup(siteData?.trampolineIntro?.title, "Trampoline Park *Manufacturer in India*", '#00a8ff')}
@@ -464,10 +459,9 @@ export default function TrampolinePark({ siteData }) {
             {/* Center Content Column: Header + 4-Row Paragraph */}
             <div style={{ textAlign: 'center', maxWidth: '1200px', width: '100%', margin: '0 auto', paddingRight: '0px', paddingLeft: '0px' }}>
               {/* Yellow Accent Stroke Line */}
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                style={{ display: 'inline-block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '8px', objectFit: 'fill' }}
+                style={{ display: 'inline-block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '8px' }}
               />
               
               {/* H2 Title */}
@@ -593,19 +587,12 @@ export default function TrampolinePark({ siteData }) {
             overflow: 'hidden',
             boxShadow: '0 20px 50px rgba(0, 0, 0, 0.12)'
           }}>
-            <img
-              src={getValidImageUrl(siteData?.trampolineSpecs?.bgUrl || siteData?.trampolineSpecs?.imgUrl, trampolineImg3)}
-              alt={siteData?.trampolineSpecs?.bgAlt || "Commercial Trampoline Park Technical Specifications - Winera"}
-              style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0.001, pointerEvents: 'none' }}
-            />
             {/* Left Section Content: Title + White Table Card + Button */}
             <div style={{ maxWidth: '595px', width: '100%', zIndex: 2 }}>
               {/* Yellow Accent Stroke Line */}
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                className="winera-yellow-stroke"
-                style={{ display: 'block', maxWidth: '100%', width: '240px', height: '8px', marginBottom: '8px', objectFit: 'fill', marginLeft: 0 }}
+                style={{ display: 'block', maxWidth: '100%', width: '240px', height: '8px', marginBottom: '8px', marginLeft: 0 }}
               />
 
               {/* Title */}
@@ -730,9 +717,8 @@ export default function TrampolinePark({ siteData }) {
             {/* Header: Title + Subtitle */}
             <div className="winera-trampoline-inside-header" style={{ textAlign: 'center', maxWidth: '840px', margin: '0 auto 35px', position: 'relative' }}>
               <div style={{ display: 'inline-block', position: 'relative' }}>
-                <img
+                <YellowStrokeLine
                   src={yellowStrokeLine}
-                  alt=""
                   style={{
                     position: 'absolute',
                     top: '-20px',
@@ -741,7 +727,6 @@ export default function TrampolinePark({ siteData }) {
                     width: '420px',
                     maxWidth: '95%',
                     height: '8px',
-                    objectFit: 'fill',
                     pointerEvents: 'none',
                     zIndex: 1
                   }}
@@ -918,10 +903,9 @@ export default function TrampolinePark({ siteData }) {
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
           {/* Header */}
           <div className="winera-trampoline-roi-header" style={{ textAlign: 'center', maxWidth: '880px', margin: '0 auto 45px' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              style={{ display: 'inline-block', maxWidth: '95%', width: '480px', height: '8px', marginBottom: '8px', objectFit: 'fill' }}
+              style={{ display: 'inline-block', maxWidth: '95%', width: '480px', height: '8px', marginBottom: '8px' }}
             />
             <h2 className="winera-trampoline-roi-h2" style={{ fontSize: '35px', fontWeight: '900', color: '#091E2B', lineHeight: 1.18, margin: '0 0 14px 0' }}>
               {(() => {
@@ -1058,11 +1042,9 @@ export default function TrampolinePark({ siteData }) {
         <div style={{ maxWidth: '1180px', margin: '0 auto' }}>
           {/* Header (Single Line Title & Reduced Top Spacing) */}
           <div style={{ textAlign: 'center', margin: '0 auto 35px', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke"
-              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', objectFit: 'fill', margin: '0 auto 8px' }}
+              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', margin: '0 auto 8px' }}
             />
             <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }} className="winera-why-h2">
               {renderTitleMarkup(siteData?.trampolineWhyChoose?.title, "Why Choose *Winera International*", '#00a8ff')}

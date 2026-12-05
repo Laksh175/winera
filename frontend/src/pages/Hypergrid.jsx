@@ -28,6 +28,8 @@ const talkToRoiButtonImg = "https://res.cloudinary.com/achfsmlm/image/upload/f_a
 const homePageIcon = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345656/winera_uploads/gp0aisnttd4hpnswmxu4.png";
 import WhyChooseUsMobileSlider from '../components/WhyChooseUsMobileSlider';
 import BrochureModal, { openBrochure } from '../components/BrochureModal';
+import YellowStrokeLine from '../components/YellowStrokeLine';
+import CssGraphic from '../components/CssGraphic';
 
 const defaultHypergridWhyWineraItems = [
   {
@@ -212,11 +214,6 @@ export default function Hypergrid({ siteData }) {
         textAlign: 'center',
         color: '#ffffff'
       }}>
-        <img
-          src={heroBgImage}
-          alt={siteData?.hypergridHero?.bgAlt || "Hypergrid Game Supplier in India - Winera International"}
-          style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0.001, pointerEvents: 'none' }}
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           {/* Centered Single Line Heading: Home › Hypergrid (Matching AR Games 1:1) */}
           <span className="winera-hypergrid-hero-title" style={{
@@ -268,10 +265,9 @@ export default function Hypergrid({ siteData }) {
           <div className="winera-hypergrid-supplier-text">
             {/* Yellow Accent Stroke Line */}
             <div style={{ position: 'relative', display: 'block', marginBottom: '10px', marginTop: '25px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                style={{ display: 'block', maxWidth: '100%', width: '350px', height: '10px', marginBottom: '12px', objectFit: 'fill' }}
+                style={{ display: 'block', maxWidth: '100%', width: '350px', height: '10px', marginBottom: '12px' }}
               />
               <h1 style={{ fontFamily: "'Black Han Sans', sans-serif", fontSize: '35px', fontWeight: '400', fontStyle: 'normal', letterSpacing: '0px', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                 {renderTitleMarkup(siteData?.hypergridIntro?.title, "*Hypergrid Game* Supplier<br/>in India", '#00a8ff')}
@@ -328,10 +324,9 @@ export default function Hypergrid({ siteData }) {
           <div className="winera-hypergrid-banner-text">
             {/* Yellow Accent Stroke Line */}
             <div style={{ position: 'relative', display: 'block', marginBottom: '16px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                style={{ display: 'block', maxWidth: '100%', width: '350px', height: '10px', marginBottom: '12px', objectFit: 'fill' }}
+                style={{ display: 'block', maxWidth: '100%', width: '350px', height: '10px', marginBottom: '12px' }}
               />
               <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0, width: '1000px', maxWidth: '100%' }}>
                 {renderTitleMarkup(siteData?.hypergridBanner?.title, "Interactive LED Floor Games<br/>*for High-Footfall Venues*", '#00a8ff')}
@@ -391,18 +386,11 @@ export default function Hypergrid({ siteData }) {
           flexDirection: 'column',
           justifyContent: 'space-between'
         }}>
-          <img
-            src={getValidImageUrl(siteData?.hypergridSpecs?.bgUrl, hypergridSpecsBg)}
-            alt={siteData?.hypergridSpecs?.bgAlt || "Hypergrid Commercial Interactive LED Gaming Floor Technical Specifications"}
-            style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0.001, pointerEvents: 'none' }}
-          />
           {/* Top Title: Technical Specifications */}
           <div className="winera-hypergrid-specs-title-box" style={{ position: 'relative', display: 'inline-block', marginBottom: '0px', padding: '30px 35px 10px' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke"
-              style={{ display: 'block', maxWidth: '100%', width: '350px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+              style={{ display: 'block', maxWidth: '100%', width: '350px', height: '10px', marginBottom: '10px' }}
             />
             <h2 className="winera-hypergrid-specs-h2" style={{ fontSize: '35px', fontWeight: '900', color: '#ffffff', lineHeight: 1.1, margin: 0 }}>
               {renderTitleMarkup(siteData?.hypergridSpecs?.title, "*Technical* Specifications", '#ffcd00')}
@@ -500,10 +488,9 @@ export default function Hypergrid({ siteData }) {
           {/* Header Area */}
           <div style={{ textAlign: 'center', maxWidth: '840px', margin: '0 auto 40px' }}>
             {/* Yellow Accent Stroke Line */}
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              style={{ display: 'inline-block', maxWidth: '100%', width: '350px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+              style={{ display: 'inline-block', maxWidth: '100%', width: '350px', height: '10px', marginBottom: '10px' }}
             />
             <h2 style={{ fontFamily: "'Black Han Sans', sans-serif", fontSize: '35px', fontWeight: '400', fontStyle: 'normal', color: '#0f172a', lineHeight: 1.2, letterSpacing: '0px', margin: '0 0 14px' }}>
               {renderTitleMarkup(siteData?.hypergridWhyUs?.title, "*What Makes Hypergrid*<br/>The Right Choice For Your Venue", '#00a8ff')}
@@ -562,10 +549,9 @@ export default function Hypergrid({ siteData }) {
                     onClick={() => setOpenWhyUsIndex(prev => prev === idx ? -1 : idx)}
                   >
                     <div className="winera-hypergrid-whyus-icon-box">
-                      <img
+                      <CssGraphic
                         src={homePageIcon}
-                        alt=""
-                        style={{ width: '18px', height: '18px', display: 'block', objectFit: 'contain' }}
+                        style={{ width: '18px', height: '18px', display: 'block' }}
                       />
                     </div>
                     <div className="winera-hypergrid-whyus-body">
@@ -600,10 +586,9 @@ export default function Hypergrid({ siteData }) {
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
           {/* Centered Section Header */}
           <div className="winera-hypergrid-roi-header" style={{ textAlign: 'center', maxWidth: '850px', margin: '0 auto 45px' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              style={{ display: 'inline-block', maxWidth: '100%', width: '350px', height: '10px', marginBottom: '12px', objectFit: 'fill' }}
+              style={{ display: 'inline-block', maxWidth: '100%', width: '350px', height: '10px', marginBottom: '12px' }}
             />
             <h2 style={{ fontFamily: "'Black Han Sans', sans-serif", fontSize: '35px', fontWeight: '400', fontStyle: 'normal', color: '#0f172a', lineHeight: 1.2, letterSpacing: '0px', margin: 0 }}>
               {renderTitleMarkup(siteData?.hypergridRoi?.title, "Is Hypergrid A Smart <br/>*Investment For Your Venue?*", '#00a8ff')}
@@ -717,11 +702,9 @@ export default function Hypergrid({ siteData }) {
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
           {/* Centered Section Heading Title */}
           <div className="winera-hypergrid-whywinera-heading" style={{ textAlign: 'center', marginBottom: '45px', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke"
-              style={{ display: 'block', width: '350px', maxWidth: '100%', height: '10px', marginBottom: '8px', objectFit: 'fill', margin: '0 auto 8px' }}
+              style={{ display: 'block', width: '350px', maxWidth: '100%', height: '10px', marginBottom: '8px', margin: '0 auto 8px' }}
             />
             <h2 style={{ fontSize: '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
               {renderTitleMarkup(siteData?.hypergridWhyWinera?.title, "Why Choose *Winera International*", '#00a8ff')}
@@ -790,7 +773,7 @@ export default function Hypergrid({ siteData }) {
                           boxShadow: 'none'
                         }}>
                           {card.iconUrl ? (
-                            <img src={card.iconUrl} alt="" style={{ width: '26px', height: '26px', objectFit: 'contain' }} />
+                            <CssGraphic src={card.iconUrl} style={{ width: '26px', height: '26px' }} />
                           ) : (
                             renderWhyWineraIcon(card.icon, cIdx)
                           )}
@@ -865,7 +848,7 @@ export default function Hypergrid({ siteData }) {
                             boxShadow: 'none'
                           }}>
                             {card.iconUrl ? (
-                              <img src={card.iconUrl} alt="" style={{ width: '26px', height: '26px', objectFit: 'contain' }} />
+                              <CssGraphic src={card.iconUrl} style={{ width: '26px', height: '26px' }} />
                             ) : (
                               renderWhyWineraIcon(card.icon, topCards.length + bIdx)
                             )}
@@ -898,7 +881,7 @@ export default function Hypergrid({ siteData }) {
                 items={cards}
                 renderIcon={(item, idx) =>
                   item.iconUrl ? (
-                    <img src={item.iconUrl} alt="" style={{ width: '22px', height: '22px', objectFit: 'contain' }} />
+                    <CssGraphic src={item.iconUrl} style={{ width: '22px', height: '22px' }} />
                   ) : (
                     renderWhyWineraIcon(item.icon, idx)
                   )

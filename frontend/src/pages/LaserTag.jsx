@@ -38,6 +38,8 @@ const homePageIcon = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_
 const downloadButtonImg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345649/winera_uploads/d1xqmhgcvuurvrj8xbvt.png";
 import MobileExpandableText from '../components/MobileExpandableText';
 import WhyChooseUsMobileSlider from '../components/WhyChooseUsMobileSlider';
+import YellowStrokeLine from '../components/YellowStrokeLine';
+import CssGraphic from '../components/CssGraphic';
 import { FileText, Shield, Activity, Crosshair, Users, Tv, Sparkles, Sliders, Target, ShieldCheck, Settings, Database, Headset, Wrench, Box } from 'lucide-react';
 
 // Helper to resolve valid image URLs or fallback
@@ -381,11 +383,6 @@ export default function LaserTag({ siteData }) {
         color: '#ffffff',
         overflow: 'hidden'
       }}>
-        <img
-          src={isPhone ? mobileHeroBg : heroBgImage}
-          alt={isPhone ? (siteData?.lasertagHero?.mobileBgAlt || siteData?.lasertagHero?.bgAlt || "Commercial Laser Tag Arena Equipment & Setup - Winera") : (siteData?.lasertagHero?.bgAlt || "Commercial Laser Tag Arena Equipment & Setup - Winera")}
-          style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' }}
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           {/* Centered Single Line Heading: Home › Laser Tag */}
           <span className="winera-lasertag-hero-h1" style={{
@@ -428,16 +425,14 @@ export default function LaserTag({ siteData }) {
           {/* Left Column: Heading, Description & Shape Button */}
           <div style={{ textAlign: isPhone ? 'center' : 'left', display: 'flex', flexDirection: 'column', alignItems: isPhone ? 'center' : 'flex-start' }}>
             {/* Yellow Accent Stroke Line */}
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
               style={{
                 display: 'block',
                 maxWidth: '100%',
                 width: isPhone ? '220px' : '280px',
                 height: '8px',
                 marginBottom: '14px',
-                objectFit: 'fill',
                 marginLeft: isPhone ? 'auto' : '0',
                 marginRight: isPhone ? 'auto' : '0'
               }}
@@ -623,16 +618,14 @@ export default function LaserTag({ siteData }) {
             order: isPhone ? 1 : 2
           }}>
             {/* Yellow Accent Stroke Line */}
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
               style={{
                 display: 'block',
                 maxWidth: '100%',
                 width: isPhone ? '220px' : '280px',
                 height: '8px',
                 marginBottom: '14px',
-                objectFit: 'fill',
                 marginLeft: isPhone ? 'auto' : '0',
                 marginRight: isPhone ? 'auto' : '0'
               }}
@@ -744,16 +737,14 @@ export default function LaserTag({ siteData }) {
         }}>
           {/* Top Centered Header */}
           <div style={{ textAlign: 'center', marginBottom: isPhone ? '30px' : '45px' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
               style={{
                 display: 'block',
                 maxWidth: '100%',
                 width: isPhone ? '200px' : '240px',
                 height: '8px',
                 marginBottom: '12px',
-                objectFit: 'fill',
                 marginLeft: 'auto',
                 marginRight: 'auto'
               }}
@@ -810,10 +801,9 @@ export default function LaserTag({ siteData }) {
                   : defaultGroupsFeatures
                 ).map((item, idx) => (
                   <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
-                    <img
+                    <CssGraphic
                       src={homePageIcon}
-                      alt="check"
-                      style={{ width: isPhone ? '18px' : '22px', height: isPhone ? '18px' : '22px', flexShrink: 0, marginTop: '4px', objectFit: 'contain' }}
+                      style={{ width: isPhone ? '18px' : '22px', height: isPhone ? '18px' : '22px', flexShrink: 0, marginTop: '4px' }}
                     />
                     <span style={{
                       fontSize: isPhone ? '15px' : '20px',
@@ -836,16 +826,15 @@ export default function LaserTag({ siteData }) {
                 maxWidth: '560px',
                 aspectRatio: '630 / 492'
               }}>
-                <img
+                <CssGraphic
                   src={groupsBorderImg}
-                  alt=""
+                  display="block"
                   style={{
                     position: 'absolute',
                     top: 0,
                     left: 0,
                     width: '100%',
                     height: '100%',
-                    objectFit: 'contain',
                     zIndex: 1,
                     pointerEvents: 'none'
                   }}
@@ -890,24 +879,16 @@ export default function LaserTag({ siteData }) {
           justifyContent: 'space-between',
           boxSizing: 'border-box'
         }}>
-          <img
-            src={specsBg}
-            alt={siteData?.lasertagSpecs?.bgAlt || "Laser Tag Technical Specifications Arena - Winera"}
-            style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0.001, pointerEvents: 'none' }}
-          />
           {/* Top Title: Technical Specifications with Yellow Accent Stroke */}
           <div className="winera-lasertag-specs-title-box" style={{ position: 'relative', display: isPhone ? 'flex' : 'inline-block', flexDirection: isPhone ? 'column' : 'initial', alignItems: isPhone ? 'center' : 'flex-start', textAlign: isPhone ? 'center' : 'left', marginBottom: isPhone ? '20px' : '28px' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke"
               style={{
                 display: 'block',
                 maxWidth: '100%',
                 width: isPhone ? '220px' : '280px',
                 height: '8px',
                 marginBottom: '10px',
-                objectFit: 'fill',
                 marginLeft: isPhone ? 'auto' : '0',
                 marginRight: isPhone ? 'auto' : '0'
               }}
@@ -1069,16 +1050,14 @@ export default function LaserTag({ siteData }) {
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: isPhone ? 'center' : 'flex-start', textAlign: isPhone ? 'center' : 'left' }}>
               {/* Top Header with Yellow Stroke */}
               <div style={{ marginBottom: isPhone ? '20px' : '28px', textAlign: isPhone ? 'center' : 'left', display: 'flex', flexDirection: 'column', alignItems: isPhone ? 'center' : 'flex-start' }}>
-                <img
+                <YellowStrokeLine
                   src={yellowStrokeLine}
-                  alt=""
                   style={{
                     display: 'block',
                     maxWidth: '100%',
                     width: isPhone ? '200px' : '240px',
                     height: '8px',
                     marginBottom: '10px',
-                    objectFit: 'fill',
                     marginLeft: isPhone ? 'auto' : '0',
                     marginRight: isPhone ? 'auto' : '0'
                   }}
@@ -1255,13 +1234,11 @@ export default function LaserTag({ siteData }) {
                         }}>
                           {zone.space}
                         </span>
-                        <img
+                        <CssGraphic
                           src={laserTagIcon5}
-                          alt=""
                           style={{
                             width: isPhone ? '22px' : '27px',
                             height: isPhone ? '22px' : '27px',
-                            objectFit: 'contain',
                             flexShrink: 0
                           }}
                         />
@@ -1335,16 +1312,15 @@ export default function LaserTag({ siteData }) {
                 aspectRatio: '744 / 432'
               }}>
                 {/* 1. Behind Cyber Border */}
-                <img
+                <CssGraphic
                   src={spyBorderImg}
-                  alt=""
+                  display="block"
                   style={{
                     position: 'absolute',
                     top: 0,
                     left: 0,
                     width: '100%',
                     height: '100%',
-                    objectFit: 'contain',
                     zIndex: 1,
                     pointerEvents: 'none'
                   }}
@@ -1428,15 +1404,13 @@ export default function LaserTag({ siteData }) {
               order: isPhone ? 1 : 2
             }}>
               {/* Yellow Accent Stroke Line */}
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
                 style={{
                   display: 'block',
                   width: isPhone ? '140px' : '160px',
                   height: '7px',
                   marginBottom: '12px',
-                  objectFit: 'fill',
                   marginLeft: isPhone ? 'auto' : '0',
                   marginRight: isPhone ? 'auto' : '0'
                 }}
@@ -1521,15 +1495,13 @@ export default function LaserTag({ siteData }) {
                   : defaultSpyFeatures
                 ).map((item, idx) => (
                   <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: isPhone ? '11px' : '14px' }}>
-                    <img
+                    <CssGraphic
                       src={laserSpyIcons[idx] || laserSpyIcon1}
-                      alt=""
                       style={{
                         width: isPhone ? '28px' : '36px',
                         height: isPhone ? '28px' : '36px',
                         flexShrink: 0,
-                        marginTop: '2px',
-                        objectFit: 'contain'
+                        marginTop: '2px'
                       }}
                     />
                     <span style={{
@@ -1571,17 +1543,14 @@ export default function LaserTag({ siteData }) {
         }}>
           {/* Top Title: Technical Specifications with Yellow Accent Stroke */}
           <div className="winera-lasertag-specs-title-box" style={{ position: 'relative', display: isPhone ? 'flex' : 'inline-block', flexDirection: isPhone ? 'column' : 'initial', alignItems: isPhone ? 'center' : 'flex-start', textAlign: isPhone ? 'center' : 'left', marginBottom: isPhone ? '20px' : '28px' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke"
               style={{
                 display: 'block',
                 maxWidth: '100%',
                 width: isPhone ? '220px' : '280px',
                 height: '8px',
                 marginBottom: '10px',
-                objectFit: 'fill',
                 marginLeft: isPhone ? 'auto' : '0',
                 marginRight: isPhone ? 'auto' : '0'
               }}
@@ -1730,11 +1699,9 @@ export default function LaserTag({ siteData }) {
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
           {/* Section Heading with Yellow Accent Stroke */}
           <div style={{ textAlign: 'center', marginBottom: isPhone ? '30px' : '45px', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke"
-              style={{ display: 'block', width: isPhone ? '240px' : '320px', height: '10px', marginBottom: '10px', objectFit: 'fill' }}
+              style={{ display: 'block', width: isPhone ? '240px' : '320px', height: '10px', marginBottom: '10px' }}
             />
             <h2 style={{ fontSize: isPhone ? '25px' : '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
               {renderTitleMarkup(siteData?.lasertagComparison?.title, "*Which Game Is* Right for Your Venue?", '#00a8ff')}
@@ -2079,16 +2046,14 @@ export default function LaserTag({ siteData }) {
             alignItems: isPhone ? 'center' : 'flex-start'
           }}>
             {/* Top Yellow Stroke Accent */}
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
               style={{
                 display: 'block',
                 maxWidth: '100%',
                 width: isPhone ? '200px' : '260px',
                 height: '7px',
                 marginBottom: '10px',
-                objectFit: 'fill',
                 marginLeft: isPhone ? 'auto' : '0',
                 marginRight: isPhone ? 'auto' : '0'
               }}
@@ -2222,18 +2187,16 @@ export default function LaserTag({ siteData }) {
               justifyContent: 'flex-end'
             }}>
               {/* Angled Border Frame (Behind) */}
-              <img
+              <CssGraphic
                 src={getValidImageUrl(siteData?.lasertagRoi?.bgImgUrl, laserTagImg7Bg)}
-                alt=""
-                loading="lazy"
-                decoding="async"
+                display="block"
+                backgroundSize="100% 100%"
                 style={{
                   position: 'absolute',
                   top: 0,
                   left: 0,
                   width: '100%',
                   height: '100%',
-                  objectFit: 'fill',
                   pointerEvents: 'none',
                   zIndex: 1
                 }}
@@ -2267,11 +2230,9 @@ export default function LaserTag({ siteData }) {
         <div style={{ maxWidth: '1140px', margin: '0 auto' }}>
           {/* Section Heading with Yellow Accent Stroke */}
           <div style={{ textAlign: 'center', marginBottom: isPhone ? '35px' : '50px', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              className="winera-yellow-stroke"
-              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', objectFit: 'fill', margin: '0 auto 8px' }}
+              style={{ display: 'block', width: '200px', maxWidth: '100%', height: '8px', marginBottom: '8px', margin: '0 auto 8px' }}
             />
             <h2 className="winera-ar-whyus-h2" style={{ fontSize: isPhone ? '26px' : '35px', fontWeight: '900', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
               {renderTitleMarkup(siteData?.lasertagWhyUs?.title, "Why Choose *Winera International*", '#00a8ff')}
@@ -2371,12 +2332,12 @@ export default function LaserTag({ siteData }) {
                             boxShadow: 'none'
                           }}>
                             {card.iconUrl ? (
-                              <img src={card.iconUrl} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+                              <CssGraphic src={card.iconUrl} style={{ width: '24px', height: '24px' }} />
                             ) : (
                               iconsList[cIdx % iconsList.length]
                             )}
                           </div>
-                          <h3 style={{ fontSize: '1.15rem', fontWeight: '500', color: '#0f172a', margin: '0 0 10px 0', whiteSpace: 'nowrap' }}>
+                          <h3 style={{ fontSize: '1.15rem', fontWeight: '500', color: '#0f172a', margin: '0 0 10px 0' }}>
                             {card.title}
                           </h3>
                           <p
@@ -2450,12 +2411,12 @@ export default function LaserTag({ siteData }) {
                               boxShadow: 'none'
                             }}>
                               {card.iconUrl ? (
-                                <img src={card.iconUrl} alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+                                <CssGraphic src={card.iconUrl} style={{ width: '24px', height: '24px' }} />
                               ) : (
                                 iconsList[(topCards.length + bIdx) % iconsList.length]
                               )}
                             </div>
-                            <h3 style={{ fontSize: '1.15rem', fontWeight: '500', color: '#0f172a', margin: '0 0 10px 0', whiteSpace: 'nowrap' }}>
+                            <h3 style={{ fontSize: '1.15rem', fontWeight: '500', color: '#0f172a', margin: '0 0 10px 0' }}>
                               {card.title}
                             </h3>
                             <p
@@ -2473,7 +2434,7 @@ export default function LaserTag({ siteData }) {
                     items={cards}
                     renderIcon={(item, idx) =>
                       item.iconUrl ? (
-                        <img src={item.iconUrl} alt="" style={{ width: '22px', height: '22px', objectFit: 'contain' }} />
+                        <CssGraphic src={item.iconUrl} style={{ width: '22px', height: '22px' }} />
                       ) : (
                         iconsList[idx % iconsList.length]
                       )

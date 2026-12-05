@@ -279,14 +279,6 @@ export default function TermsAndConditions({ siteData }) {
         color: '#ffffff',
         overflow: 'hidden'
       }}>
-        {/* SEO crawler discoverable image with alt text */}
-        <img
-          src={isPhone ? mobileHeroBg : heroBg}
-          alt={isPhone ? mobileBgAlt : bgAlt}
-          style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 }}
-          loading="lazy"
-          decoding="async"
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           {isPhone ? (
             <span className="winera-terms-hero-h1" style={{

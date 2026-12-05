@@ -4,6 +4,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import LeadCaptureModal from '../components/LeadCaptureModal';
 import MobileExpandableText from '../components/MobileExpandableText';
+import YellowStrokeLine from '../components/YellowStrokeLine';
 import { ShieldCheck } from 'lucide-react';
 import projectPageMobileBanner from '../assets/project-page-mobile-banner.png';
 const yellowStrokeLine = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345696/winera_uploads/kllqvzchxecftuxi6zdn.png";
@@ -226,11 +227,6 @@ export default function SafetyStandards({ siteData }) {
         color: '#ffffff',
         overflow: 'hidden'
       }}>
-        <img
-          src={isPhone ? mobileHeroBg : bgImage}
-          alt={isPhone ? (siteData?.safetyHero?.mobileBgAlt || siteData?.safetyHero?.bgAlt || "Winera Safety Standards - Commercial Game Zone Setup") : (siteData?.safetyHero?.bgAlt || "Winera Safety Standards - Commercial Game Zone Setup")}
-          style={{ position: 'absolute', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' }}
-        />
         <div style={{ maxWidth: '850px', margin: '0 auto', padding: '0 20px', zIndex: 2 }}>
           {/* Centered Single Line Heading: Home › Safety Standards */}
           <span className="winera-safety-hero-h1" style={{
@@ -299,10 +295,9 @@ export default function SafetyStandards({ siteData }) {
           >
             {/* Yellow Accent Stroke Line */}
             <div style={{ position: 'relative', display: 'block', marginBottom: '16px' }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
-                style={{ display: 'block', maxWidth: '100%', width: '320px', height: '10px', marginBottom: '12px', objectFit: 'fill' }}
+                style={{ display: 'block', maxWidth: '100%', width: '320px', height: '10px', marginBottom: '12px' }}
               />
               <h1 style={{ fontFamily: "'Black Han Sans', sans-serif", fontSize: '35px', fontWeight: '400', fontStyle: 'normal', letterSpacing: '0px', color: '#0f172a', lineHeight: 1.15, margin: 0 }}>
                 {siteData?.safetyIntro?.titleLine1 || "Game Zone & Kids Play"}<br />
@@ -353,16 +348,14 @@ export default function SafetyStandards({ siteData }) {
               textAlign: isPhone ? 'center' : 'left',
               marginBottom: isPhone ? '28px' : '0'
             }}>
-              <img
+              <YellowStrokeLine
                 src={yellowStrokeLine}
-                alt=""
                 style={{
                   display: isPhone ? 'block' : 'inline-block',
                   margin: isPhone ? '0 auto 12px' : '0 0 14px',
                   maxWidth: '100%',
                   width: '240px',
-                  height: '8px',
-                  objectFit: 'fill'
+                  height: '8px'
                 }}
               />
               <h2 className="winera-safety-standards-h2" style={{
@@ -457,11 +450,10 @@ export default function SafetyStandards({ siteData }) {
         <div style={{ maxWidth: '1240px', margin: '0 auto', position: 'relative', zIndex: 2 }}>
           {/* Header */}
           <div className="winera-safety-material-header-wrapper winera-reveal winera-reveal-delay-1" style={{ maxWidth: '820px', margin: '0 0 25px 0' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
               className="winera-safety-material-stroke"
-              style={{ display: 'block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '10px', objectFit: 'fill' }}
+              style={{ display: 'block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '10px' }}
             />
             <h2 className="winera-safety-material-h2" style={{
               fontSize: '35px',
@@ -593,11 +585,10 @@ export default function SafetyStandards({ siteData }) {
         <div style={{ maxWidth: '1240px', margin: '0 auto', position: 'relative', zIndex: 2 }}>
           {/* Left Aligned Header */}
           <div className="winera-safety-electrical-header-wrapper winera-reveal winera-reveal-delay-1" style={{ maxWidth: '820px', margin: '0 0 25px 0' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
               className="winera-safety-electrical-stroke"
-              style={{ display: 'block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '10px', objectFit: 'fill' }}
+              style={{ display: 'block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '10px' }}
             />
             <h2 className="winera-safety-electrical-h2" style={{
               fontSize: '35px',
@@ -810,10 +801,9 @@ export default function SafetyStandards({ siteData }) {
         <div style={{ maxWidth: '1280px', margin: '0 auto', position: 'relative', zIndex: 2 }}>
           {/* Centered Header */}
           <div className="winera-reveal winera-reveal-delay-1" style={{ textAlign: 'center', maxWidth: '860px', margin: '0 auto 30px auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              style={{ display: 'block', maxWidth: '100%', width: '320px', height: '9px', marginBottom: '12px', objectFit: 'fill' }}
+              style={{ display: 'block', maxWidth: '100%', width: '320px', height: '9px', marginBottom: '12px' }}
             />
             <h2 className="winera-safety-structure-h2" style={{
               fontSize: '35px',
@@ -861,10 +851,9 @@ export default function SafetyStandards({ siteData }) {
         <div style={{ maxWidth: '1240px', margin: '0 auto', position: 'relative', zIndex: 2 }}>
           {/* Centered Header */}
           <div className="winera-reveal winera-reveal-delay-1" style={{ textAlign: 'center', maxWidth: '1060px', margin: '0 auto 30px auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img
+            <YellowStrokeLine
               src={yellowStrokeLine}
-              alt=""
-              style={{ display: 'block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '12px', objectFit: 'fill' }}
+              style={{ display: 'block', maxWidth: '100%', width: '280px', height: '8px', marginBottom: '12px' }}
             />
             <h2 className="winera-safety-why-h2" style={{
               fontSize: '35px',
