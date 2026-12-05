@@ -627,6 +627,7 @@ export default function ArcadeGameDetail({ siteData }) {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [apiProduct, setApiProduct] = useState(null);
   const [apiFetchDone, setApiFetchDone] = useState(false);
+  const [productConfirmedNotFound, setProductConfirmedNotFound] = useState(false);
 
   useEffect(() => {
     setSelectedImageIndex(0);
@@ -636,6 +637,7 @@ export default function ArcadeGameDetail({ siteData }) {
     let isMounted = true;
     setApiProduct(null);
     setApiFetchDone(false);
+    setProductConfirmedNotFound(false);
     if (slug) {
       const isVrSlug = slug.toLowerCase().startsWith('vr-') || slug.toLowerCase().includes('vr');
       const primaryFetch = isVrSlug ? fetchVrGameBySlug(slug) : fetchArcadeProductBySlug(slug);
@@ -667,18 +669,32 @@ export default function ArcadeGameDetail({ siteData }) {
             const secProd = secRes?.product || secRes?.game;
             if (isMounted && secProd) {
               setApiProduct(secProd);
+              setProductConfirmedNotFound(false);
+            } else if (isMounted && res && res.success === false && secRes && secRes.success === false) {
+              setProductConfirmedNotFound(true);
             }
-          }).catch(() => {}).finally(() => {
+          }).catch((secErr) => {
+            if (isMounted && res && res.success === false && secErr?.response?.status === 404) {
+              setProductConfirmedNotFound(true);
+            }
+          }).finally(() => {
             if (isMounted) setApiFetchDone(true);
           });
         }
-      }).catch(() => {
+      }).catch((primErr) => {
         secondaryFetch.then(secRes => {
           const secProd = secRes?.product || secRes?.game;
           if (isMounted && secProd) {
             setApiProduct(secProd);
+            setProductConfirmedNotFound(false);
+          } else if (isMounted && primErr?.response?.status === 404 && secRes && secRes.success === false) {
+            setProductConfirmedNotFound(true);
           }
-        }).catch(() => {}).finally(() => {
+        }).catch((secErr) => {
+          if (isMounted && primErr?.response?.status === 404 && secErr?.response?.status === 404) {
+            setProductConfirmedNotFound(true);
+          }
+        }).finally(() => {
           if (isMounted) setApiFetchDone(true);
         });
       });
@@ -991,6 +1007,7 @@ export default function ArcadeGameDetail({ siteData }) {
 
   const isMissingProduct = Boolean(
     apiFetchDone &&
+    productConfirmedNotFound &&
     !apiProduct &&
     !cmsFoundCard &&
     !presetKey &&

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import ProjectInquiryFormCard from './ProjectInquiryFormCard';
 
 const POPUP_SUBMITTED_KEY = 'winera_project_popup_submitted';
@@ -52,11 +53,9 @@ export default function ProjectInquiryPopup({ siteData }) {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const isExcludedRoute =
-    pathname.startsWith('/admin') ||
-    pathname === '/contact' ||
-    pathname === '/contact-us' ||
-    pathname.startsWith('/contact/');
+  const normalizedPath = (pathname || '/').replace(/\/+$/, '') || '/';
+  const isIndividualProjectRoute = /^\/project\/[^/]+$/i.test(normalizedPath);
+  const isExcludedRoute = !isIndividualProjectRoute;
 
   useEffect(() => {
     setIsOpen(false);
@@ -75,7 +74,7 @@ export default function ProjectInquiryPopup({ siteData }) {
         return;
       }
       setIsOpen(true);
-    }, 1200);
+    }, 4500);
 
     return () => window.clearTimeout(timer);
   }, [pathname, isExcludedRoute]);
@@ -116,11 +115,14 @@ export default function ProjectInquiryPopup({ siteData }) {
   };
 
   return createPortal(
-    <div
+    <motion.div
       role="dialog"
       aria-modal="true"
       aria-label="Let's Start Your Project"
       onClick={handleClose}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.28, ease: 'easeOut' }}
       style={{
         position: 'fixed',
         inset: 0,
@@ -128,16 +130,17 @@ export default function ProjectInquiryPopup({ siteData }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'rgba(15, 23, 42, 0.62)',
-        backdropFilter: 'blur(8px)',
-        WebkitBackdropFilter: 'blur(8px)',
+        background: 'rgba(15, 23, 42, 0.35)',
         padding: isMobile ? '14px' : '24px',
         boxSizing: 'border-box',
         overflowY: 'auto',
       }}
     >
-      <div
+      <motion.div
         onClick={(e) => e.stopPropagation()}
+        initial={{ opacity: 0, y: 24, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         style={{
           width: '100%',
           maxWidth: '480px',
@@ -157,8 +160,8 @@ export default function ProjectInquiryPopup({ siteData }) {
           interestLabel={interest}
           idPrefix="popup-contact"
         />
-      </div>
-    </div>,
+      </motion.div>
+    </motion.div>,
     document.body
   );
 }
