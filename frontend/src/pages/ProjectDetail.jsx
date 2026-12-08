@@ -766,7 +766,6 @@ export default function ProjectDetail({ siteData }) {
 
     if (isMissingProject) {
       document.title = 'Project Not Found | Winera International';
-      setNoIndexRobots(true);
       setDynamicJsonLd(null);
       return;
     }
