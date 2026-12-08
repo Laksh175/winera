@@ -1075,11 +1075,21 @@ export async function getProjectSeoData(slug) {
 
   if (dbConnected) {
     try {
-      project = await Project.findOne({ slug: normalizedSlug }).maxTimeMS(2000).lean();
+      const slugRegex = new RegExp(`^${normalizedSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i');
+      const dbProject = await Project.findOne({ slug: slugRegex }).maxTimeMS(2000).lean();
+      if (dbProject && isLiveVisibleItem(dbProject)) {
+        project = dbProject;
+      }
       if (!project) {
         const contentDoc = await Content.findOne({ sectionKey: 'projectItems' }).maxTimeMS(2000).lean();
         if (Array.isArray(contentDoc?.data)) {
-          project = contentDoc.data.find(p => (p?.slug || '').toLowerCase().trim() === normalizedSlug) || null;
+          project = contentDoc.data.find(p => {
+            if (!isLiveVisibleItem(p)) return false;
+            const pSlug = (p?.slug || '').toLowerCase().trim();
+            const pId = String(p?.id || '').toLowerCase().trim();
+            const pNameSlug = normalizeSlugText(p?.name);
+            return pSlug === normalizedSlug || pId === normalizedSlug || pNameSlug === normalizedSlug;
+          }) || null;
         }
       }
     } catch (e) {
@@ -1089,7 +1099,13 @@ export async function getProjectSeoData(slug) {
 
   if (!project) {
     const list = getProjectsFromJson();
-    project = list.find(p => (p.slug || '').toLowerCase() === normalizedSlug);
+    project = list.find(p => {
+      if (!isLiveVisibleItem(p)) return false;
+      const pSlug = (p?.slug || '').toLowerCase().trim();
+      const pId = String(p?.id || '').toLowerCase().trim();
+      const pNameSlug = normalizeSlugText(p?.name);
+      return pSlug === normalizedSlug || pId === normalizedSlug || pNameSlug === normalizedSlug;
+    }) || null;
   }
 
   const projectRoute = `/project/${normalizedSlug}`;
