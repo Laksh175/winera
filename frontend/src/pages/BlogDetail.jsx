@@ -794,7 +794,6 @@ export default function BlogDetail({ siteData }) {
     if (!post?.title && !post?.subtitle) {
       if (isMissingBlog) {
         document.title = 'Blog Post Not Found | Winera International';
-        setNoIndexRobots(true);
         setDynamicJsonLd(null);
       }
       return;

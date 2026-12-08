@@ -1020,13 +1020,6 @@ export default function ArcadeGameDetail({ siteData }) {
 
   useEffect(() => {
     if (isMissingProduct) {
-      let robotsTag = document.querySelector('meta[name="robots"]');
-      if (!robotsTag) {
-        robotsTag = document.createElement('meta');
-        robotsTag.setAttribute('name', 'robots');
-        document.head.appendChild(robotsTag);
-      }
-      robotsTag.setAttribute('content', 'noindex, nofollow');
       const oldSchema = document.getElementById('winera-dynamic-ld-json');
       if (oldSchema) oldSchema.remove();
       return;
