@@ -17,7 +17,9 @@ const isDryRun = process.argv.includes('--dry-run');
 
 const SLUG_ALIASES = {
   'start-a-game-zone-in-surat': 'how-to-start-a-game-zone-in-surat',
-  'luxury-nba-basketball-machhine': 'luxury-nba-basketball-machine'
+  'luxury-nba-basketball-machhine': 'luxury-nba-basketball-machine',
+  'how-fec-parks-are-redefining-family-entertainment-in-india': 'fec-parks-redefining-family-entertainment-in-india',
+  'przie-galaxy': 'prize-galaxy'
 };
 
 function escapeRegex(str) {
