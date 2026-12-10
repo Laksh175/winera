@@ -191,6 +191,20 @@ export const updateLeadStatusApi = async (id, status, token) => {
   return response.data;
 };
 
+export const updateLeadCommentsApi = async (id, comments, token) => {
+  let authToken = token;
+  if (!authToken) {
+    try {
+      const savedAdmin = JSON.parse(localStorage.getItem('winera_admin') || '{}');
+      authToken = savedAdmin.token;
+    } catch (e) {}
+  }
+  const response = await axios.patch(`${API_BASE_URL}/leads/${id}/comments`, { comments }, {
+    headers: { Authorization: `Bearer ${authToken}` }
+  });
+  return response.data;
+};
+
 // Sitemap Sync API
 export const syncSitemapApi = async (token) => {
   let authToken = token;

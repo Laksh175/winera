@@ -50,6 +50,13 @@ export const prepareBlogContentForEditor = (raw) => {
 
     cleaned = cleaned.replace(/(<(?:p|h[1-6]|li|td|th)[^>]*>)[ \t\r\n]*(?:&nbsp;|\u00a0|[ \t])+/gi, '$1');
     cleaned = cleaned.replace(/(<(?:p|h[1-6]|li|td|th)[^>]*><(?:span|strong|em|b|i)[^>]*>)[ \t\r\n]*(?:&nbsp;|\u00a0|[ \t])+/gi, '$1');
+
+    // Normalize <table> structure for Quill (Quill strips <thead>, <tfoot>, <colgroup>, and <th>)
+    cleaned = cleaned
+      .replace(/<colgroup[\s\S]*?<\/colgroup>/gi, '')
+      .replace(/<\/?(?:thead|tfoot)[^>]*>/gi, '')
+      .replace(/<th(\s[^>]*)?>/gi, '<td$1>')
+      .replace(/<\/th>/gi, '</td>');
     return cleaned;
   }
 
@@ -403,8 +410,8 @@ export default function BlogRichEditor({
     // Set initial content
     if (value) {
       const initialHtml = prepareBlogContentForEditor(value);
-      quill.root.innerHTML = initialHtml;
-      lastEmittedValueRef.current = initialHtml;
+      quill.clipboard.dangerouslyPasteHTML(0, initialHtml, 'silent');
+      lastEmittedValueRef.current = quill.root.innerHTML;
       // Initial stats
       const text = quill.getText().trim();
       const words = text ? text.split(/\s+/).length : 0;
@@ -892,10 +899,11 @@ export default function BlogRichEditor({
     }
 
     const incomingHtml = prepareBlogContentForEditor(value);
-    lastEmittedValueRef.current = incomingHtml;
     if (quill.root.innerHTML !== incomingHtml) {
       const sel = quill.getSelection();
-      quill.root.innerHTML = incomingHtml || '';
+      quill.setText('', 'silent');
+      quill.clipboard.dangerouslyPasteHTML(0, incomingHtml || '', 'silent');
+      lastEmittedValueRef.current = quill.root.innerHTML;
       if (sel) {
         quill.setSelection(sel.index, sel.length);
       }
