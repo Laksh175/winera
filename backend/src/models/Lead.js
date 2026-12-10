@@ -35,6 +35,11 @@ const leadSchema = new mongoose.Schema({
     enum: ['New', 'Contacted', 'Closed'],
     default: 'New'
   },
+  comments: {
+    type: String,
+    default: '',
+    trim: true
+  },
   createdAt: {
     type: Date,
     default: Date.now
