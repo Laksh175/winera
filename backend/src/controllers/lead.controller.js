@@ -192,3 +192,36 @@ export const updateLeadStatus = async (req, res) => {
     });
   }
 };
+
+// Update lead comments
+export const updateLeadComments = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { comments } = req.body;
+
+    const lead = await Lead.findByIdAndUpdate(
+      id,
+      { comments: typeof comments === 'string' ? comments.trim() : '' },
+      { new: true }
+    );
+
+    if (!lead) {
+      return res.status(404).json({
+        success: false,
+        message: 'Lead not found'
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'Lead comments updated',
+      data: lead
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to update lead comments',
+      error: error.message
+    });
+  }
+};

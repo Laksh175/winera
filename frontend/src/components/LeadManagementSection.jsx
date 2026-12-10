@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Filter, Download, Trash2, ExternalLink, MessageSquare, RefreshCw, Save, CheckCircle, AlertCircle, Users, CheckSquare, Square, FileSpreadsheet, Globe, FileText } from 'lucide-react';
-import { fetchLeadsApi, deleteLeadApi, bulkDeleteLeadsApi, updateLeadStatusApi } from '../services/api';
+import { fetchLeadsApi, deleteLeadApi, bulkDeleteLeadsApi, updateLeadStatusApi, updateLeadCommentsApi } from '../services/api';
 
 export default function LeadManagementSection({ siteData, onUpdateSiteData, authToken }) {
   const [leads, setLeads] = useState([]);
@@ -14,6 +14,9 @@ export default function LeadManagementSection({ siteData, onUpdateSiteData, auth
   );
   const [savingWebhook, setSavingWebhook] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  const [commentDrafts, setCommentDrafts] = useState({});
+  const [savingCommentId, setSavingCommentId] = useState(null);
+  const [savedCommentId, setSavedCommentId] = useState(null);
 
   useEffect(() => {
     fetchLeads();
@@ -437,6 +440,7 @@ export default function LeadManagementSection({ siteData, onUpdateSiteData, auth
                   <th style={{ padding: '14px 18px' }}>Client Name</th>
                   <th style={{ padding: '14px 18px' }}>Phone Number</th>
                   <th style={{ padding: '14px 18px' }}>Source Page</th>
+                  <th style={{ padding: '14px 18px', minWidth: '240px' }}>Comments</th>
                   <th style={{ padding: '14px 18px', textAlign: 'right' }}>Actions</th>
                 </tr>
               </thead>
@@ -527,6 +531,65 @@ export default function LeadManagementSection({ siteData, onUpdateSiteData, auth
                         }}>
                           {lead.pageSource || 'Website CTA'}
                         </span>
+                      </td>
+
+                      {/* Admin Comments / Call Notes */}
+                      <td style={{ padding: '14px 18px', minWidth: '240px' }}>
+                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+                          <textarea
+                            rows={2}
+                            placeholder="Add note (e.g. Called, follow-up pending...)"
+                            value={commentDrafts[lead._id] !== undefined ? commentDrafts[lead._id] : (lead.comments || '')}
+                            onChange={(e) => setCommentDrafts(prev => ({ ...prev, [lead._id]: e.target.value }))}
+                            style={{
+                              width: '100%',
+                              minWidth: '170px',
+                              padding: '8px 10px',
+                              borderRadius: '8px',
+                              border: '1.5px solid #cbd5e1',
+                              fontSize: '12px',
+                              lineHeight: '1.4',
+                              color: '#1e293b',
+                              background: '#ffffff',
+                              resize: 'vertical',
+                              outline: 'none'
+                            }}
+                          />
+                          <button
+                            type="button"
+                            disabled={savingCommentId === lead._id}
+                            onClick={async () => {
+                              const nextComment = commentDrafts[lead._id] !== undefined ? commentDrafts[lead._id] : (lead.comments || '');
+                              setSavingCommentId(lead._id);
+                              try {
+                                await updateLeadCommentsApi(lead._id, nextComment, authToken);
+                                setLeads(prev => prev.map(item => item._id === lead._id ? { ...item, comments: nextComment } : item));
+                                setSavedCommentId(lead._id);
+                                setTimeout(() => setSavedCommentId(prev => (prev === lead._id ? null : prev)), 2000);
+                              } catch (err) {
+                                console.error('Save comment error:', err);
+                                alert('Failed to save comment');
+                              } finally {
+                                setSavingCommentId(null);
+                              }
+                            }}
+                            title="Save Comment"
+                            style={{
+                              padding: '8px 10px',
+                              borderRadius: '8px',
+                              border: 'none',
+                              background: savedCommentId === lead._id ? '#16a34a' : '#0f172a',
+                              color: '#ffffff',
+                              fontSize: '12px',
+                              fontWeight: '700',
+                              cursor: savingCommentId === lead._id ? 'wait' : 'pointer',
+                              flexShrink: 0,
+                              whiteSpace: 'nowrap'
+                            }}
+                          >
+                            {savingCommentId === lead._id ? '...' : savedCommentId === lead._id ? 'Saved' : 'Save'}
+                          </button>
+                        </div>
                       </td>
 
                       {/* Actions */}

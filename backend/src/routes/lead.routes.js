@@ -4,7 +4,8 @@ import {
   getLeads,
   deleteLead,
   bulkDeleteLeads,
-  updateLeadStatus
+  updateLeadStatus,
+  updateLeadComments
 } from '../controllers/lead.controller.js';
 import protect from '../middleware/auth.middleware.js';
 
@@ -18,5 +19,6 @@ router.get('/', protect, getLeads);
 router.delete('/:id', protect, deleteLead);
 router.post('/bulk-delete', protect, bulkDeleteLeads);
 router.patch('/:id/status', protect, updateLeadStatus);
+router.patch('/:id/comments', protect, updateLeadComments);
 
 export default router;
