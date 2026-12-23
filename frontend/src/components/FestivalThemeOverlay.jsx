@@ -128,7 +128,7 @@ export default function FestivalThemeOverlay({ theme }) {
         }
         @media (max-width: 768px) {
           html, body {
-            overflow-x: hidden !important;
+            overflow-x: clip !important;
             max-width: 100vw !important;
           }
           html[data-festival-theme="christmas"] header,
