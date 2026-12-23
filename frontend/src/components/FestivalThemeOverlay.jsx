@@ -137,8 +137,9 @@ export default function FestivalThemeOverlay({ theme }) {
             object-position: top center !important;
           }
           .winera-christmas-waving-santa {
-            width: 110px !important;
-            left: 8px !important;
+            width: 78px !important;
+            left: 4px !important;
+            bottom: 4px !important;
           }
           html[data-festival-theme="christmas"] main a[href*="wa.me"]::after,
           html[data-festival-theme="christmas"] section a[href*="wa.me"]::after,
