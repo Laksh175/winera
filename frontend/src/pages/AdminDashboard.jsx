@@ -5536,6 +5536,9 @@ export default function AdminDashboard({ siteData, refreshContent }) {
                       onChange={async (e) => {
                         const nextTheme = e.target.value;
                         const payload = { activeTheme: nextTheme };
+                        if (typeof window !== 'undefined') {
+                          localStorage.setItem('winera_festival_theme', nextTheme);
+                        }
                         setFormData(prev => ({ ...prev, festivalTheme: payload }));
                         try {
                           await persistSectionToDatabase('festivalTheme', payload);
@@ -5557,10 +5560,6 @@ export default function AdminDashboard({ siteData, refreshContent }) {
                     >
                       <option value="none">Default (No Festival Theme)</option>
                       <option value="christmas">🎄 Christmas Theme</option>
-                      <option value="diwali">🪔 Diwali Theme</option>
-                      <option value="holi">🎨 Holi Theme</option>
-                      <option value="newyear">🎉 New Year Theme</option>
-                      <option value="patriotic">🇮🇳 Republic / Independence Day</option>
                     </select>
                   </div>
                 </div>
