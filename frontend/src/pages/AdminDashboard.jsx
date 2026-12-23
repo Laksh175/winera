@@ -5512,15 +5512,69 @@ export default function AdminDashboard({ siteData, refreshContent }) {
 
           {/* HEADER PAGE CMS SECTIONS (MODULAR COMPONENT) */}
           {(selectedPage === 'headerPage' || activeSection === 'header') && (
-            <HeaderDashboard
-              activeSection={activeSection}
-              formData={formData}
-              setFormData={setFormData}
-              handleFieldChange={handleFieldChange}
-              persistSectionToDatabase={persistSectionToDatabase}
-              admin={admin}
-              setStatusMsg={setStatusMsg}
-            />
+            <>
+              <div style={{
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '16px',
+                padding: '20px 24px',
+                marginBottom: '20px',
+                boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)'
+              }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
+                  <div>
+                    <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#0f172a' }}>
+                      Website Festival Theme (All Pages, Header & Footer)
+                    </h3>
+                    <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#64748b' }}>
+                      Select a festival theme to apply festive background, header, and footer styling across the entire website.
+                    </p>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <select
+                      value={formData?.festivalTheme?.activeTheme || (typeof formData?.festivalTheme === 'string' ? formData.festivalTheme : 'none')}
+                      onChange={async (e) => {
+                        const nextTheme = e.target.value;
+                        const payload = { activeTheme: nextTheme };
+                        setFormData(prev => ({ ...prev, festivalTheme: payload }));
+                        try {
+                          await persistSectionToDatabase('festivalTheme', payload);
+                          setStatusMsg(`Festival theme updated to "${nextTheme}"`);
+                        } catch (err) {
+                          console.error('Festival theme save error:', err);
+                        }
+                      }}
+                      style={{
+                        padding: '10px 14px',
+                        borderRadius: '10px',
+                        border: '1.5px solid #cbd5e1',
+                        fontSize: '13px',
+                        fontWeight: 600,
+                        color: '#0f172a',
+                        background: '#f8fafc',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <option value="none">Default (No Festival Theme)</option>
+                      <option value="christmas">🎄 Christmas Theme</option>
+                      <option value="diwali">🪔 Diwali Theme</option>
+                      <option value="holi">🎨 Holi Theme</option>
+                      <option value="newyear">🎉 New Year Theme</option>
+                      <option value="patriotic">🇮🇳 Republic / Independence Day</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <HeaderDashboard
+                activeSection={activeSection}
+                formData={formData}
+                setFormData={setFormData}
+                handleFieldChange={handleFieldChange}
+                persistSectionToDatabase={persistSectionToDatabase}
+                admin={admin}
+                setStatusMsg={setStatusMsg}
+              />
+            </>
           )}
 
           {/* FOOTER PAGE CMS SECTIONS (MODULAR COMPONENT) */}

@@ -228,6 +228,7 @@ function GlobalCanonicalTag({ siteData }) {
 import { VideoModalProvider } from './context/VideoModalContext';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import GlobalSeoSchema from './components/GlobalSeoSchema';
+import FestivalThemeOverlay from './components/FestivalThemeOverlay';
 import ProjectInquiryPopup from './components/ProjectInquiryPopup';
 
 // Legacy Product URL 301 Permanent Redirect Handler
@@ -291,6 +292,7 @@ function AppRoutes({ siteData, loadData }) {
       <GlobalScrollAnimation />
       <GlobalCanonicalTag siteData={siteData} />
       <GlobalSeoSchema />
+      <FestivalThemeOverlay theme={siteData?.festivalTheme?.activeTheme || siteData?.festivalTheme} />
       <WhatsAppFloat whatsAppUrl={siteData?.header?.whatsAppUrl} />
       <ProjectInquiryPopup siteData={siteData} />
       <Suspense fallback={
