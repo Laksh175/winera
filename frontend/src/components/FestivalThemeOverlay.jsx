@@ -126,6 +126,29 @@ export default function FestivalThemeOverlay({ theme }) {
           animation: none !important;
           transform: none !important;
         }
+        @media (max-width: 768px) {
+          html[data-festival-theme="christmas"] header,
+          html[data-festival-theme="christmas"] .site-header {
+            margin-top: 22px !important;
+          }
+          .winera-christmas-garland-frame {
+            max-height: 46px !important;
+            object-fit: cover !important;
+            object-position: top center !important;
+          }
+          .winera-christmas-waving-santa {
+            width: 110px !important;
+            left: 8px !important;
+          }
+          html[data-festival-theme="christmas"] main a[href*="wa.me"]::after,
+          html[data-festival-theme="christmas"] section a[href*="wa.me"]::after,
+          html[data-festival-theme="christmas"] a[class*="cta"]::after {
+            width: 40px !important;
+            height: 40px !important;
+            top: -18px !important;
+            right: -10px !important;
+          }
+        }
       `}</style>
       {/* Top Glowing String Lights (skip for Christmas since user prefers pine garland only) */}
       {activeTheme !== 'christmas' && (
@@ -199,6 +222,7 @@ export default function FestivalThemeOverlay({ theme }) {
           <img
             src="/Festive Christmas Garland Frame.png"
             alt=""
+            className="winera-christmas-garland-frame"
             style={{
               position: 'fixed',
               top: '-4px',
@@ -217,6 +241,7 @@ export default function FestivalThemeOverlay({ theme }) {
           <img
             src="/Waving Santa with Gift Sack.png"
             alt=""
+            className="winera-christmas-waving-santa"
             style={{
               position: 'fixed',
               bottom: 0,
