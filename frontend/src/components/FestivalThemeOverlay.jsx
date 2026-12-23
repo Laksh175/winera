@@ -99,7 +99,7 @@ export default function FestivalThemeOverlay({ theme }) {
         }
         html[data-festival-theme="christmas"] header,
         html[data-festival-theme="christmas"] .site-header {
-          margin-top: 38px !important;
+          margin-top: 32px !important;
         }
         html[data-festival-theme="christmas"] main a[href*="wa.me"],
         html[data-festival-theme="christmas"] section a[href*="wa.me"],
@@ -126,6 +126,63 @@ export default function FestivalThemeOverlay({ theme }) {
           animation: none !important;
           transform: none !important;
         }
+        .winera-christmas-garland-frame {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: auto;
+          display: block;
+          z-index: 99999;
+          pointer-events: none;
+          filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.2));
+        }
+        .winera-christmas-side-border {
+          position: fixed;
+          top: 0;
+          bottom: 0;
+          width: 34px;
+          background-image: url('/christmas-side-lights.png');
+          background-repeat: repeat-y;
+          background-position: right top;
+          background-size: 34px auto;
+          pointer-events: none;
+          z-index: 99996;
+        }
+        .winera-christmas-side-left {
+          left: 0;
+          transform: scaleX(-1);
+        }
+        .winera-christmas-side-right {
+          right: 0;
+        }
+        .winera-christmas-tree-corner {
+          position: fixed;
+          bottom: 0;
+          right: 0;
+          height: 360px;
+          width: auto;
+          pointer-events: none;
+          z-index: 99997;
+          filter: drop-shadow(-2px 0 10px rgba(0, 0, 0, 0.16));
+        }
+        @media (min-width: 769px) and (max-width: 1023px) {
+          html[data-festival-theme="christmas"] header,
+          html[data-festival-theme="christmas"] .site-header {
+            margin-top: 18px !important;
+          }
+          .winera-christmas-waving-santa {
+            width: 120px !important;
+            left: 10px !important;
+          }
+          .winera-christmas-tree-corner {
+            height: 240px !important;
+          }
+          .winera-christmas-side-border {
+            width: 26px !important;
+            background-size: 26px auto !important;
+          }
+        }
         @media (max-width: 768px) {
           html, body {
             overflow-x: clip !important;
@@ -135,17 +192,17 @@ export default function FestivalThemeOverlay({ theme }) {
           html[data-festival-theme="christmas"] .site-header {
             margin-top: 0 !important;
           }
-          .winera-christmas-garland-frame {
-            width: 100% !important;
-            left: 0 !important;
-            max-height: 28px !important;
-            object-fit: cover !important;
-            object-position: top center !important;
-          }
           .winera-christmas-waving-santa {
-            width: 78px !important;
+            width: 72px !important;
             left: 4px !important;
-            bottom: 4px !important;
+            bottom: 2px !important;
+          }
+          .winera-christmas-tree-corner {
+            height: 150px !important;
+          }
+          .winera-christmas-side-border {
+            width: 18px !important;
+            background-size: 18px auto !important;
           }
           html[data-festival-theme="christmas"] main a[href*="wa.me"]::after,
           html[data-festival-theme="christmas"] section a[href*="wa.me"]::after,
@@ -213,34 +270,26 @@ export default function FestivalThemeOverlay({ theme }) {
         )
       )}
 
-      {/* Christmas Extra Decor: Pine Garland Header Border + Left & Right Hanging Balls & Stars */}
+      {/* Christmas Extra Decor: Full-Edge Pine Garland Frame + Bottom-Left Waving Santa */}
       {activeTheme === 'christmas' && (
         <div
           style={{
             position: 'fixed',
-            top: 0,
-            left: 0,
-            width: '100%',
+            inset: 0,
+            overflow: 'hidden',
             pointerEvents: 'none',
             zIndex: 99999
           }}
         >
-          {/* Full-Width Festive Evergreen Garland Top Border (sits behind floating navbar) */}
+          {/* Left & Right Repeating Gold Bar + Fairy Lights Side Borders */}
+          <div className="winera-christmas-side-border winera-christmas-side-left" />
+          <div className="winera-christmas-side-border winera-christmas-side-right" />
+
+          {/* Full-Width Sharp Top-Only Festive Garland Border */}
           <img
-            src="/Festive Christmas Garland Frame.png"
+            src="/christmas-garland-top.png"
             alt=""
             className="winera-christmas-garland-frame"
-            style={{
-              position: 'fixed',
-              top: 0,
-              left: 0,
-              width: '100%',
-              height: 'auto',
-              display: 'block',
-              zIndex: 99999,
-              pointerEvents: 'none',
-              filter: 'drop-shadow(0 3px 8px rgba(0,0,0,0.22))'
-            }}
           />
 
           {/* Bottom-Left Seated Waving Santa */}
@@ -258,6 +307,13 @@ export default function FestivalThemeOverlay({ theme }) {
               zIndex: 99999,
               filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.25))'
             }}
+          />
+
+          {/* Bottom-Right Anchored Christmas Tree, Snowman, Gifts & Lantern */}
+          <img
+            src="/christmas-tree-corner.png"
+            alt=""
+            className="winera-christmas-tree-corner"
           />
         </div>
       )}

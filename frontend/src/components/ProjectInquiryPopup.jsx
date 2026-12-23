@@ -69,14 +69,24 @@ export default function ProjectInquiryPopup({ siteData }) {
       // Ignore storage access errors
     }
 
-    const timer = window.setTimeout(() => {
-      if (typeof document !== 'undefined' && document.body.style.overflow === 'hidden') {
-        return;
-      }
-      setIsOpen(true);
-    }, 4500);
+    let hasTriggered = false;
 
-    return () => window.clearTimeout(timer);
+    const handleScroll = () => {
+      if (hasTriggered) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 100 && scrollTop >= docHeight - 120) {
+        hasTriggered = true;
+        window.removeEventListener('scroll', handleScroll);
+        if (typeof document !== 'undefined' && document.body.style.overflow === 'hidden') {
+          return;
+        }
+        setIsOpen(true);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, [pathname, isExcludedRoute]);
 
   useEffect(() => {

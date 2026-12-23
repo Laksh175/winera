@@ -29,6 +29,19 @@ import { isValidVideoUrl } from '../utils/videoUtils';
 import { setNoIndexRobots, setDynamicJsonLd } from '../utils/seoDom';
 import SEO_SCHEMAS from '../data/seoSchemas';
 const bumpercarCtaBannerBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345647/winera_uploads/ncvfqvtbv4zdvf9cd4n7.jpg";
+const projectCtaBg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345675/winera_uploads/jk3i8dno06b01dvjhwvi.png";
+
+const renderProjectCtaTitle = (titleText, fallbackMarkup, accentColor = '#38bdf8') => {
+  const text = titleText !== undefined && titleText !== null && titleText !== '' ? titleText : fallbackMarkup;
+  if (typeof text !== 'string') return text;
+
+  const processed = text
+    .replace(/<cyan>(.*?)<\/cyan>/gi, `<span style="color: ${accentColor};">$1</span>`)
+    .replace(/\*(.*?)\*/g, '<span style="color: #ffcd00;">$1</span>')
+    .replace(/\n/g, '<br />');
+
+  return <span dangerouslySetInnerHTML={{ __html: processed }} />;
+};
 const projHulaboo = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345673/winera_uploads/a52mbp31belkkslptdal.jpg";
 const projNeon1 = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345675/winera_uploads/s8v6jwxs7eyoq877yeso.jpg";
 const projSoft1 = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345675/winera_uploads/olzpipldgl4mnb7c1y5q.jpg";
@@ -347,11 +360,13 @@ export default function ProjectDetail({ siteData }) {
   const [apiProject, setApiProject] = useState(null);
   const [projectLookupDone, setProjectLookupDone] = useState(false);
   const [dynamicProjects, setDynamicProjects] = useState([]);
+  const [visibleGalleryCount, setVisibleGalleryCount] = useState(9);
 
   useEffect(() => {
     let isMounted = true;
     setProjectLookupDone(false);
     setApiProject(null);
+    setVisibleGalleryCount(9);
     if (slug) {
       fetchProjectBySlug(slug)
         .then(res => {
@@ -1330,7 +1345,7 @@ export default function ProjectDetail({ siteData }) {
             maxWidth: '1000px',
             margin: '0 auto'
           }}>
-            {galleryImages.map((imgSrc, idx) => (
+            {galleryImages.slice(0, visibleGalleryCount).map((imgSrc, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 45, scale: 0.94 }}
@@ -1372,6 +1387,32 @@ export default function ProjectDetail({ siteData }) {
               </motion.div>
             ))}
           </div>
+
+          {galleryImages.length > visibleGalleryCount && (
+            <div style={{ textAlign: 'center', marginTop: '36px' }}>
+              <motion.button
+                type="button"
+                onClick={() => setVisibleGalleryCount((prev) => prev + 9)}
+                whileHover={{ y: -2, scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                style={{
+                  background: '#00a8ff',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '12px',
+                  padding: '13px 34px',
+                  fontFamily: "'Montserrat', sans-serif",
+                  fontSize: '15px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  boxShadow: '4px 4px 0px #ffcd00',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                Load More
+              </motion.button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -1503,6 +1544,56 @@ export default function ProjectDetail({ siteData }) {
 
       {/* 9. RELATED PRODUCTS SECTION */}
       <RelatedProductsSection sectionData={siteData?.projectRelated} />
+
+      {/* 10. CTA BANNER SECTION (Synced with Admin Panel → Projects Page → 3. Bottom CTA Graphic Banner) */}
+      <CtaBanner
+        showOverlay={false}
+        align="center"
+        buttonTheme="yellow"
+        titleFontSize="38px"
+        sectionPadding="40px 4vw 60px"
+        containerPadding="25px 40px"
+        showTextShadow={false}
+        bgUrl={
+          siteData?.projectCta?.bgUrl && !siteData.projectCta.bgUrl.includes('project-lastbg')
+            ? getValidImageUrl(siteData.projectCta.bgUrl, projectCtaBg)
+            : null
+        }
+        bgAlt={siteData?.projectCta?.bgAlt || "Planning a Game Zone of Your Own? Commercial Game Zone Setup Consultation - Winera"}
+        bg={projectCtaBg}
+        tagline={null}
+        title={
+          siteData?.projectCta?.title ? (
+            renderProjectCtaTitle(siteData.projectCta.title, "*Planning a Game Zone* <cyan>of Your Own?</cyan>", "#38bdf8")
+          ) : (
+            <>
+              <span style={{ color: '#ffcd00' }}>
+                Planning a Game Zone{' '}
+              </span>
+              <span style={{ color: '#38bdf8' }}>
+                of Your Own?
+              </span>
+            </>
+          )
+        }
+        subtitle={null}
+        description={
+          siteData?.projectCta?.description !== undefined
+            ? siteData.projectCta.description
+            : "Give us the space, and we'll deliver a complete game zone — planned, built, and ready to play. Your only job is to open the doors."
+        }
+        descriptionFontSize="19px"
+        buttonText={
+          siteData?.projectCta?.buttonText !== undefined
+            ? siteData.projectCta.buttonText
+            : "Get a Free Consultation"
+        }
+        buttonLink={
+          siteData?.projectCta?.buttonLink !== undefined
+            ? siteData.projectCta.buttonLink
+            : "https://wa.me/919157873576"
+        }
+      />
 
       {/* FOOTER */}
       <Footer footerData={footer} />
