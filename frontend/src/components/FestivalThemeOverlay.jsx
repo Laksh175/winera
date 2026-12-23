@@ -127,12 +127,18 @@ export default function FestivalThemeOverlay({ theme }) {
           transform: none !important;
         }
         @media (max-width: 768px) {
+          html, body {
+            overflow-x: hidden !important;
+            max-width: 100vw !important;
+          }
           html[data-festival-theme="christmas"] header,
           html[data-festival-theme="christmas"] .site-header {
-            margin-top: 22px !important;
+            margin-top: 0 !important;
           }
           .winera-christmas-garland-frame {
-            max-height: 46px !important;
+            width: 100% !important;
+            left: 0 !important;
+            max-height: 28px !important;
             object-fit: cover !important;
             object-position: top center !important;
           }
@@ -226,10 +232,9 @@ export default function FestivalThemeOverlay({ theme }) {
             className="winera-christmas-garland-frame"
             style={{
               position: 'fixed',
-              top: '-4px',
-              left: '-1vw',
-              width: '102vw',
-              maxWidth: 'none',
+              top: 0,
+              left: 0,
+              width: '100%',
               height: 'auto',
               display: 'block',
               zIndex: 99999,
