@@ -1231,16 +1231,151 @@ export async function getStaticPageSeoData(rawPath) {
         'image': toAbsoluteUrl(b.imageUrl || b.image, DEFAULT_IMAGE)
       }));
     } else if (p === '/') {
+      const [
+        heroSecRaw,
+        statsHeaderRaw,
+        statsRaw,
+        aboutHomeRaw,
+        productsHomeRaw,
+        partnerHomeRaw,
+        industriesHeaderRaw,
+        processHomeRaw,
+        whyChooseUsRaw,
+        faqsHeaderRaw,
+        faqsRaw
+      ] = await Promise.all([
+        getCmsSection('hero'),
+        getCmsSection('statsHeader'),
+        getCmsSection('stats'),
+        getCmsSection('aboutHome'),
+        getCmsSection('productsHome'),
+        getCmsSection('partnerHome'),
+        getCmsSection('industriesHeader'),
+        getCmsSection('processHome'),
+        getCmsSection('whyChooseUs'),
+        getCmsSection('faqsHeader'),
+        getCmsSection('faqs')
+      ]);
+
+      const heroSec = heroSecRaw || defaultSiteData?.hero || {};
+      const statsHeader = statsHeaderRaw || defaultSiteData?.statsHeader || {};
+      const statsList = Array.isArray(statsRaw) && statsRaw.length > 0 ? statsRaw : (Array.isArray(defaultSiteData?.stats) ? defaultSiteData.stats : []);
+      const aboutHome = aboutHomeRaw || defaultSiteData?.aboutHome || {};
+      const productsHome = productsHomeRaw || defaultSiteData?.productsHome || {};
+      const partnerHome = partnerHomeRaw || defaultSiteData?.partnerHome || {};
+      const industriesHeader = industriesHeaderRaw || defaultSiteData?.industriesHeader || {};
+      const processHome = processHomeRaw || defaultSiteData?.processHome || {};
+      const whyChooseUs = whyChooseUsRaw || defaultSiteData?.whyChooseUs || {};
+      const faqsHeader = faqsHeaderRaw || defaultSiteData?.faqsHeader || {};
+      const faqsList = Array.isArray(faqsRaw) && faqsRaw.length > 0
+        ? faqsRaw
+        : (Array.isArray(defaultSiteData?.faqs) ? defaultSiteData.faqs : []);
+
+      const cleanText = (val) => escapeAttr(cleanHeading(val || ''));
+      const activeOnly = (arr) => (Array.isArray(arr) ? arr.filter(x => x && x.isActive !== false && x.status !== 'inactive') : []);
+
+      // Hero text
+      const heroDesc = cleanHeading(heroSec.description || heroSec.subtitle || desc);
+
+      // Stats HTML
+      const statsItemsHtml = activeOnly(statsList).map(s => {
+        const num = cleanText(s.number || s.value || '');
+        const label = cleanText(s.label || s.title || '');
+        return num || label ? `<li><strong>${num}</strong> ${label}</li>` : '';
+      }).filter(Boolean).join('');
+
+      // About HTML
+      const aboutFeatsHtml = activeOnly(aboutHome.features).map(f => {
+        const label = typeof f === 'string' ? f : (f.title || f.text || f.label || '');
+        return label ? `<li>${cleanText(label)}</li>` : '';
+      }).filter(Boolean).join('');
+
+      // Products HTML
+      const productCardsHtml = activeOnly(productsHome.cardsList).map(card => {
+        const cTitle = cleanText(card.title || card.name || '');
+        const cDesc = cleanText(card.desc || card.description || '');
+        const rawLink = (card.link || card.url || '').trim();
+        const cLink = rawLink.startsWith('/products/') ? rawLink.replace('/products/', '/product/') : rawLink;
+        return cTitle
+          ? `<article><h3>${cLink ? `<a href="${escapeAttr(cLink)}">${cTitle}</a>` : cTitle}</h3>${cDesc ? `<p>${cDesc}</p>` : ''}</article>`
+          : '';
+      }).filter(Boolean).join('');
+
+      // Partner boxes HTML
+      const partnerBoxesHtml = [
+        partnerHome.box1Title || partnerHome.box1Desc
+          ? `<article><h3>${cleanText(partnerHome.box1Title)}</h3><p>${cleanText(partnerHome.box1Desc)}</p></article>`
+          : '',
+        partnerHome.box2Title || partnerHome.box2Desc
+          ? `<article><h3>${cleanText(partnerHome.box2Title)}</h3><p>${cleanText(partnerHome.box2Desc)}</p></article>`
+          : ''
+      ].filter(Boolean).join('');
+
+      // Industries HTML
+      const industriesHtml = activeOnly(industriesHeader.items).map(ind => {
+        const iTitle = typeof ind === 'string' ? ind : (ind.title || ind.name || '');
+        const iDesc = typeof ind === 'object' ? (ind.desc || ind.description || '') : '';
+        return iTitle ? `<li><strong>${cleanText(iTitle)}</strong>${iDesc ? ` — ${cleanText(iDesc)}` : ''}</li>` : '';
+      }).filter(Boolean).join('');
+
+      // Process HTML
+      const processHtml = activeOnly(processHome.cards).map(step => {
+        const sTitle = cleanText(step.title || step.name || '');
+        const sDesc = cleanText(step.desc || step.description || '');
+        return sTitle ? `<article><h3>${sTitle}</h3>${sDesc ? `<p>${sDesc}</p>` : ''}</article>` : '';
+      }).filter(Boolean).join('');
+
+      // Why Choose Us HTML
+      const whyHtml = activeOnly(whyChooseUs.items).map(item => {
+        const wTitle = cleanText(item.title || item.name || '');
+        const wDesc = cleanText(item.desc || item.description || '');
+        return wTitle ? `<article><h3>${wTitle}</h3>${wDesc ? `<p>${wDesc}</p>` : ''}</article>` : '';
+      }).filter(Boolean).join('');
+
+      // Live FAQs HTML (exact same data from MongoDB Admin Panel)
+      const normalizedFaqs = activeOnly(faqsList)
+        .map(f => ({
+          q: cleanHeading(f.q || f.question || ''),
+          a: cleanHeading(f.a || f.answer || '')
+        }))
+        .filter(f => f.q && f.a);
+
+      const faqsHtml = normalizedFaqs.map(f => `
+        <article>
+          <h3>${escapeAttr(f.q)}</h3>
+          <p>${escapeAttr(f.a)}</p>
+        </article>
+      `).join('');
+
+      // Keep FAQPage JSON-LD schema dynamically synced with the exact same live FAQs from MongoDB
+      if (schema && Array.isArray(schema['@graph']) && normalizedFaqs.length > 0) {
+        const clonedSchema = JSON.parse(JSON.stringify(schema));
+        const faqNode = clonedSchema['@graph'].find(node =>
+          node && (node['@type'] === 'FAQPage' || (typeof node['@id'] === 'string' && node['@id'].endsWith('#faq')))
+        );
+        if (faqNode) {
+          faqNode.mainEntity = normalizedFaqs.map(f => ({
+            '@type': 'Question',
+            'name': f.q,
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': f.a
+            }
+          }));
+        }
+        schema = clonedSchema;
+      }
+
       bodyHtml = `
-        <header style="padding:24px;">
+        <header style="padding:24px;max-width:1200px;margin:0 auto;">
           <h1>${escapeAttr(h1)}</h1>
-          <p>${escapeAttr(desc)}</p>
-          <nav>
+          <p>${escapeAttr(heroDesc)}</p>
+          <nav aria-label="Primary Navigation">
             <ul>
               <li><a href="/">Home</a></li>
               <li><a href="/why-us">About Us</a></li>
               <li><a href="/contact">Contact Us</a></li>
-              <li><a href="/blog">Blogs & Insights</a></li>
+              <li><a href="/blog">Blogs &amp; Insights</a></li>
               <li><a href="/project">Projects</a></li>
               <li><a href="/resource/roi">ROI Blueprint</a></li>
               <li><a href="/resource/safety-standards">Safety Standards</a></li>
@@ -1257,6 +1392,16 @@ export async function getStaticPageSeoData(rawPath) {
             </ul>
           </nav>
         </header>
+        <main style="padding:24px;max-width:1200px;margin:0 auto;">
+          ${statsItemsHtml ? `<section><h2>${cleanText(statsHeader.title || 'Company Stats')}</h2>${statsHeader.description ? `<p>${cleanText(statsHeader.description)}</p>` : ''}<ul>${statsItemsHtml}</ul></section>` : ''}
+          ${(aboutHome.title || aboutHome.paragraph1) ? `<section><h2>${cleanText(aboutHome.title || 'About Winera International')}</h2>${aboutHome.paragraph1 ? `<p>${cleanText(aboutHome.paragraph1)}</p>` : ''}${aboutHome.paragraph2 ? `<p>${cleanText(aboutHome.paragraph2)}</p>` : ''}${aboutFeatsHtml ? `<ul>${aboutFeatsHtml}</ul>` : ''}</section>` : ''}
+          ${productCardsHtml ? `<section><h2>${cleanText(productsHome.title || 'Our Best Products')}</h2>${productsHome.subtitle ? `<p>${cleanText(productsHome.subtitle)}</p>` : ''}${productCardsHtml}</section>` : ''}
+          ${partnerBoxesHtml ? `<section><h2>${cleanText(partnerHome.title || 'Your Partner in Building a Profitable Game Zone')}</h2>${partnerHome.subtitle ? `<p>${cleanText(partnerHome.subtitle)}</p>` : ''}${partnerBoxesHtml}</section>` : ''}
+          ${industriesHtml ? `<section><h2>${cleanText(industriesHeader.title || 'Industries We Serve')}</h2>${industriesHeader.subtitle ? `<p>${cleanText(industriesHeader.subtitle)}</p>` : ''}<ul>${industriesHtml}</ul></section>` : ''}
+          ${processHtml ? `<section><h2>${cleanText(processHome.title || 'Our Working Process')}</h2>${processHome.subtitle ? `<p>${cleanText(processHome.subtitle)}</p>` : ''}${processHtml}</section>` : ''}
+          ${whyHtml ? `<section><h2>${cleanText(whyChooseUs.title || 'Why Choose Us')}</h2>${whyChooseUs.subtitle ? `<p>${cleanText(whyChooseUs.subtitle)}</p>` : ''}${whyHtml}</section>` : ''}
+          ${faqsHtml ? `<section><h2>${cleanText(faqsHeader.title || 'Frequently Asked Questions')}</h2>${faqsHtml}</section>` : ''}
+        </main>
       `;
     } else if (p === '/project') {
       const projects = await getMergedActiveProjects();
