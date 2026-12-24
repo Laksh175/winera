@@ -251,22 +251,41 @@ export const updateBlog = async (req, res) => {
   try {
     const { id } = req.params;
     const data = { ...req.body };
-    const isNum = !isNaN(Number(id));
+    const bodyId = data._id ? String(data._id) : null;
+    delete data._id; // Never attempt to modify immutable _id in $set
+
+    const isNum = id !== '' && !isNaN(Number(id));
+    const bodyNumericId = data.id !== undefined && data.id !== '' && !isNaN(Number(data.id)) ? Number(data.id) : null;
+    const matchOr = [];
+
+    if (id.match(/^[0-9a-fA-F]{24}$/)) matchOr.push({ _id: id });
+    if (bodyId && bodyId.match(/^[0-9a-fA-F]{24}$/) && bodyId !== id) matchOr.push({ _id: bodyId });
+    if (id) matchOr.push({ slug: id });
+    if (data.slug && data.slug !== id) matchOr.push({ slug: data.slug });
+    if (isNum) matchOr.push({ id: Number(id) });
+    if (bodyNumericId !== null && bodyNumericId !== Number(id)) matchOr.push({ id: bodyNumericId });
 
     let updated = await Blog.findOneAndUpdate(
-      {
-        $or: [
-          ...(id.match(/^[0-9a-fA-F]{24}$/) ? [{ _id: id }] : []),
-          { slug: id },
-          ...(isNum ? [{ id: Number(id) }] : [])
-        ]
-      },
+      { $or: matchOr },
       { $set: data },
       { new: true }
     );
 
+    // Fallback: if the blog exists in Content.blogPosts (or admin is saving a synced post missing from Blog collection),
+    // create/sync it into the Blog collection instead of failing with 404.
     if (!updated) {
-      return res.status(404).json({ success: false, message: 'Blog post not found to update' });
+      if (!data.slug) {
+        data.slug = (data.title || id || `blog-${Date.now()}`).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      }
+      if (!data.id) {
+        const highestId = await Blog.findOne().sort({ id: -1 }).select('id');
+        data.id = (highestId?.id || 0) + 1;
+      }
+      if (data.title || data.slug) {
+        updated = await Blog.create(data);
+      } else {
+        return res.status(404).json({ success: false, message: 'Blog post not found to update' });
+      }
     }
 
     // Sync to Content model blogPosts
@@ -274,9 +293,13 @@ export const updateBlog = async (req, res) => {
       const contentDoc = await Content.findOne({ sectionKey: 'blogPosts' });
       if (contentDoc && Array.isArray(contentDoc.data)) {
         const idx = contentDoc.data.findIndex(p =>
-          String(p._id) === String(updated._id) ||
-          String(p.id) === String(updated.id) ||
-          p.slug === updated.slug
+          p && (
+            String(p._id) === String(updated._id) ||
+            (bodyId && String(p._id) === bodyId) ||
+            String(p.id) === String(updated.id) ||
+            p.slug === updated.slug ||
+            p.slug === id
+          )
         );
         if (idx !== -1) {
           contentDoc.data[idx] = updated.toObject();

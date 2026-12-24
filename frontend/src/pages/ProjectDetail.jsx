@@ -778,7 +778,9 @@ export default function ProjectDetail({ siteData }) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, [slug]);
 
+  useEffect(() => {
     if (isMissingProject) {
       setDynamicJsonLd(null);
       return;
@@ -1389,28 +1391,17 @@ export default function ProjectDetail({ siteData }) {
           </div>
 
           {galleryImages.length > visibleGalleryCount && (
-            <div style={{ textAlign: 'center', marginTop: '36px' }}>
-              <motion.button
-                type="button"
-                onClick={() => setVisibleGalleryCount((prev) => prev + 9)}
-                whileHover={{ y: -2, scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                style={{
-                  background: '#00a8ff',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '12px',
-                  padding: '13px 34px',
-                  fontFamily: "'Montserrat', sans-serif",
-                  fontSize: '15px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  boxShadow: '4px 4px 0px #ffcd00',
-                  transition: 'all 0.2s ease'
-                }}
-              >
-                Load More
-              </motion.button>
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '36px' }}>
+              <div className="winera-cyan-cta-wrapper">
+                <button
+                  type="button"
+                  className="winera-cyan-cta-btn"
+                  onClick={() => setVisibleGalleryCount((prev) => prev + 9)}
+                  style={{ padding: '12px 36px', fontSize: '15.5px', cursor: 'pointer' }}
+                >
+                  <span>Load More</span>
+                </button>
+              </div>
             </div>
           )}
         </div>
