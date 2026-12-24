@@ -354,6 +354,9 @@ function AppRoutes({ siteData, loadData }) {
           {/* 13. Laser Tag (Canonical /product/laser-tag) */}
           <Route path="/product/laser-tag" element={<LaserTag siteData={siteData} />} />
 
+          {/* Plural /product/bumper-cars redirect -> canonical /product/bumper-car */}
+          <Route path="/product/bumper-cars" element={<Navigate to="/product/bumper-car" replace />} />
+
           {/* Product Detail Dynamic Route (Canonical /product/:slug) */}
           <Route path="/product/:slug" element={<ArcadeGameDetail siteData={siteData} />} />
 

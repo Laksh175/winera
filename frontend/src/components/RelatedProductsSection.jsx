@@ -99,9 +99,10 @@ export default function RelatedProductsSection({
     const finalImg = getUpgradedImg(item.title, item.img || item.image || item.imgUrl, fallback);
     return {
       title: item.title,
-      link: item.link
+      link: (item.link
         ? item.link.replace(/^\/products\//, '/product/')
-        : `/product/${(item.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+        : `/product/${(item.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+      ).replace(/^\/product\/bumper-cars\/?$/i, '/product/bumper-car'),
       img: finalImg,
       imgAlt: item.imgAlt || item.alt || '',
       isActive: item.isActive !== false && item.status !== 'inactive',
