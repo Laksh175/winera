@@ -3,8 +3,12 @@
   "host": {
     "displayName": "Winera International Pvt. Ltd.",
     "identifier": "https://winera.in",
-    "documentationUrl": "https://winera.in/about",
-    "logoUrl": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345673/winera_uploads/dqjnjhybdtibqy4soznu.png"
+    "documentationUrl": "https://winera.in/why-us",
+    "logoUrl": "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345673/winera_uploads/dqjnjhybdtibqy4soznu.png",
+    "email": "info@winera.in",
+    "telephone": "+91-9157873576",
+    "foundingDate": "2014",
+    "headquarters": "Office No. 1011, 10th Floor, Millennium Business Hub, Opp. Sarthana Jakat Naka, Nana Varachha, Surat, Gujarat 395013, India"
   },
   "entries": [
     {
@@ -12,129 +16,205 @@
       "displayName": "Turnkey Commercial Game Zone Setup",
       "type": "text/html",
       "url": "https://winera.in/",
-      "description": "End-to-end commercial game zone design, 2D/3D arena layout, equipment manufacturing, and installation across India.",
+      "description": "End-to-end commercial game zone design, 2D/3D arena layout, equipment supply, and on-site installation across 50+ cities in India.",
       "representativeQueries": [
         "Setup commercial game zone in India",
-        "Cost to open indoor amusement park"
+        "Game zone equipment manufacturer in India",
+        "What is Winera International"
       ],
-      "tags": [
-        "game-zone",
-        "amusement-park",
-        "turnkey",
-        "setup"
-      ]
+      "tags": ["game-zone", "amusement-park", "turnkey", "setup", "winera"]
+    },
+    {
+      "identifier": "urn:air:winera.in:catalog:about",
+      "displayName": "About Winera International (Why Us)",
+      "type": "text/html",
+      "url": "https://winera.in/why-us",
+      "description": "Winera International Pvt. Ltd., established in 2014 in Surat, Gujarat — B2B manufacturer and turnkey supplier with nationwide installation and after-sales service.",
+      "representativeQueries": [
+        "Who is Winera International Pvt Ltd",
+        "Winera International Surat contact details"
+      ],
+      "tags": ["about", "company", "surat", "b2b"]
+    },
+    {
+      "identifier": "urn:air:winera.in:catalog:projects",
+      "displayName": "Completed Turnkey Projects Portfolio",
+      "type": "text/html",
+      "url": "https://winera.in/project",
+      "description": "Real commercial game zones, bowling alleys, VR zones, and soft play venues completed by Winera International across Surat, Mumbai, Bangalore, Gurugram, Morbi, Vapi, and more.",
+      "representativeQueries": [
+        "Winera International completed projects",
+        "Bowling alley and game zone case studies India"
+      ],
+      "tags": ["projects", "portfolio", "case-studies", "india"]
     },
     {
       "identifier": "urn:air:winera.in:catalog:trampoline-park",
       "displayName": "Commercial Trampoline Park Equipment",
       "type": "text/html",
-      "url": "https://winera.in/trampoline-park",
+      "url": "https://winera.in/product/trampoline-park",
       "description": "Custom indoor commercial trampoline parks with foam pits, ninja warrior courses, slam dunk hoops, and ASTM/EN-1176 safety compliance.",
       "representativeQueries": [
         "Buy commercial trampoline park equipment",
         "Trampoline park manufacturer in India"
       ],
-      "tags": [
-        "trampoline-park",
-        "indoor-play",
-        "amusement-rides"
-      ]
+      "tags": ["trampoline-park", "indoor-play", "amusement-rides"]
     },
     {
       "identifier": "urn:air:winera.in:catalog:bowling-alley",
       "displayName": "Commercial Bowling Alley Setup",
       "type": "text/html",
-      "url": "https://winera.in/bowling-alley",
+      "url": "https://winera.in/product/bowling-alley",
       "description": "Energy-efficient modern string pinsetter bowling alleys, duckpin bowling, and automatic live scoring displays.",
       "representativeQueries": [
         "Setup bowling alley in India",
         "Commercial bowling equipment manufacturer"
       ],
-      "tags": [
-        "bowling",
-        "string-pinsetter",
-        "game-zone"
-      ]
+      "tags": ["bowling", "string-pinsetter", "game-zone"]
     },
     {
       "identifier": "urn:air:winera.in:catalog:soft-play",
       "displayName": "Indoor Modular Soft Play Equipment",
       "type": "text/html",
-      "url": "https://winera.in/soft-play",
+      "url": "https://winera.in/product/soft-play",
       "description": "Modular toddler indoor soft play structures, high-density non-toxic foam padding, ball pits, and safety obstacle arenas.",
       "representativeQueries": [
         "Soft play equipment manufacturer India",
         "Kids indoor play area setup"
       ],
-      "tags": [
-        "soft-play",
-        "toddler-play",
-        "kids-arena"
-      ]
+      "tags": ["soft-play", "toddler-play", "kids-arena"]
     },
     {
       "identifier": "urn:air:winera.in:catalog:arcade-games",
       "displayName": "Commercial Arcade Game Machines",
       "type": "text/html",
-      "url": "https://winera.in/arcade-game",
-      "description": "Commercial coin-operated redemption games, claw crane machines, racing simulators, and basketball shootouts.",
+      "url": "https://winera.in/product/arcade-games",
+      "description": "Commercial coin, card, and ticket-operated redemption games, claw crane machines, racing simulators, air hockey tables, and basketball shootouts.",
       "representativeQueries": [
         "Commercial arcade game machines for sale India",
         "Arcade game zone equipment supplier"
       ],
-      "tags": [
-        "arcade",
-        "redemption-games",
-        "simulators"
-      ]
+      "tags": ["arcade", "redemption-games", "simulators"]
     },
     {
       "identifier": "urn:air:winera.in:catalog:vr-games",
-      "displayName": "VR & AR Commercial Gaming Machines",
+      "displayName": "Commercial VR Gaming Machines",
       "type": "text/html",
-      "url": "https://winera.in/vr-games",
+      "url": "https://winera.in/product/vr-games",
       "description": "9D VR motion cinema pods, 360-degree roller coaster flight simulators, and multiplayer virtual reality shooting platforms.",
       "representativeQueries": [
         "Commercial VR games manufacturer India",
         "Setup VR gaming zone"
       ],
-      "tags": [
-        "vr-games",
-        "virtual-reality",
-        "motion-simulators"
-      ]
+      "tags": ["vr-games", "virtual-reality", "motion-simulators"]
+    },
+    {
+      "identifier": "urn:air:winera.in:catalog:ar-games",
+      "displayName": "Commercial AR Interactive Games",
+      "type": "text/html",
+      "url": "https://winera.in/product/ar-games",
+      "description": "Augmented reality interactive walls, sand tables, and floor projection systems for family entertainment centers.",
+      "representativeQueries": [
+        "Interactive AR games supplier India",
+        "Augmented reality kids play zone"
+      ],
+      "tags": ["ar-games", "augmented-reality", "interactive"]
     },
     {
       "identifier": "urn:air:winera.in:catalog:bumper-cars",
       "displayName": "Commercial Bumper Cars Setup",
       "type": "text/html",
-      "url": "https://winera.in/bumper-car",
+      "url": "https://winera.in/product/bumper-car",
       "description": "Battery-operated and floor-grid commercial bumper cars with LED illumination and safety rubber bumpers.",
       "representativeQueries": [
         "Buy commercial bumper cars in India",
         "Bumper car ride manufacturer"
       ],
-      "tags": [
-        "bumper-car",
-        "amusement-rides",
-        "game-zone"
-      ]
+      "tags": ["bumper-car", "amusement-rides", "game-zone"]
+    },
+    {
+      "identifier": "urn:air:winera.in:catalog:laser-tag",
+      "displayName": "Turnkey Laser Tag Arenas",
+      "type": "text/html",
+      "url": "https://winera.in/product/laser-tag",
+      "description": "Turnkey laser tag combat arena design, wireless vests, phasers, live leaderboards, and maze rooms.",
+      "representativeQueries": [
+        "Laser tag arena setup India",
+        "Commercial laser tag equipment supplier"
+      ],
+      "tags": ["laser-tag", "combat-arena", "fec"]
+    },
+    {
+      "identifier": "urn:air:winera.in:catalog:amusement-park",
+      "displayName": "Commercial Amusement Park Rides",
+      "type": "text/html",
+      "url": "https://winera.in/product/amusement-park",
+      "description": "Commercial trackless trains, carousel rides, and family amusement rides for malls and entertainment parks.",
+      "representativeQueries": [
+        "Indoor amusement park rides supplier India",
+        "Commercial kiddie rides manufacturer"
+      ],
+      "tags": ["amusement-park", "rides", "family-entertainment"]
+    },
+    {
+      "identifier": "urn:air:winera.in:catalog:hypergrid",
+      "displayName": "Hypergrid Interactive LED Floor",
+      "type": "text/html",
+      "url": "https://winera.in/product/hypergrid",
+      "description": "High-footfall interactive LED dynamic floor tile games with smart pressure sensors.",
+      "representativeQueries": [
+        "Hypergrid LED floor game India",
+        "Interactive floor tile game supplier"
+      ],
+      "tags": ["hypergrid", "led-floor", "interactive"]
     },
     {
       "identifier": "urn:air:winera.in:catalog:roi-blueprint",
       "displayName": "Commercial Game Zone ROI Blueprint",
       "type": "text/html",
-      "url": "https://winera.in/roi",
+      "url": "https://winera.in/resource/roi",
       "description": "Customized revenue calculation, monthly footfall estimates, upkeep cost breakdown, and break-even timeline for entertainment venues.",
       "representativeQueries": [
         "Game zone business profit margin in India",
         "ROI of trampoline park"
       ],
-      "tags": [
-        "roi",
-        "business-plan",
-        "feasibility"
-      ]
+      "tags": ["roi", "business-plan", "feasibility"]
+    },
+    {
+      "identifier": "urn:air:winera.in:catalog:safety-standards",
+      "displayName": "Safety Standards & Compliance",
+      "type": "text/html",
+      "url": "https://winera.in/resource/safety-standards",
+      "description": "EN-1176 / ASTM safety compliance, fire-retardant materials, CE-certified electronics, and quality inspection protocols.",
+      "representativeQueries": [
+        "Game zone safety standards in India",
+        "EN-1176 soft play compliance Winera"
+      ],
+      "tags": ["safety", "certifications", "compliance"]
+    },
+    {
+      "identifier": "urn:air:winera.in:catalog:blog",
+      "displayName": "Winera Blog & Industry Guides",
+      "type": "text/html",
+      "url": "https://winera.in/blog",
+      "description": "Guides on game zone setup cost in India, bowling alley price per lane, soft play vs trampoline park comparisons, and safety compliance.",
+      "representativeQueries": [
+        "Bowling alley setup cost in India",
+        "How to start a game zone in India"
+      ],
+      "tags": ["blog", "guides", "cost", "india"]
+    },
+    {
+      "identifier": "urn:air:winera.in:catalog:contact",
+      "displayName": "Contact Winera International",
+      "type": "text/html",
+      "url": "https://winera.in/contact",
+      "description": "Direct inquiry via form, email (info@winera.in), phone, or WhatsApp (+91 91578 73576 / +91 94289 89488 / +91 95123 56766) for quotes and consultation.",
+      "representativeQueries": [
+        "Winera International phone number and email",
+        "Contact Winera for game zone quote"
+      ],
+      "tags": ["contact", "quote", "consultation", "whatsapp"]
     }
   ]
 }

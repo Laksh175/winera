@@ -1,5 +1,5 @@
-# Robots.txt for https://www.winera.in/
-# Purpose: Crawl control for search engines & AI bots
+# Robots.txt for https://winera.in/
+# Purpose: Crawl control for search engines, SEO tools & AI bots
 
 # =========================
 # AI & Search Bots
@@ -14,7 +14,28 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckAssistBot
 Allow: /
 
 User-agent: FirecrawlAgent
@@ -36,6 +57,19 @@ User-agent: CloudBot
 Allow: /
 
 User-agent: Gemini
+Allow: /
+
+# =========================
+# SEO Audit Tools
+# =========================
+
+User-agent: SemrushBot
+Allow: /
+
+User-agent: SemrushBot-SA
+Allow: /
+
+User-agent: AhrefsBot
 Allow: /
 
 # =========================

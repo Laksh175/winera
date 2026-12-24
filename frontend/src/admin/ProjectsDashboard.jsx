@@ -527,8 +527,21 @@ export default function ProjectsDashboard({
                                   setFormData(prev => ({ ...prev, projectItems: updatedList, builtProjects: updatedBuilt }));
 
                                   try {
-                                    await updateSectionContent('projectItems', updatedList, admin.token);
-                                    await refreshContent();
+                                    const statusPatch = {
+                                      slug: item.slug || item.id,
+                                      isActive: newStatus === 'active',
+                                      status: newStatus,
+                                      scheduledAt: isScheduled ? (schedAt || item.scheduledAt) : (newStatus === 'active' ? null : item.scheduledAt)
+                                    };
+                                    await mutateContentItem({
+                                      sectionKey: 'projectItems',
+                                      action: 'update',
+                                      item: statusPatch,
+                                      matchKey: 'slug',
+                                      matchValue: item.slug || item.id,
+                                      index: targetIdx
+                                    }, admin.token);
+                                    await refreshContent(true, true);
                                     if (isScheduled) {
                                       const dateDisplay = updatedItem.scheduledAt ? new Date(updatedItem.scheduledAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }) : 'scheduled time';
                                       setStatusMsg(`⏰ Project '${item.name || 'item'}' scheduled for ${dateDisplay}! It will auto-publish automatically.`);
@@ -1500,8 +1513,21 @@ export default function ProjectsDashboard({
                   setScheduleModal(null);
 
                   try {
-                    await updateSectionContent('projectItems', currentList, admin.token);
-                    await refreshContent();
+                    const statusPatch = {
+                      slug: item.slug || item.id,
+                      isActive: false,
+                      status: 'scheduled',
+                      scheduledAt: schedIso
+                    };
+                    await mutateContentItem({
+                      sectionKey: 'projectItems',
+                      action: 'update',
+                      item: statusPatch,
+                      matchKey: 'slug',
+                      matchValue: item.slug || item.id,
+                      index: targetIdx
+                    }, admin.token);
+                    await refreshContent(true, true);
                     const dateDisplay = new Date(schedIso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
                     setStatusMsg(`⏰ Project '${item.name}' scheduled for ${dateDisplay}! It will automatically publish.`);
                   } catch (err) {

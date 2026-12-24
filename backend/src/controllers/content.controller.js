@@ -3296,25 +3296,35 @@ export const mutateContentItem = async (req, res) => {
             await builtDoc.save();
           }
         } else if (item) {
+          const updateFields = { ...item, slug: itemSlug, id: item.id || itemSlug };
+          // Only allow upsert when adding a full project or when name is present;
+          // partial updates (e.g. status toggle) must never overwrite missing fields or create incomplete docs.
+          const allowUpsert = action === 'add' || Boolean(item.name);
           await Project.findOneAndUpdate(
             { $or: [{ slug: itemSlug }, { id: item.id || itemSlug }] },
-            { $set: { ...item, slug: itemSlug, id: item.id || itemSlug } },
-            { upsert: true }
+            { $set: updateFields },
+            { upsert: allowUpsert }
           );
 
           // Also sync builtProjects item status and image
           const builtDoc = await Content.findOne({ sectionKey: 'builtProjects' });
           if (builtDoc && Array.isArray(builtDoc.data)) {
-            const bIdx = builtDoc.data.findIndex(b => (b.slug && item.slug && b.slug === item.slug) || (b.name && item.name && b.name.toLowerCase() === item.name.toLowerCase()));
+            const bIdx = builtDoc.data.findIndex(b =>
+              (b.slug && itemSlug && b.slug === itemSlug) ||
+              (b.slug && item.slug && b.slug === item.slug) ||
+              (b.name && item.name && b.name.toLowerCase() === item.name.toLowerCase())
+            );
             if (bIdx !== -1) {
-              const isItemActive = item.isActive !== false && item.status !== 'inactive';
+              const isItemActive = item.status === 'active' || (item.isActive !== false && item.status !== 'inactive' && item.status !== 'scheduled');
+              const newStatus = item.status || (isItemActive ? 'active' : 'inactive');
               const newImg = item.img || item.imageUrl || builtDoc.data[bIdx].img;
               builtDoc.data[bIdx] = {
                 ...builtDoc.data[bIdx],
                 img: newImg,
                 imageUrl: newImg,
                 isActive: isItemActive,
-                status: isItemActive ? 'active' : 'inactive'
+                status: newStatus,
+                ...(item.scheduledAt !== undefined ? { scheduledAt: item.scheduledAt } : {})
               };
               builtDoc.markModified('data');
               await builtDoc.save();
