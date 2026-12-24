@@ -864,16 +864,7 @@ export default function Home({ siteData }) {
           clientLogos={siteData?.channelPartners}
           title={siteData?.channelPartnersHeader?.title || "*Our Channel* Partners"}
           subtitle={siteData?.channelPartnersHeader?.subtitle || ""}
-          defaultList={[
-            { name: "NETFLIX", text: "NETFLIX", font: "900" },
-            { name: "DISNEY", text: "DISNEY", font: "900" },
-            { name: "SONY", text: "SONY", font: "900" },
-            { name: "WARNER", text: "WARNER", font: "900" },
-            { name: "NETFLIX2", text: "NETFLIX", font: "900" },
-            { name: "DISNEY2", text: "DISNEY", font: "900" },
-            { name: "SONY2", text: "SONY", font: "900" },
-            { name: "WARNER2", text: "WARNER", font: "900" }
-          ]}
+          defaultList={[]}
         />
 
         <section id="products" className="winera-products-section winera-reveal" style={{
