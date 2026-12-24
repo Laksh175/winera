@@ -784,6 +784,101 @@ export async function getBlogSeoData(slug) {
   };
 }
 
+// Extract human-readable text from Admin CMS section objects for non-JS crawlers (Semrush / AI bots).
+// Skips URLs, images, IDs, colors, booleans, and SEO meta keys so only genuine page content is rendered.
+const CMS_SKIP_KEY_RE = /(img|image|logo|icon|url|link|slug|alt|color|bg|background|video|brochure|pdf|canonical|meta|seo|waMessage|waText|btn|button|target|theme|id$|_id)/i;
+const CMS_VALUE_SKIP_RE = /^(https?:\/\/|\/assets\/|\/uploads\/|data:|#[0-9a-f]{3,8}$)/i;
+
+function renderCmsValueToHtml(value, depth = 0) {
+  if (depth > 4 || value === null || value === undefined) return '';
+  if (typeof value === 'string') {
+    const clean = cleanHeading(value);
+    if (!clean || clean.length < 3 || CMS_VALUE_SKIP_RE.test(clean)) return '';
+    return `<p>${escapeAttr(clean)}</p>`;
+  }
+  if (Array.isArray(value)) {
+    const items = value
+      .filter(item => item !== null && item !== undefined && (typeof item !== 'object' || (item.isActive !== false && item.status !== 'inactive')))
+      .map(item => {
+        if (typeof item === 'string') {
+          const clean = cleanHeading(item);
+          return clean && clean.length >= 2 && !CMS_VALUE_SKIP_RE.test(clean) ? `<li>${escapeAttr(clean)}</li>` : '';
+        }
+        if (typeof item === 'object') {
+          const q = cleanHeading(item.q || item.question || '');
+          const a = cleanHeading(item.a || item.answer || '');
+          if (q && a) {
+            return `<article><h3>${escapeAttr(q)}</h3><p>${escapeAttr(a)}</p></article>`;
+          }
+          const heading = cleanHeading(item.title || item.name || item.heading || item.label || '');
+          const bodyParts = Object.entries(item)
+            .filter(([k, v]) => !CMS_SKIP_KEY_RE.test(k) && !['title', 'name', 'heading', 'label', 'q', 'question', 'a', 'answer', 'isActive', 'status', 'scheduledAt'].includes(k) && v)
+            .map(([, v]) => renderCmsValueToHtml(v, depth + 1))
+            .filter(Boolean)
+            .join('');
+          if (heading || bodyParts) {
+            return `<article>${heading ? `<h3>${escapeAttr(heading)}</h3>` : ''}${bodyParts}</article>`;
+          }
+        }
+        return '';
+      })
+      .filter(Boolean);
+    if (items.length === 0) return '';
+    const isList = items.every(x => x.startsWith('<li>'));
+    return isList ? `<ul>${items.join('')}</ul>` : items.join('');
+  }
+  if (typeof value === 'object') {
+    if (value.isActive === false || value.status === 'inactive') return '';
+    const heading = cleanHeading(value.title || value.heading || value.titleHighlight || value.titleNormal ? `${value.titleHighlight || ''} ${value.titleNormal || ''} ${value.title || value.heading || ''}` : '');
+    const rest = Object.entries(value)
+      .filter(([k, v]) => !CMS_SKIP_KEY_RE.test(k) && !['title', 'heading', 'titleHighlight', 'titleNormal', 'isActive', 'status', 'scheduledAt'].includes(k) && v)
+      .map(([, v]) => renderCmsValueToHtml(v, depth + 1))
+      .filter(Boolean)
+      .join('');
+    return `${heading ? `<h2>${escapeAttr(heading)}</h2>` : ''}${rest}`;
+  }
+  return '';
+}
+
+async function buildCategorySectionsHtml(slug) {
+  const prefixMap = {
+    'soft-play': 'softplay',
+    'trampoline-park': 'trampoline',
+    'bowling-alley': 'bowling',
+    'arcade-games': 'arcade',
+    'vr-games': 'vr',
+    'bumper-car': 'bumpercar',
+    'amusement-park': 'amusement',
+    'ar-games': 'ar',
+    'hypergrid': 'hypergrid',
+    'laser-tag': 'lasertag'
+  };
+  const prefix = prefixMap[slug];
+  if (!prefix) return '';
+
+  const dbConnected = Boolean(mongoose.connection && mongoose.connection.readyState === 1);
+  if (!dbConnected) return '';
+
+  try {
+    const docs = await Content.find({
+      sectionKey: { $regex: new RegExp(`^${prefix}`, 'i') }
+    }).maxTimeMS(2500).lean();
+
+    const sections = docs
+      .filter(doc => doc && doc.sectionKey && !/(Seo|Related|Categories|Range)$/i.test(doc.sectionKey))
+      .map(doc => {
+        const html = renderCmsValueToHtml(doc.data);
+        return html ? `<section>${html}</section>` : '';
+      })
+      .filter(Boolean);
+
+    return sections.join('\n');
+  } catch (err) {
+    console.warn(`[SeoHtml] Category sections load warning (${slug}):`, err.message);
+    return '';
+  }
+}
+
 /**
  * Metadata resolver for Products (Arcade, VR, Categories)
  */
@@ -800,6 +895,7 @@ export async function getProductSeoData(slug) {
     const desc = seo.metaDescription && seo.metaDescription.trim() ? seo.metaDescription.trim() : cfg.defaultDesc;
     const h1 = cfg.getHeading(intro, seo);
 
+    const dynamicSectionsHtml = await buildCategorySectionsHtml(normalizedSlug);
     let bodyHtml = null;
 
     if (normalizedSlug === 'arcade-games' || normalizedSlug === 'vr-games') {
@@ -812,9 +908,13 @@ export async function getProductSeoData(slug) {
           <main style="max-width:1200px;margin:0 auto;padding:24px;">
             <h1>${escapeAttr(h1)}</h1>
             <p>${escapeAttr(desc)}</p>
-            <ul>
-              ${links}
-            </ul>
+            ${dynamicSectionsHtml}
+            <section>
+              <h2>All ${escapeAttr(h1)}</h2>
+              <ul>
+                ${links}
+              </ul>
+            </section>
           </main>
         `;
       } catch (e) {
@@ -827,6 +927,7 @@ export async function getProductSeoData(slug) {
         <main style="max-width:1200px;margin:0 auto;padding:24px;">
           <h1>${escapeAttr(h1)}</h1>
           <p>${escapeAttr(desc)}</p>
+          ${dynamicSectionsHtml}
           <nav aria-label="breadcrumb">
             <a href="/">Home</a> / <span>${escapeAttr(h1)}</span>
           </nav>
@@ -1043,12 +1144,48 @@ const PRESET_PRODUCT_SLUGS = new Set([
     }
   };
 
+  const fullDesc = cleanHeading(product.desc || product.description || '') || desc;
+  const taglineText = cleanHeading(product.tagline || '');
+  const dimensionsVal = cleanHeading(
+    product.dimensions ||
+    [product.width, product.depth, product.height].filter(Boolean).join(' × ')
+  );
+  const specRows = [
+    ['Category', product.specsCategory || product.category],
+    ['Players', product.players],
+    ['Power', product.power],
+    ['Voltage', product.voltage],
+    ['Dimensions', dimensionsVal],
+    ['Weight', product.weight],
+    ['Material', product.material],
+    ['Max Load', product.maxLoad],
+    ['Games Included', product.games],
+    ['VR Helmet', product.helmet]
+  ]
+    .filter(([, val]) => val && String(val).trim())
+    .map(([label, val]) => `<li><strong>${escapeAttr(label)}:</strong> ${escapeAttr(cleanHeading(String(val)))}</li>`)
+    .join('');
+
+  const featureBlocks = [1, 2, 3, 4]
+    .map(n => {
+      const fTitle = cleanHeading(product[`feature${n}Title`] || '');
+      const fDesc = cleanHeading(product[`feature${n}Desc`] || '');
+      return fTitle || fDesc
+        ? `<article><h3>${escapeAttr(fTitle)}</h3>${fDesc ? `<p>${escapeAttr(fDesc)}</p>` : ''}</article>`
+        : '';
+    })
+    .filter(Boolean)
+    .join('');
+
   const bodyHtml = `
     <article style="max-width:1200px;margin:0 auto;padding:24px;">
       <h1>${escapeAttr(productH1)}</h1>
+      ${taglineText ? `<p><strong>${escapeAttr(taglineText)}</strong></p>` : ''}
       <p><strong>Customer Rating:</strong> ${escapeAttr(ratingValue)} / 5 (${escapeAttr(reviewCount)} Verified Client Reviews)</p>
       <p><strong>Category:</strong> ${escapeAttr(product.category || 'Commercial Arcade & VR Equipment')}</p>
-      <p>${escapeAttr(desc)}</p>
+      <p>${escapeAttr(fullDesc)}</p>
+      ${specRows ? `<section><h2>Technical Specifications</h2><ul>${specRows}</ul></section>` : ''}
+      ${featureBlocks ? `<section><h2>Why Choose Winera International</h2>${featureBlocks}</section>` : ''}
       ${image ? `<img src="${escapeAttr(image)}" alt="${escapeAttr(productH1)}" style="max-width:100%;height:auto;" />` : ''}
       <p><a href="/product/arcade-games">&larr; Back to all products</a></p>
     </article>
