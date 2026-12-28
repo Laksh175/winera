@@ -386,6 +386,10 @@ function AppRoutes({ siteData, loadData }) {
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<AdminDashboard siteData={siteData} refreshContent={loadData} />} />
 
+          {/* 19b. Winera Order Desk (External Next.js app mounted at /order-desk via Nginx) */}
+          <Route path="/order-desk" element={<OrderDeskRedirect />} />
+          <Route path="/order-desk/*" element={<OrderDeskRedirect />} />
+
           {/* 20. SEO 301 Redirections (Soft 404 Resolution) */}
           <Route path="/home" element={<Navigate to="/" replace />} />
           <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
@@ -402,6 +406,24 @@ function AppRoutes({ siteData, loadData }) {
         </Routes>
       </Suspense>
     </ErrorBoundary>
+  );
+}
+
+function OrderDeskRedirect() {
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const key = 'winera_order_desk_redirect_attempted';
+    if (!sessionStorage.getItem(key)) {
+      sessionStorage.setItem(key, '1');
+      window.location.replace(`${window.location.pathname}${window.location.search}${window.location.hash}`);
+    }
+  }, []);
+
+  return (
+    <div style={{ padding: '48px 24px', textAlign: 'center', fontFamily: 'sans-serif' }}>
+      <h2>Winera Order Desk is not running</h2>
+      <p>Start the Next.js server on port 3000 (<code>npm run dev</code> in <code>winera-order-desk</code>) and refresh this page.</p>
+    </div>
   );
 }
 

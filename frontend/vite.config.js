@@ -69,6 +69,15 @@ const previewOptimizationPlugin = () => ({
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), previewOptimizationPlugin()],
+  server: {
+    proxy: {
+      '/order-desk': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true,
+        ws: true,
+      },
+    },
+  },
   build: {
     assetsInlineLimit: 0,
     cssMinify: true,
