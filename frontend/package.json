@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/dev-all.mjs",
+    "dev": "node init && node scripts/dev-all.mjs",
     "dev:vite": "node init && vite",
     "build": "node init && vite build && (test -d /var/www/winera/frontend/dist && cp -r dist/* /var/www/winera/frontend/dist/ || true)",
     "lint": "oxlint",
