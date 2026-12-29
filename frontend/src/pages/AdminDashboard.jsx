@@ -48,7 +48,7 @@ const DEFAULT_VR_CATEGORIES = [
   "Kids' Interactive Equipment"
 ];
 import projectPageMobileBanner from '../assets/project-page-mobile-banner.png';
-import { Save, LogOut, ExternalLink, RefreshCw, CheckCircle, Users, Home, Gamepad2, Info, Layout, MessageSquare, HelpCircle, List, Sliders, PhoneCall, ShieldCheck, Building, Plus, Trash2, FileText, Upload, Image as ImageIcon, Edit2, Edit, Edit3, X, Star, Video, Trophy, Sparkles, Calculator, Menu, Target, ChevronDown, Clock, Calendar } from 'lucide-react';
+import { Save, LogOut, ExternalLink, RefreshCw, CheckCircle, Check, Users, Home, Gamepad2, Info, Layout, MessageSquare, HelpCircle, List, Sliders, PhoneCall, ShieldCheck, Building, Plus, Trash2, FileText, Upload, Image as ImageIcon, Edit2, Edit, Edit3, X, Star, Video, Trophy, Sparkles, Calculator, Menu, Target, ChevronDown, Clock, Calendar } from 'lucide-react';
 const blogCardImg = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345635/winera_uploads/ltwinrzpqitg4s8znfel.png";
 const yellowBrushAccent = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345696/winera_uploads/kllqvzchxecftuxi6zdn.png";
 const ctaConsultationsBanner = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345647/winera_uploads/ncvfqvtbv4zdvf9cd4n7.jpg";
@@ -1707,16 +1707,21 @@ export default function AdminDashboard({ siteData, refreshContent }) {
     return () => { isMounted = false; };
   }, []);
 
-  // Close project status dropdown when clicking outside
+  // Close project status & festival theme dropdowns when clicking outside
   useEffect(() => {
     const handleDocumentClick = (e) => {
       if (!e.target.closest('.project-status-dropdown-wrapper')) {
         setOpenProjectStatusDropdown(null);
       }
+      if (!e.target.closest('.winera-festival-dropdown-wrapper')) {
+        setIsFestivalDropdownOpen(false);
+      }
     };
     document.addEventListener('click', handleDocumentClick);
     return () => document.removeEventListener('click', handleDocumentClick);
   }, []);
+
+  const [isFestivalDropdownOpen, setIsFestivalDropdownOpen] = useState(false);
 
   // Modal State for Add / Edit Operations
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -5530,38 +5535,127 @@ export default function AdminDashboard({ siteData, refreshContent }) {
                       Select a festival theme to apply festive background, header, and footer styling across the entire website.
                     </p>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <select
-                      value={formData?.festivalTheme?.activeTheme || (typeof formData?.festivalTheme === 'string' ? formData.festivalTheme : 'none')}
-                      onChange={async (e) => {
-                        const nextTheme = e.target.value;
-                        const payload = { activeTheme: nextTheme };
-                        if (typeof window !== 'undefined') {
-                          localStorage.setItem('winera_festival_theme', nextTheme);
-                        }
-                        setFormData(prev => ({ ...prev, festivalTheme: payload }));
-                        try {
-                          await persistSectionToDatabase('festivalTheme', payload);
-                          setStatusMsg(`Festival theme updated to "${nextTheme}"`);
-                        } catch (err) {
-                          console.error('Festival theme save error:', err);
-                        }
-                      }}
-                      style={{
-                        padding: '10px 14px',
-                        borderRadius: '10px',
-                        border: '1.5px solid #cbd5e1',
-                        fontSize: '13px',
-                        fontWeight: 600,
-                        color: '#0f172a',
-                        background: '#f8fafc',
-                        cursor: 'pointer'
-                      }}
-                    >
-                      <option value="none">Default (No Festival Theme)</option>
-                      <option value="christmas">🎄 Christmas Theme</option>
-                    </select>
-                  </div>
+                  {(() => {
+                    const currentThemeVal = formData?.festivalTheme?.activeTheme || (typeof formData?.festivalTheme === 'string' ? formData.festivalTheme : 'none');
+                    const themeOptions = [
+                      { value: 'none', label: 'Default (No Festival Theme)', emoji: '⚪' },
+                      { value: 'christmas', label: 'Christmas Theme', emoji: '🎄' }
+                    ];
+                    const selectedOption = themeOptions.find(opt => opt.value === currentThemeVal) || themeOptions[0];
+
+                    const handleSelectTheme = async (nextTheme) => {
+                      setIsFestivalDropdownOpen(false);
+                      if (nextTheme === currentThemeVal) return;
+                      const payload = { activeTheme: nextTheme };
+                      if (typeof window !== 'undefined') {
+                        localStorage.setItem('winera_festival_theme', nextTheme);
+                      }
+                      setFormData(prev => ({ ...prev, festivalTheme: payload }));
+                      try {
+                        await persistSectionToDatabase('festivalTheme', payload);
+                        setStatusMsg(`Festival theme updated to "${nextTheme}"`);
+                      } catch (err) {
+                        console.error('Festival theme save error:', err);
+                      }
+                    };
+
+                    return (
+                      <div className="winera-festival-dropdown-wrapper" style={{ position: 'relative', minWidth: '250px' }}>
+                        <button
+                          type="button"
+                          onClick={() => setIsFestivalDropdownOpen(prev => !prev)}
+                          style={{
+                            width: '100%',
+                            padding: '11px 16px',
+                            borderRadius: '12px',
+                            border: `1.5px solid ${isFestivalDropdownOpen ? '#0ea5e9' : '#cbd5e1'}`,
+                            fontSize: '13.5px',
+                            fontWeight: 700,
+                            color: '#0f172a',
+                            background: '#ffffff',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '10px',
+                            boxShadow: isFestivalDropdownOpen
+                              ? '0 0 0 3px rgba(14, 165, 233, 0.15)'
+                              : '0 1px 3px rgba(15, 23, 42, 0.05)',
+                            transition: 'all 0.18s ease'
+                          }}
+                        >
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', whiteSpace: 'nowrap' }}>
+                            <span style={{ fontSize: '15px', lineHeight: 1 }}>{selectedOption.emoji}</span>
+                            <span>{selectedOption.label}</span>
+                          </span>
+                          <ChevronDown
+                            size={16}
+                            style={{
+                              color: isFestivalDropdownOpen ? '#0284c7' : '#64748b',
+                              transform: isFestivalDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                              transition: 'transform 0.2s ease',
+                              flexShrink: 0
+                            }}
+                          />
+                        </button>
+
+                        {isFestivalDropdownOpen && (
+                          <div
+                            style={{
+                              position: 'absolute',
+                              top: 'calc(100% + 6px)',
+                              right: 0,
+                              width: '100%',
+                              minWidth: '250px',
+                              background: '#ffffff',
+                              border: '1px solid #e2e8f0',
+                              borderRadius: '12px',
+                              boxShadow: '0 12px 28px rgba(15, 23, 42, 0.12)',
+                              padding: '6px',
+                              zIndex: 50,
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: '4px'
+                            }}
+                          >
+                            {themeOptions.map(opt => {
+                              const isSelected = opt.value === currentThemeVal;
+                              return (
+                                <button
+                                  key={opt.value}
+                                  type="button"
+                                  onClick={() => handleSelectTheme(opt.value)}
+                                  style={{
+                                    width: '100%',
+                                    padding: '10px 12px',
+                                    borderRadius: '8px',
+                                    border: 'none',
+                                    background: isSelected ? '#e0f2fe' : 'transparent',
+                                    color: isSelected ? '#0369a1' : '#334155',
+                                    fontSize: '13.5px',
+                                    fontWeight: isSelected ? 700 : 600,
+                                    cursor: 'pointer',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    gap: '10px',
+                                    textAlign: 'left',
+                                    transition: 'background 0.15s ease'
+                                  }}
+                                >
+                                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', whiteSpace: 'nowrap' }}>
+                                    <span style={{ fontSize: '15px', lineHeight: 1 }}>{opt.emoji}</span>
+                                    <span>{opt.label}</span>
+                                  </span>
+                                  {isSelected && <Check size={16} style={{ color: '#0284c7', flexShrink: 0 }} />}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
               </div>
               <HeaderDashboard

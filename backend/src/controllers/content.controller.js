@@ -2448,11 +2448,11 @@ export const getContent = async (req, res) => {
     // ONLY for public non-admin traffic without cache-busting
     if (!isNoCache) {
       if (isHome && cachedHomeContent && (now - lastCacheTime < CACHE_TTL_MS)) {
-        res.setHeader('Cache-Control', 'public, max-age=120, stale-while-revalidate=300');
+        res.setHeader('Cache-Control', 'no-cache, must-revalidate');
         return res.json(cachedHomeContent);
       }
       if (!isHome && cachedFullContent && (now - lastCacheTime < CACHE_TTL_MS)) {
-        res.setHeader('Cache-Control', 'public, max-age=120, stale-while-revalidate=300');
+        res.setHeader('Cache-Control', 'no-cache, must-revalidate');
         return res.json(cachedFullContent);
       }
     }
@@ -2849,7 +2849,7 @@ export const getContent = async (req, res) => {
       cachedFullContent = siteData;
       cachedHomeContent = filteredData;
       lastCacheTime = Date.now();
-      res.setHeader('Cache-Control', 'public, max-age=120, stale-while-revalidate=300');
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
     } else {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
       res.setHeader('Pragma', 'no-cache');

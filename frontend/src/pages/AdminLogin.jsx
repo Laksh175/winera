@@ -7,8 +7,8 @@ import YellowStrokeLine from '../components/YellowStrokeLine';
 const yellowBrushAccent = "https://res.cloudinary.com/achfsmlm/image/upload/f_auto,q_auto/v1791345696/winera_uploads/kllqvzchxecftuxi6zdn.png";
 
 export default function AdminLogin() {
-  const [username, setUsername] = useState('ravi@wineraindia.com');
-  const [password, setPassword] = useState('Winera@2026#Ravi');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -221,18 +221,6 @@ export default function AdminLogin() {
             <ArrowRight style={{ width: '18px', height: '18px' }} />
           </button>
         </form>
-
-        <div style={{
-          marginTop: '28px',
-          paddingTop: '20px',
-          borderTop: '1px solid #f1f5f9',
-          fontSize: '12px',
-          color: '#64748b',
-          textAlign: 'center',
-          fontWeight: '500'
-        }}>
-          Default Credentials: <b style={{ color: '#0f172a' }}>ravi@wineraindia.com</b> / <b style={{ color: '#0f172a' }}>Winera@2026#Ravi</b>
-        </div>
       </div>
     </div>
   );
