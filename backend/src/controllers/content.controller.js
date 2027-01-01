@@ -33,12 +33,139 @@ cloudinary.config({
 // In-memory cache for ultra-fast API responses (drops response time from 3000ms to ~2ms)
 let cachedFullContent = null;
 let cachedHomeContent = null;
+let cachedPageContent = {};
 let lastCacheTime = 0;
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+
+const SHARED_PUBLIC_SECTIONS = [
+  'header', 'footer', 'builtProjects', 'builtProjectsHeader',
+  'projectItems', 'testimonials', 'testimonialsHeader',
+  'faqsHeader', 'ctaBanner', 'arcadeRelated'
+];
+
+const PAGE_CONTENT_SECTIONS = {
+  home: [
+    'header', 'hero', 'stats', 'statsHeader',
+    'clientLogos', 'clientsHeader', 'aboutHome',
+    'channelPartners', 'channelPartnersHeader',
+    'productsHome', 'partnerHome', 'industriesHeader',
+    'processHome', 'builtProjects', 'builtProjectsHeader',
+    'projectItems', 'whyChooseUs', 'testimonials',
+    'testimonialsHeader', 'faqs', 'faqsHeader',
+    'ctaBanner', 'footer', 'homeSeo'
+  ],
+  'bowling-alley': [
+    ...SHARED_PUBLIC_SECTIONS,
+    'bowlingHero', 'bowlingIntro', 'bowlingManufacturer', 'bowlingFreeFall',
+    'bowlingString', 'bowlingRoi', 'bowlingWhyUs', 'bowlingCategories',
+    'bowlingFaqs', 'bowlingCta', 'bowlingRelated', 'bowlingSeo'
+  ],
+  'soft-play': [
+    ...SHARED_PUBLIC_SECTIONS,
+    'softplayHero', 'softplayIntro', 'softplayManufacture', 'softplayMaterials',
+    'softplayTypes', 'softplaySpecs', 'softplayRoi', 'softplayWhyUs',
+    'softplayFaqs', 'softplayCta', 'softplayRelated', 'softplaySeo'
+  ],
+  'trampoline-park': [
+    ...SHARED_PUBLIC_SECTIONS,
+    'trampolineHero', 'trampolineIntro', 'trampolineInside', 'trampolineAttractions',
+    'trampolineSpecs', 'trampolineCustom', 'trampolineRoi', 'trampolineWhyChoose',
+    'trampolineWhyUs', 'trampolineFaqs', 'trampolineCta', 'trampolineRelated', 'trampolineSeo'
+  ],
+  'arcade-games': [
+    ...SHARED_PUBLIC_SECTIONS,
+    'arcadeHero', 'arcadeIntro', 'arcadeCommercial', 'arcadeCategories',
+    'arcadeWhyUs', 'arcadeFaqs', 'arcadeCta', 'arcadeSeo'
+  ],
+  'vr-games': [
+    ...SHARED_PUBLIC_SECTIONS,
+    'vrHero', 'vrIntro', 'vrCategories', 'vrCategoriesData', 'vrRange',
+    'vrEarn', 'vrMatchedVenue', 'vrReliability', 'vrWhyUs',
+    'vrFaqs', 'vrCta', 'vrRelated', 'vrSeo'
+  ],
+  'bumper-car': [
+    ...SHARED_PUBLIC_SECTIONS,
+    'bumpercarHero', 'bumpercarIntro', 'bumpercarOptions', 'bumpercarComparison',
+    'bumpercarSpecs', 'bumpercarThrill', 'bumpercarInvestment', 'bumpercarWhyChoose',
+    'bumpercarBanner', 'bumpercarFaqs', 'bumpercarCta', 'bumpercarRelated',
+    'bumpercarSeo', 'bumperSeo', 'softplayRelated'
+  ],
+  'amusement-park': [
+    ...SHARED_PUBLIC_SECTIONS,
+    'amusementHero', 'amusementIntro', 'amusementOptions', 'amusementRoi',
+    'amusementWhyUs', 'amusementBanner', 'amusementFaqs', 'amusementCta',
+    'amusementRelated', 'amusementSeo'
+  ],
+  'ar-games': [
+    ...SHARED_PUBLIC_SECTIONS,
+    'arHero', 'arIntro', 'arFeatures', 'arEarn', 'arMatchedVenue',
+    'arWhyUs', 'arFaqs', 'arCta', 'arRelated', 'arSeo'
+  ],
+  hypergrid: [
+    ...SHARED_PUBLIC_SECTIONS,
+    'hypergridHero', 'hypergridIntro', 'hypergridSpecs', 'hypergridRoi',
+    'hypergridWhyUs', 'hypergridWhyWinera', 'hypergridBanner', 'hypergridFaqs',
+    'hypergridCta', 'hypergridRelated', 'hypergridSeo'
+  ],
+  'laser-tag': [
+    ...SHARED_PUBLIC_SECTIONS,
+    'lasertagHero', 'lasertagIntro', 'lasertagGroups', 'lasertagComparison',
+    'lasertagSpecs', 'lasertagSpace', 'lasertagSetup', 'lasertagSpy',
+    'lasertagSpySpecs', 'lasertagRoi', 'lasertagWhyUs', 'lasertagFaqs',
+    'lasertagCta', 'lasertagRelated', 'lasertagSeo'
+  ],
+  'why-us': [
+    ...SHARED_PUBLIC_SECTIONS,
+    'aboutHero', 'aboutWelcome', 'aboutMissionVision', 'aboutStats',
+    'aboutWhyUsDetail', 'aboutCta', 'aboutSeo', 'founder', 'founders', 'stats'
+  ],
+  contact: [
+    ...SHARED_PUBLIC_SECTIONS,
+    'contactHero', 'contactPage', 'contactSeo'
+  ],
+  roi: [
+    ...SHARED_PUBLIC_SECTIONS,
+    'roiHero', 'roiIntro', 'roiMatters', 'roiProcess', 'roiGet',
+    'roiComparison', 'roiChecklist', 'roiCta', 'roiSeo'
+  ],
+  'safety-standards': [
+    ...SHARED_PUBLIC_SECTIONS,
+    'safetyHero', 'safetyIntro', 'safetyWhyMatters', 'safetyMaterials',
+    'safetyStructure', 'safetyElectrical', 'safetyCertifications', 'safetySeo'
+  ],
+  projects: [
+    ...SHARED_PUBLIC_SECTIONS,
+    'projectHero', 'projectHeader', 'projectCategories', 'projectBasicInfo',
+    'projectBlock', 'projectGallery', 'projectVideo', 'projectRelated',
+    'projectCta', 'projectSeo'
+  ],
+  blog: [
+    'header', 'footer', 'blogHero', 'blogPosts', 'blogSeo'
+  ],
+  'privacy-policy': [
+    'header', 'footer', 'privacyHero', 'privacySections', 'privacySeo'
+  ],
+  'terms-and-conditions': [
+    'header', 'footer', 'termsHero', 'termsSections', 'termsSeo'
+  ]
+};
+
+const pickPageSections = (siteData, pageKey) => {
+  const allowedKeys = PAGE_CONTENT_SECTIONS[pageKey];
+  if (!allowedKeys) return null;
+  const picked = {};
+  allowedKeys.forEach((k) => {
+    if (siteData[k] !== undefined) {
+      picked[k] = siteData[k];
+    }
+  });
+  return picked;
+};
 
 export const clearContentCache = () => {
   cachedFullContent = null;
   cachedHomeContent = null;
+  cachedPageContent = {};
   lastCacheTime = 0;
   clearSeoCmsCache();
 };
@@ -2433,7 +2560,11 @@ export const adminLogin = async (req, res) => {
 
 export const getContent = async (req, res) => {
   try {
-    const isHome = req.query.page === 'home';
+    const requestedPage = typeof req.query.page === 'string' ? req.query.page.trim().toLowerCase() : '';
+    const validPageKey = requestedPage && Object.prototype.hasOwnProperty.call(PAGE_CONTENT_SECTIONS, requestedPage)
+      ? requestedPage
+      : '';
+    const isHome = validPageKey === 'home';
     const isNoCache = Boolean(
       req.query._t ||
       req.query.t ||
@@ -2451,7 +2582,11 @@ export const getContent = async (req, res) => {
         res.setHeader('Cache-Control', 'no-cache, must-revalidate');
         return res.json(cachedHomeContent);
       }
-      if (!isHome && cachedFullContent && (now - lastCacheTime < CACHE_TTL_MS)) {
+      if (validPageKey && cachedPageContent[validPageKey] && (now - lastCacheTime < CACHE_TTL_MS)) {
+        res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+        return res.json(cachedPageContent[validPageKey]);
+      }
+      if (!validPageKey && cachedFullContent && (now - lastCacheTime < CACHE_TTL_MS)) {
         res.setHeader('Cache-Control', 'no-cache, must-revalidate');
         return res.json(cachedFullContent);
       }
@@ -2838,27 +2973,18 @@ export const getContent = async (req, res) => {
       siteData.footer = footerObj;
     }
 
-    const homeSections = [
-      'header', 'hero', 'stats', 'statsHeader',
-      'clientLogos', 'clientsHeader', 'aboutHome',
-      'channelPartners', 'channelPartnersHeader',
-      'productsHome', 'partnerHome', 'industriesHeader',
-      'processHome', 'builtProjects', 'builtProjectsHeader',
-      'projectItems', 'whyChooseUs', 'testimonials',
-      'testimonialsHeader', 'faqs', 'faqsHeader',
-      'ctaBanner', 'footer', 'homeSeo'
-    ];
-    const filteredData = {};
-    homeSections.forEach(k => {
-      if (siteData[k] !== undefined) {
-        filteredData[k] = siteData[k];
-      }
-    });
+    const filteredData = pickPageSections(siteData, 'home') || {};
+    const requestedPageData = validPageKey && !isHome ? pickPageSections(siteData, validPageKey) : null;
 
     // Save to memory cache for subsequent instant loads only if not bypassing cache
     if (!isNoCache) {
       cachedFullContent = siteData;
       cachedHomeContent = filteredData;
+      if (requestedPageData) {
+        cachedPageContent[validPageKey] = requestedPageData;
+      } else if (!validPageKey) {
+        cachedPageContent = {};
+      }
       lastCacheTime = Date.now();
       res.setHeader('Cache-Control', 'no-cache, must-revalidate');
     } else {
@@ -2869,6 +2995,9 @@ export const getContent = async (req, res) => {
 
     if (isHome) {
       return res.json(filteredData);
+    }
+    if (requestedPageData) {
+      return res.json(requestedPageData);
     }
 
     res.json(siteData);

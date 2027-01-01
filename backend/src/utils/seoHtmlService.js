@@ -1842,6 +1842,15 @@ export function injectSeoTags(baseHtml, meta) {
 
   let html = baseHtml;
 
+  // 0a. Only preload homepage hero banners on the homepage to avoid unused-preload warnings on inner pages
+  const normalizedCanonical = String(canonicalUrl || '').trim().replace(/\/+$/, '');
+  const isHomePage = !normalizedCanonical || normalizedCanonical === BASE_URL.replace(/\/+$/, '');
+  if (!isHomePage) {
+    html = html
+      .replace(/^\s*<link\s+rel=["']preload["'][^>]*mobile-hero-banner\.webp[^>]*\/?>\r?\n?/gim, '')
+      .replace(/^\s*<link\s+rel=["']preload["'][^>]*jszelnb45kglcliprty7\.png[^>]*\/?>\r?\n?/gim, '');
+  }
+
   // 0. Robots meta tag for 404 / non-indexed pages
   const robotsRegex = /<meta\s+name=["']robots["'][^>]*\/?>/i;
   if (noindex) {

@@ -427,6 +427,39 @@ function OrderDeskRedirect() {
   );
 }
 
+const getPageParamFromPathname = (pathname = '') => {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/') return 'home';
+  if (clean.startsWith('/admin')) return null;
+
+  const routeMap = {
+    '/product/bowling-alley': 'bowling-alley',
+    '/product/soft-play': 'soft-play',
+    '/product/trampoline-park': 'trampoline-park',
+    '/product/arcade-games': 'arcade-games',
+    '/product/vr-games': 'vr-games',
+    '/product/bumper-car': 'bumper-car',
+    '/product/bumper-cars': 'bumper-car',
+    '/product/amusement-park': 'amusement-park',
+    '/product/ar-games': 'ar-games',
+    '/product/hypergrid': 'hypergrid',
+    '/product/laser-tag': 'laser-tag',
+    '/why-us': 'why-us',
+    '/contact': 'contact',
+    '/resource/roi': 'roi',
+    '/resource/safety-standards': 'safety-standards',
+    '/project': 'projects',
+    '/blog': 'blog',
+    '/privacy-policy': 'privacy-policy',
+    '/terms-and-conditions': 'terms-and-conditions'
+  };
+
+  if (routeMap[clean]) return routeMap[clean];
+  if (clean.startsWith('/project/')) return 'projects';
+  if (clean.startsWith('/blog/')) return 'blog';
+  return null;
+};
+
 export default function App() {
   const [siteData, setSiteData] = useState(() => {
     try {
@@ -440,10 +473,10 @@ export default function App() {
   const inFlightLoadRef = React.useRef(null);
 
   const loadData = async (forceFull = false, bustCache = false) => {
-    const isHome = typeof window !== 'undefined' && (window.location.pathname === '/' || window.location.pathname === '');
-    const isAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+    const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+    const isAdmin = pathname.startsWith('/admin');
     const shouldBustCache = Boolean(bustCache || isAdmin);
-    const pageParam = (!forceFull && isHome && !shouldBustCache) ? 'home' : null;
+    const pageParam = (!forceFull && !shouldBustCache) ? getPageParamFromPathname(pathname) : null;
     const requestKey = `${pageParam || 'full'}:${shouldBustCache}`;
 
     if (!shouldBustCache && inFlightLoadRef.current?.key === requestKey) {
@@ -454,7 +487,7 @@ export default function App() {
       try {
         const data = await fetchSiteContent(pageParam, shouldBustCache);
         if (data && Object.keys(data).length > 0) {
-          setSiteData(data);
+          setSiteData(prev => (pageParam && prev ? { ...prev, ...data } : data));
           if (pageParam === 'home' && !shouldBustCache) {
             try {
               localStorage.setItem('winera_home_content', JSON.stringify(data));
@@ -462,9 +495,9 @@ export default function App() {
           }
         }
 
-        // If we loaded lightweight homepage content first, silently fetch full site data in the background
-        // on first user interaction (scroll, touch, click) or after 15 seconds, avoiding Lighthouse test window
-        if (pageParam === 'home') {
+        // If we loaded lightweight page content first, silently fetch full site data in the background
+        // on first user interaction (scroll, touch, click) or after 15 seconds, avoiding crawler/Lighthouse windows
+        if (pageParam) {
           const scheduleFullFetch = () => {
             if (typeof window === 'undefined' || window._wineraFullDataScheduled) return;
             window._wineraFullDataScheduled = true;
