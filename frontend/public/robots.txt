@@ -86,6 +86,8 @@ Disallow: /user/
 Disallow: /account/
 Disallow: /settings/
 Disallow: /profile/
+Allow: /api/content
+Allow: /api/projects
 Disallow: /api/
 Disallow: /data/
 Disallow: /private/
