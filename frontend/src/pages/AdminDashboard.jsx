@@ -1414,7 +1414,7 @@ const defaultFooterData = {
   phone1: "+91 91578 73576",
   phone2: "+91 95123 56766",
   email: "info@winera.in",
-  copyright: "© 2026 Winera International Pvt. Ltd. All Rights Reserved."
+  copyright: "© 2027 Winera International Pvt. Ltd. All Rights Reserved."
 };
 
 const defaultTrampolineHero = {

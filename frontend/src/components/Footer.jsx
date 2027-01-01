@@ -77,7 +77,18 @@ export default function Footer({ footerData }) {
   const phone1 = footerData?.phone1 || "+91 91578 73576";
   const phone2 = footerData?.phone2 || "+91 95123 56766";
   const email = footerData?.email || "info@winera.in";
-  const copyright = footerData?.copyright || "© 2026 Winera International Pvt. Ltd. All Rights Reserved.";
+  const normalizeSocialUrl = (url, fallback) => {
+    const trimmed = typeof url === 'string' ? url.trim() : '';
+    if (!trimmed) return fallback;
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    return `https://${trimmed.replace(/^\/+/, '')}`;
+  };
+
+  const facebookUrl = normalizeSocialUrl(footerData?.facebookUrl, "https://facebook.com");
+  const instagramUrl = normalizeSocialUrl(footerData?.instagramUrl, "https://instagram.com");
+  const youtubeUrl = normalizeSocialUrl(footerData?.youtubeUrl, "https://youtube.com");
+  const twitterUrl = normalizeSocialUrl(footerData?.twitterUrl, "https://x.com");
+  const copyright = footerData?.copyright || "© 2027 Winera International Pvt. Ltd. All Rights Reserved.";
 
   return (
     <footer className="winera-footer-section" style={{
@@ -312,7 +323,7 @@ export default function Footer({ footerData }) {
           {/* Left Social Media Circular Buttons */}
           <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? '10px' : '14px' }}>
             {/* Facebook */}
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Visit Facebook" style={{
+            <a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Visit Facebook" style={{
               width: isMobile ? '34px' : '38px',
               height: isMobile ? '34px' : '38px',
               borderRadius: '50%',
@@ -329,7 +340,7 @@ export default function Footer({ footerData }) {
             </a>
 
             {/* Instagram Gradient */}
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Visit Instagram" style={{
+            <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Visit Instagram" style={{
               width: isMobile ? '34px' : '38px',
               height: isMobile ? '34px' : '38px',
               borderRadius: '50%',
@@ -348,7 +359,7 @@ export default function Footer({ footerData }) {
             </a>
 
             {/* Youtube Red */}
-            <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="Visit YouTube" style={{
+            <a href={youtubeUrl} target="_blank" rel="noreferrer" aria-label="Visit YouTube" style={{
               width: isMobile ? '34px' : '38px',
               height: isMobile ? '34px' : '38px',
               borderRadius: '50%',
@@ -365,7 +376,7 @@ export default function Footer({ footerData }) {
             </a>
 
             {/* X / Twitter Black */}
-            <a href="https://x.com" target="_blank" rel="noreferrer" style={{
+            <a href={twitterUrl} target="_blank" rel="noreferrer" aria-label="Visit X (Twitter)" style={{
               width: isMobile ? '34px' : '38px',
               height: isMobile ? '34px' : '38px',
               borderRadius: '50%',

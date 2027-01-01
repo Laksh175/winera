@@ -58,7 +58,7 @@ const defaultFooterData = {
   phone1: "+91 91578 73576",
   phone2: "+91 95123 56766",
   email: "info@winera.in",
-  copyright: "© 2026 Winera International Pvt. Ltd. All Rights Reserved."
+  copyright: "© 2027 Winera International Pvt. Ltd. All Rights Reserved."
 };
 
 
@@ -170,6 +170,50 @@ export default function FooterDashboard({
                       onChange={(e) => setFormData(prev => ({ ...prev, footer: { ...(prev.footer || defaultFooterData), copyright: e.target.value } }))}
                       style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}
                     />
+                  </div>
+
+                  {/* Social Media URLs */}
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '800', color: '#0f172a', marginBottom: '8px' }}>Facebook Profile URL</label>
+                      <input
+                        type="text"
+                        value={currentSec.facebookUrl !== undefined ? currentSec.facebookUrl : ''}
+                        onChange={(e) => setFormData(prev => ({ ...prev, footer: { ...(prev.footer || defaultFooterData), facebookUrl: e.target.value } }))}
+                        placeholder="https://facebook.com/yourpage"
+                        style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}
+                      />
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '800', color: '#0f172a', marginBottom: '8px' }}>Instagram Profile URL</label>
+                      <input
+                        type="text"
+                        value={currentSec.instagramUrl !== undefined ? currentSec.instagramUrl : ''}
+                        onChange={(e) => setFormData(prev => ({ ...prev, footer: { ...(prev.footer || defaultFooterData), instagramUrl: e.target.value } }))}
+                        placeholder="https://instagram.com/yourpage"
+                        style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}
+                      />
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '800', color: '#0f172a', marginBottom: '8px' }}>YouTube Channel URL</label>
+                      <input
+                        type="text"
+                        value={currentSec.youtubeUrl !== undefined ? currentSec.youtubeUrl : ''}
+                        onChange={(e) => setFormData(prev => ({ ...prev, footer: { ...(prev.footer || defaultFooterData), youtubeUrl: e.target.value } }))}
+                        placeholder="https://youtube.com/@yourchannel"
+                        style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}
+                      />
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '800', color: '#0f172a', marginBottom: '8px' }}>X (Twitter) Profile URL</label>
+                      <input
+                        type="text"
+                        value={currentSec.twitterUrl !== undefined ? currentSec.twitterUrl : ''}
+                        onChange={(e) => setFormData(prev => ({ ...prev, footer: { ...(prev.footer || defaultFooterData), twitterUrl: e.target.value } }))}
+                        placeholder="https://x.com/yourhandle"
+                        style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}
+                      />
+                    </div>
                   </div>
 
                   <div style={{ textAlign: 'right', marginTop: '10px' }}>

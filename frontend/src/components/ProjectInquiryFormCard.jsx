@@ -123,122 +123,174 @@ export default function ProjectInquiryFormCard({
       />
 
       {/* Header Row with Optional Popup Close Button */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '12px',
-          marginBottom: isPopup ? '18px' : '24px',
-          marginTop: '4px',
-        }}
-      >
-        <h3
+      {(!submitted || (isPopup && onClose)) && (
+        <div
           style={{
-            fontSize: isPopup && isMobile ? '1.25rem' : '1.45rem',
-            fontWeight: '800',
-            color: '#0f172a',
-            margin: 0,
-            textAlign: 'left',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: submitted ? 'flex-end' : 'space-between',
+            gap: '12px',
+            marginBottom: submitted ? '0px' : (isPopup ? '18px' : '24px'),
+            marginTop: '4px',
           }}
         >
-          {siteData?.contactPage?.formTitle || "Let’s Start Your Project"}
-        </h3>
+          {!submitted && (
+            <h3
+              style={{
+                fontSize: isPopup && isMobile ? '1.25rem' : '1.45rem',
+                fontWeight: '800',
+                color: '#0f172a',
+                margin: 0,
+                textAlign: 'left',
+              }}
+            >
+              {siteData?.contactPage?.formTitle || "Let’s Start Your Project"}
+            </h3>
+          )}
 
-        {isPopup && onClose && (
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close popup"
-            title="Close"
-            style={{
-              width: '34px',
-              height: '34px',
-              minWidth: '34px',
-              borderRadius: '50%',
-              background: '#f1f5f9',
-              border: '1px solid #e2e8f0',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#475569',
-              cursor: 'pointer',
-              padding: 0,
-              transition: 'all 0.2s ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#e2e8f0';
-              e.currentTarget.style.color = '#0f172a';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#f1f5f9';
-              e.currentTarget.style.color = '#475569';
-            }}
-          >
-            <X style={{ width: '17px', height: '17px', strokeWidth: 2.5 }} />
-          </button>
-        )}
-      </div>
+          {isPopup && onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close popup"
+              title="Close"
+              style={{
+                width: '34px',
+                height: '34px',
+                minWidth: '34px',
+                borderRadius: '50%',
+                background: '#f1f5f9',
+                border: '1px solid #e2e8f0',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#475569',
+                cursor: 'pointer',
+                padding: 0,
+                transition: 'all 0.2s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = '#e2e8f0';
+                e.currentTarget.style.color = '#0f172a';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = '#f1f5f9';
+                e.currentTarget.style.color = '#475569';
+              }}
+            >
+              <X style={{ width: '17px', height: '17px', strokeWidth: 2.5 }} />
+            </button>
+          )}
+        </div>
+      )}
 
       {submitted ? (
         <div
           style={{
-            background: '#f0fdf4',
-            border: '1.5px solid #86efac',
-            borderRadius: '20px',
-            padding: '32px 20px',
+            padding: isMobile ? '16px 6px 8px' : '14px 12px 10px',
             textAlign: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
           }}
         >
-          <CheckCircle2 style={{ width: '50px', height: '50px', color: '#16a34a', margin: '0 auto 14px' }} />
-          <h4 style={{ fontSize: '1.3rem', fontWeight: '900', color: '#14532d', marginBottom: '8px' }}>
-            Inquiry Submitted!
-          </h4>
-          <p style={{ color: '#475569', fontSize: '14px', lineHeight: 1.6, margin: '0 auto 16px' }}>
-            Thank you for reaching out, <strong>{formData.name}</strong>. Your inquiry has been received by our admin team.
-          </p>
           <div
             style={{
+              width: '72px',
+              height: '72px',
+              borderRadius: '50%',
+              background: 'linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%)',
+              boxShadow: '0 8px 20px rgba(22, 163, 74, 0.18)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: '18px',
+            }}
+          >
+            <CheckCircle2 style={{ width: '38px', height: '38px', color: '#16a34a', strokeWidth: 2.4 }} />
+          </div>
+
+          <h4
+            style={{
+              fontSize: isMobile ? '1.35rem' : '1.5rem',
+              fontWeight: '900',
+              color: '#0f172a',
+              margin: '0 0 8px',
+              letterSpacing: '-0.02em',
+              lineHeight: 1.25,
+            }}
+          >
+            Thank You{formData.name ? `, ${formData.name}` : ''}!
+          </h4>
+
+          <p
+            style={{
+              color: '#475569',
+              fontSize: '14.5px',
+              lineHeight: 1.6,
+              margin: '0 auto 20px',
+              maxWidth: '360px',
+            }}
+          >
+            Your inquiry has been received by our admin team. Our specialist will connect with you shortly.
+          </p>
+
+          <div
+            style={{
+              width: '100%',
+              maxWidth: '360px',
               background: '#f0fdf4',
               border: '1px solid #bbf7d0',
               borderRadius: '12px',
-              padding: '12px 16px',
-              margin: '0 auto 18px',
-              maxWidth: '380px',
+              padding: '11px 16px',
+              marginBottom: '20px',
             }}
           >
-            <p style={{ margin: 0, fontSize: '13px', color: '#166534', fontWeight: '600' }}>
-              Connecting directly to our specialist on WhatsApp (+91 91578 73576)...
+            <p style={{ margin: 0, fontSize: '13px', color: '#166534', fontWeight: '600', lineHeight: 1.5 }}>
+              Connecting directly on WhatsApp (+91 91578 73576)...
             </p>
           </div>
+
           {waLink && (
-            <div style={{ marginBottom: '16px' }}>
-              <a
-                href={waLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  background: '#25D366',
-                  color: '#ffffff',
-                  padding: '12px 24px',
-                  borderRadius: '12px',
-                  fontWeight: '800',
-                  fontSize: '14px',
-                  textDecoration: 'none',
-                  boxShadow: '0 4px 14px rgba(37, 211, 102, 0.35)',
-                  transition: 'transform 0.2s ease',
-                }}
-              >
-                <MessageCircle style={{ width: '18px', height: '18px' }} />
-                Open WhatsApp Chat Now
-              </a>
-            </div>
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                width: '100%',
+                maxWidth: '360px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                background: 'linear-gradient(135deg, #25D366 0%, #1da851 100%)',
+                color: '#ffffff',
+                padding: '13px 24px',
+                borderRadius: '12px',
+                fontWeight: '800',
+                fontSize: '14.5px',
+                textDecoration: 'none',
+                boxShadow: '0 6px 18px rgba(37, 211, 102, 0.35)',
+                marginBottom: '16px',
+                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+              }}
+            >
+              <MessageCircle style={{ width: '19px', height: '19px' }} />
+              Open WhatsApp Chat Now
+            </a>
           )}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
+
+          <div
+            style={{
+              width: '100%',
+              maxWidth: '360px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '10px',
+              flexWrap: 'wrap',
+            }}
+          >
             <button
               type="button"
               onClick={() => {
@@ -246,28 +298,31 @@ export default function ProjectInquiryFormCard({
                 setFormData({ name: '', phone: '', email: '', inquiry: '' });
               }}
               style={{
-                background: 'transparent',
-                color: '#64748b',
-                border: 'none',
-                padding: '8px 16px',
+                flex: 1,
+                minWidth: '150px',
+                background: '#ffffff',
+                color: '#334155',
+                border: '1.5px solid #cbd5e1',
+                padding: '10px 14px',
                 borderRadius: '10px',
                 fontSize: '13px',
                 fontWeight: '700',
                 cursor: 'pointer',
-                textDecoration: 'underline',
               }}
             >
-              Send Another Message
+              Send Another
             </button>
             {isPopup && onClose && (
               <button
                 type="button"
                 onClick={onClose}
                 style={{
-                  background: '#e2e8f0',
+                  flex: 1,
+                  minWidth: '110px',
+                  background: '#f1f5f9',
                   color: '#0f172a',
-                  border: 'none',
-                  padding: '8px 18px',
+                  border: '1.5px solid #e2e8f0',
+                  padding: '10px 14px',
                   borderRadius: '10px',
                   fontSize: '13px',
                   fontWeight: '700',

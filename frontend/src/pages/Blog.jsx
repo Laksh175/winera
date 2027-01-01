@@ -417,42 +417,61 @@ export default function Blog({ siteData }) {
 
           {/* 9 Cards Grid */}
           {filteredPosts.length === 0 ? (
-            <div style={{
-              background: 'linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%)',
-              borderRadius: '24px',
-              padding: '48px 24px',
-              textAlign: 'center',
-              border: '1.5px dashed #7dd3fc',
-              width: '100%',
-              boxSizing: 'border-box'
-            }}>
-              <Search style={{ width: '38px', height: '38px', color: '#38bdf8', margin: '0 auto 12px' }} />
-              <h3 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#0f172a', margin: '0 0 8px' }}>
-                No blogs found matching &ldquo;{searchQuery.trim()}&rdquo;
-              </h3>
-              <p style={{ fontSize: '14px', color: '#64748b', maxWidth: '460px', margin: '0 auto 18px', lineHeight: 1.6 }}>
-                Try searching with a different keyword like Bowling, Trampoline, VR, Soft Play, or ROI.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  setCurrentPage(1);
-                }}
-                style={{
-                  background: '#38bdf8',
-                  color: '#ffffff',
-                  border: 'none',
-                  padding: '10px 22px',
-                  borderRadius: '12px',
-                  fontWeight: '800',
-                  cursor: 'pointer',
-                  fontSize: '14px'
-                }}
-              >
-                Clear Search
-              </button>
-            </div>
+            searchQuery.trim() ? (
+              <div style={{
+                background: 'linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%)',
+                borderRadius: '24px',
+                padding: '48px 24px',
+                textAlign: 'center',
+                border: '1.5px dashed #7dd3fc',
+                width: '100%',
+                boxSizing: 'border-box'
+              }}>
+                <Search style={{ width: '38px', height: '38px', color: '#38bdf8', margin: '0 auto 12px' }} />
+                <h3 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#0f172a', margin: '0 0 8px' }}>
+                  No blogs found matching &ldquo;{searchQuery.trim()}&rdquo;
+                </h3>
+                <p style={{ fontSize: '14px', color: '#64748b', maxWidth: '460px', margin: '0 auto 18px', lineHeight: 1.6 }}>
+                  Try searching with a different keyword like Bowling, Trampoline, VR, Soft Play, or ROI.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setCurrentPage(1);
+                  }}
+                  style={{
+                    background: '#38bdf8',
+                    color: '#ffffff',
+                    border: 'none',
+                    padding: '10px 22px',
+                    borderRadius: '12px',
+                    fontWeight: '800',
+                    cursor: 'pointer',
+                    fontSize: '14px'
+                  }}
+                >
+                  Clear Search
+                </button>
+              </div>
+            ) : (
+              <div style={{
+                background: 'linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%)',
+                borderRadius: '24px',
+                padding: '48px 24px',
+                textAlign: 'center',
+                border: '1px solid #e2e8f0',
+                width: '100%',
+                boxSizing: 'border-box'
+              }}>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#0f172a', margin: '0 0 8px' }}>
+                  Latest Game Zone Guides &amp; Articles
+                </h3>
+                <p style={{ fontSize: '14px', color: '#64748b', maxWidth: '520px', margin: '0 auto', lineHeight: 1.6 }}>
+                  Loading insights on bowling alley setup, trampoline parks, soft play equipment, arcade games, VR zones, and ROI planning across India...
+                </p>
+              </div>
+            )
           ) : (
             <div className="winera-blog-cards-grid" style={{
               display: 'grid',

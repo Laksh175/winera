@@ -126,7 +126,7 @@ export default function HeaderDashboard({
                       </label>
                       <input
                         type="text"
-                        value={currentSec.facebookUrl || defaultHeaderData.facebookUrl || 'https://facebook.com'}
+                        value={currentSec.facebookUrl !== undefined ? currentSec.facebookUrl : (defaultHeaderData.facebookUrl || '')}
                         onChange={(e) => setFormData(prev => ({ ...prev, header: { ...(prev.header || defaultHeaderData), facebookUrl: e.target.value } }))}
                         placeholder="https://facebook.com"
                         style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}
@@ -139,7 +139,7 @@ export default function HeaderDashboard({
                       </label>
                       <input
                         type="text"
-                        value={currentSec.instagramUrl || defaultHeaderData.instagramUrl || 'https://instagram.com'}
+                        value={currentSec.instagramUrl !== undefined ? currentSec.instagramUrl : (defaultHeaderData.instagramUrl || '')}
                         onChange={(e) => setFormData(prev => ({ ...prev, header: { ...(prev.header || defaultHeaderData), instagramUrl: e.target.value } }))}
                         placeholder="https://instagram.com"
                         style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}
@@ -154,7 +154,7 @@ export default function HeaderDashboard({
                       </label>
                       <input
                         type="text"
-                        value={currentSec.youtubeUrl || defaultHeaderData.youtubeUrl || 'https://youtube.com'}
+                        value={currentSec.youtubeUrl !== undefined ? currentSec.youtubeUrl : (defaultHeaderData.youtubeUrl || '')}
                         onChange={(e) => setFormData(prev => ({ ...prev, header: { ...(prev.header || defaultHeaderData), youtubeUrl: e.target.value } }))}
                         placeholder="https://youtube.com"
                         style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}
@@ -167,7 +167,7 @@ export default function HeaderDashboard({
                       </label>
                       <input
                         type="text"
-                        value={currentSec.twitterUrl || defaultHeaderData.twitterUrl || 'https://x.com'}
+                        value={currentSec.twitterUrl !== undefined ? currentSec.twitterUrl : (defaultHeaderData.twitterUrl || '')}
                         onChange={(e) => setFormData(prev => ({ ...prev, header: { ...(prev.header || defaultHeaderData), twitterUrl: e.target.value } }))}
                         placeholder="https://x.com"
                         style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}
@@ -182,7 +182,7 @@ export default function HeaderDashboard({
                     </label>
                     <input
                       type="text"
-                      value={currentSec.whatsappUrl || defaultHeaderData.whatsappUrl || 'https://wa.me/919157873576'}
+                      value={currentSec.whatsappUrl !== undefined ? currentSec.whatsappUrl : (defaultHeaderData.whatsappUrl || '')}
                       onChange={(e) => setFormData(prev => ({ ...prev, header: { ...(prev.header || defaultHeaderData), whatsappUrl: e.target.value } }))}
                       placeholder="https://wa.me/919157873576"
                       style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '14px' }}

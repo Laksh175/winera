@@ -840,6 +840,89 @@ function renderCmsValueToHtml(value, depth = 0) {
   return '';
 }
 
+// Shared dynamic HTML blocks (Our Recent Projects, Client Testimonials, Related Products)
+// injected into raw HTML of /product/... and /project/... pages so Googlebot, Semrush, and AI tools
+// see real internal <a href="/project/..."> & <a href="/product/..."> links and content without JS.
+async function buildSharedSeoSectionsHtml({ excludeProjectSlug = '', includeTestimonials = true } = {}) {
+  const parts = [];
+
+  try {
+    const [projects, testimonialsHeaderRaw, testimonialsRaw] = await Promise.all([
+      getMergedActiveProjects(),
+      includeTestimonials ? getCmsSection('testimonialsHeader') : Promise.resolve(null),
+      includeTestimonials ? getCmsSection('testimonials') : Promise.resolve(null)
+    ]);
+
+    const filteredProjects = (Array.isArray(projects) ? projects : [])
+      .filter(p => p && p.slug && p.slug.toLowerCase() !== excludeProjectSlug.toLowerCase());
+
+    if (filteredProjects.length > 0) {
+      const projectItemsHtml = filteredProjects.map(p => {
+        const pName = escapeAttr(cleanHeading(p.name || p.titleLine1 || p.slug));
+        const pCity = p.city ? ` — ${escapeAttr(cleanHeading(p.city))}${p.state ? `, ${escapeAttr(cleanHeading(p.state))}` : ''}` : '';
+        const pType = p.type ? ` (${escapeAttr(cleanHeading(p.type))})` : '';
+        return `<li><a href="/project/${escapeAttr(p.slug)}">${pName}</a>${pCity}${pType}</li>`;
+      }).join('\n');
+      parts.push(`
+        <section>
+          <h2>Our Recent Projects</h2>
+          <ul>
+            ${projectItemsHtml}
+          </ul>
+          <p><a href="/project">View All Projects</a></p>
+        </section>
+      `);
+    }
+
+    if (includeTestimonials) {
+      const tHeader = testimonialsHeaderRaw || {};
+      const tList = (Array.isArray(testimonialsRaw) && testimonialsRaw.length > 0)
+        ? testimonialsRaw.filter(t => t && t.isActive !== false && t.status !== 'inactive')
+        : [];
+      if (tList.length > 0) {
+        const tHtml = tList.map(t => {
+          const quote = escapeAttr(cleanHeading(t.quote || t.text || t.review || ''));
+          const who = escapeAttr(cleanHeading(t.gameZoneName || t.name || ''));
+          const role = escapeAttr(cleanHeading(t.reviewerRole || t.role || ''));
+          if (!quote) return '';
+          return `<article><blockquote><p>${quote}</p></blockquote>${(who || role) ? `<p><strong>${who}</strong>${role ? ` — ${role}` : ''}</p>` : ''}</article>`;
+        }).filter(Boolean).join('');
+        if (tHtml) {
+          parts.push(`
+            <section>
+              <h2>${escapeAttr(cleanHeading(tHeader.title || 'What Our Clients Say'))}</h2>
+              ${tHeader.subtitle ? `<p>${escapeAttr(cleanHeading(tHeader.subtitle))}</p>` : ''}
+              ${tHtml}
+            </section>
+          `);
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('[SeoHtml] Shared sections load warning:', err.message);
+  }
+
+  parts.push(`
+    <section>
+      <h2>Explore Our Products</h2>
+      <ul>
+        <li><a href="/product/arcade-games">Arcade Games</a></li>
+        <li><a href="/product/vr-games">VR Games</a></li>
+        <li><a href="/product/ar-games">AR Games</a></li>
+        <li><a href="/product/bowling-alley">Bowling Alley</a></li>
+        <li><a href="/product/trampoline-park">Trampoline Park</a></li>
+        <li><a href="/product/soft-play">Soft Play</a></li>
+        <li><a href="/product/bumper-car">Bumper Cars</a></li>
+        <li><a href="/product/hypergrid">Hypergrid</a></li>
+        <li><a href="/product/laser-tag">Laser Tag</a></li>
+        <li><a href="/product/amusement-park">Amusement Park Rides</a></li>
+      </ul>
+    </section>
+  `);
+
+  return parts.join('\n');
+}
+
 async function buildCategorySectionsHtml(slug) {
   const prefixMap = {
     'soft-play': 'softplay',
@@ -895,7 +978,10 @@ export async function getProductSeoData(slug) {
     const desc = seo.metaDescription && seo.metaDescription.trim() ? seo.metaDescription.trim() : cfg.defaultDesc;
     const h1 = cfg.getHeading(intro, seo);
 
-    const dynamicSectionsHtml = await buildCategorySectionsHtml(normalizedSlug);
+    const [dynamicSectionsHtml, sharedSectionsHtml] = await Promise.all([
+      buildCategorySectionsHtml(normalizedSlug),
+      buildSharedSeoSectionsHtml({ includeTestimonials: true })
+    ]);
     let bodyHtml = null;
 
     if (normalizedSlug === 'arcade-games' || normalizedSlug === 'vr-games') {
@@ -915,6 +1001,7 @@ export async function getProductSeoData(slug) {
                 ${links}
               </ul>
             </section>
+            ${sharedSectionsHtml}
           </main>
         `;
       } catch (e) {
@@ -928,6 +1015,7 @@ export async function getProductSeoData(slug) {
           <h1>${escapeAttr(h1)}</h1>
           <p>${escapeAttr(desc)}</p>
           ${dynamicSectionsHtml}
+          ${sharedSectionsHtml}
           <nav aria-label="breadcrumb">
             <a href="/">Home</a> / <span>${escapeAttr(h1)}</span>
           </nav>
@@ -1302,12 +1390,47 @@ export async function getProjectSeoData(slug) {
     project.titleLine3
   ].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim() || project.name || title;
 
+  const fullProjectDesc = cleanHeading(project.description || '') || desc;
+  const projectLocation = [project.city, project.state].filter(Boolean).join(', ') || 'India';
+  const basicInfoRows = [
+    ['Project Name', project.name],
+    ['Project Type', project.type],
+    ['Category', project.category],
+    ['Location', projectLocation],
+    ['Total Area', project.area]
+  ]
+    .filter(([, val]) => val && String(val).trim())
+    .map(([label, val]) => `<li><strong>${escapeAttr(label)}:</strong> ${escapeAttr(cleanHeading(String(val)))}</li>`)
+    .join('');
+
+  const clientWantedHtml = [project.clientWanted1, project.clientWanted2]
+    .map(p => cleanHeading(p || ''))
+    .filter(Boolean)
+    .map(p => `<p>${escapeAttr(p)}</p>`)
+    .join('');
+
+  const solutionHtml = [project.solution1, project.solution2]
+    .map(p => cleanHeading(p || ''))
+    .filter(Boolean)
+    .map(p => `<p>${escapeAttr(p)}</p>`)
+    .join('');
+
+  const sharedProjectSectionsHtml = await buildSharedSeoSectionsHtml({
+    excludeProjectSlug: project.slug || normalizedSlug,
+    includeTestimonials: false
+  });
+
   const projectBodyHtml = `
     <article style="max-width:1200px;margin:0 auto;padding:24px;">
+      <nav aria-label="breadcrumb">
+        <a href="/">Home</a> / <a href="/project">Project</a> / <span>${escapeAttr(project.name || projectH1)}</span>
+      </nav>
       <h1>${escapeAttr(projectH1)}</h1>
-      <p><strong>Location:</strong> ${escapeAttr(project.city || 'India')}</p>
-      <p>${escapeAttr(desc)}</p>
-      <p><a href="/project">&larr; Back to all projects</a></p>
+      <p>${escapeAttr(fullProjectDesc)}</p>
+      ${basicInfoRows ? `<section><h2>Basic Information</h2><ul>${basicInfoRows}</ul></section>` : ''}
+      ${clientWantedHtml ? `<section><h2>What the Client Wanted</h2>${clientWantedHtml}</section>` : ''}
+      ${solutionHtml ? `<section><h2>What Solution We Provide</h2>${solutionHtml}</section>` : ''}
+      ${sharedProjectSectionsHtml}
     </article>
   `;
 
@@ -1503,6 +1626,17 @@ export async function getStaticPageSeoData(rawPath) {
         schema = clonedSchema;
       }
 
+      const activeProjects = await getMergedActiveProjects();
+      const homeProjectsHtml = (Array.isArray(activeProjects) ? activeProjects : [])
+        .filter(proj => proj && proj.slug)
+        .map(proj => {
+          const pName = escapeAttr(cleanHeading(proj.name || proj.titleLine1 || proj.slug));
+          const pCity = proj.city ? ` — ${escapeAttr(cleanHeading(proj.city))}${proj.state ? `, ${escapeAttr(cleanHeading(proj.state))}` : ''}` : '';
+          const pType = proj.type ? ` (${escapeAttr(cleanHeading(proj.type))})` : '';
+          return `<li><a href="/project/${escapeAttr(proj.slug)}">${pName}</a>${pCity}${pType}</li>`;
+        })
+        .join('\n');
+
       bodyHtml = `
         <header style="padding:24px;max-width:1200px;margin:0 auto;">
           <h1>${escapeAttr(h1)}</h1>
@@ -1536,6 +1670,7 @@ export async function getStaticPageSeoData(rawPath) {
           ${partnerBoxesHtml ? `<section><h2>${cleanText(partnerHome.title || 'Your Partner in Building a Profitable Game Zone')}</h2>${partnerHome.subtitle ? `<p>${cleanText(partnerHome.subtitle)}</p>` : ''}${partnerBoxesHtml}</section>` : ''}
           ${industriesHtml ? `<section><h2>${cleanText(industriesHeader.title || 'Industries We Serve')}</h2>${industriesHeader.subtitle ? `<p>${cleanText(industriesHeader.subtitle)}</p>` : ''}<ul>${industriesHtml}</ul></section>` : ''}
           ${processHtml ? `<section><h2>${cleanText(processHome.title || 'Our Working Process')}</h2>${processHome.subtitle ? `<p>${cleanText(processHome.subtitle)}</p>` : ''}${processHtml}</section>` : ''}
+          ${homeProjectsHtml ? `<section><h2>Our Recent Projects</h2><ul>${homeProjectsHtml}</ul><p><a href="/project">View All Projects</a></p></section>` : ''}
           ${whyHtml ? `<section><h2>${cleanText(whyChooseUs.title || 'Why Choose Us')}</h2>${whyChooseUs.subtitle ? `<p>${cleanText(whyChooseUs.subtitle)}</p>` : ''}${whyHtml}</section>` : ''}
           ${faqsHtml ? `<section><h2>${cleanText(faqsHeader.title || 'Frequently Asked Questions')}</h2>${faqsHtml}</section>` : ''}
         </main>
@@ -1567,13 +1702,63 @@ export async function getStaticPageSeoData(rawPath) {
         'image': toAbsoluteUrl(proj.img || proj.clientImg, DEFAULT_IMAGE)
       }));
     } else {
+      const staticPrefixMap = {
+        '/why-us': 'about',
+        '/contact': 'contact',
+        '/resource/roi': 'roi',
+        '/resource/safety-standards': 'safety',
+        '/privacy-policy': 'privacy',
+        '/terms-and-conditions': 'terms'
+      };
+      const prefix = staticPrefixMap[p];
+      let dynamicStaticSectionsHtml = '';
+      const dbConnected = Boolean(mongoose.connection && mongoose.connection.readyState === 1);
+
+      if (prefix && dbConnected) {
+        try {
+          const docs = await Content.find({
+            sectionKey: { $regex: new RegExp(`^${prefix}`, 'i') }
+          }).maxTimeMS(2500).lean();
+
+          dynamicStaticSectionsHtml = docs
+            .filter(doc => doc && doc.sectionKey && !/(Seo|Related)$/i.test(doc.sectionKey))
+            .map(doc => {
+              const html = renderCmsValueToHtml(doc.data);
+              return html ? `<section>${html}</section>` : '';
+            })
+            .filter(Boolean)
+            .join('\n');
+        } catch (err) {
+          console.warn(`[SeoHtml] Static page sections load warning (${p}):`, err.message);
+        }
+      }
+
+      if (prefix && !dynamicStaticSectionsHtml && defaultSiteData) {
+        const prefixRe = new RegExp(`^${prefix}`, 'i');
+        dynamicStaticSectionsHtml = Object.keys(defaultSiteData)
+          .filter(key => prefixRe.test(key) && !/(Seo|Related)$/i.test(key))
+          .map(key => {
+            const html = renderCmsValueToHtml(defaultSiteData[key]);
+            return html ? `<section>${html}</section>` : '';
+          })
+          .filter(Boolean)
+          .join('\n');
+      }
+
+      const includeSharedLinks = ['/why-us', '/contact', '/resource/roi', '/resource/safety-standards'].includes(p);
+      const sharedHtml = includeSharedLinks
+        ? await buildSharedSeoSectionsHtml({ includeTestimonials: p === '/why-us' })
+        : '';
+
       bodyHtml = `
         <main style="max-width:1200px;margin:0 auto;padding:24px;">
-          <h1>${escapeAttr(h1)}</h1>
-          <p>${escapeAttr(desc)}</p>
           <nav aria-label="breadcrumb">
             <a href="/">Home</a> / <span>${escapeAttr(h1)}</span>
           </nav>
+          <h1>${escapeAttr(h1)}</h1>
+          <p>${escapeAttr(desc)}</p>
+          ${dynamicStaticSectionsHtml}
+          ${sharedHtml}
         </main>
       `;
     }

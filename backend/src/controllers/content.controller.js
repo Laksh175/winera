@@ -848,7 +848,7 @@ export const defaultSiteData = {
     ]
   },
   footer: {
-    copyrightText: "© 2026 Winera International Pvt. Ltd. All Rights Reserved.",
+    copyrightText: "© 2027 Winera International Pvt. Ltd. All Rights Reserved.",
     tagline: "India's Trusted Game Zone Equipment Manufacturer & Supplier"
   },
   arCategoriesData: {
@@ -2825,6 +2825,17 @@ export const getContent = async (req, res) => {
         { upsert: true, new: true }
       );
       clearContentCache();
+    }
+
+    // Ensure Footer social links automatically inherit Header social links if not individually set
+    if (siteData.header && typeof siteData.header === 'object') {
+      const footerObj = (siteData.footer && typeof siteData.footer === 'object') ? { ...siteData.footer } : {};
+      ['facebookUrl', 'instagramUrl', 'youtubeUrl', 'twitterUrl'].forEach((key) => {
+        if ((!footerObj[key] || !String(footerObj[key]).trim()) && siteData.header[key]) {
+          footerObj[key] = siteData.header[key];
+        }
+      });
+      siteData.footer = footerObj;
     }
 
     const homeSections = [

@@ -27,11 +27,18 @@ export default function Header({ headerData }) {
     };
   }, []);
 
-  const facebookUrl = headerData?.facebookUrl || "https://facebook.com";
-  const instagramUrl = headerData?.instagramUrl || "https://instagram.com";
-  const youtubeUrl = headerData?.youtubeUrl || "https://youtube.com";
-  const twitterUrl = headerData?.twitterUrl || "https://x.com";
-  const whatsappUrl = headerData?.whatsappUrl || "https://wa.me/919157873576";
+  const normalizeSocialUrl = (url, fallback) => {
+    const trimmed = typeof url === 'string' ? url.trim() : '';
+    if (!trimmed) return fallback;
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    return `https://${trimmed.replace(/^\/+/, '')}`;
+  };
+
+  const facebookUrl = normalizeSocialUrl(headerData?.facebookUrl, "https://facebook.com");
+  const instagramUrl = normalizeSocialUrl(headerData?.instagramUrl, "https://instagram.com");
+  const youtubeUrl = normalizeSocialUrl(headerData?.youtubeUrl, "https://youtube.com");
+  const twitterUrl = normalizeSocialUrl(headerData?.twitterUrl, "https://x.com");
+  const whatsappUrl = normalizeSocialUrl(headerData?.whatsappUrl, "https://wa.me/919157873576");
 
   const getValidImageUrl = (url, fallback) => {
     if (!url || typeof url !== 'string' || url.trim() === '' || url.includes('/src/assets/')) {
